@@ -34,4 +34,19 @@ public class StartWith_Tests
 		// Assert
 		Assert.Equal(expected, result);
 	}
+
+	[Theory]
+	[InlineData("Green", "Ben ", "Ben Green")]
+	[InlineData("Ben Green", "Ben ", "Ben Green")]
+	[InlineData("ben", "Ben", "Benben")]
+	public void String_ReturnsValueStartingWithString(string input, string startWith, string expected)
+	{
+		// Arrange
+
+		// Act
+		var result = input.StartWith(startWith);
+
+		// Assert
+		Assert.Equal(expected, result);
+	}
 }
