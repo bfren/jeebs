@@ -27,18 +27,24 @@ public abstract record class PostAttachment : WpPostEntity, IPostAttachment
 	public string UrlPath { get; init; } = string.Empty;
 
 	/// <inheritdoc/>
+	/// <remarks>
+	/// WordPress stores this as PHP, so it is converted to JSON once when set. A value that is already
+	/// JSON (e.g. copied from another attachment's <see cref="Info"/>, or restored from a cache) is kept as it is.
+	/// </remarks>
 	public string Info
 	{
-		get =>
-			JsonF.Serialise(
-				PhpF.Deserialise(field)
-			)
-			.Unwrap(
-				_ => JsonF.Empty
-			);
+		get;
 
-		init;
-	} = string.Empty;
+		init =>
+			field = value.TrimStart() is ['{' or '[', ..]
+				? value
+				: JsonF.Serialise(
+					PhpF.Deserialise(value)
+				)
+				.Unwrap(
+					_ => JsonF.Empty
+				);
+	} = JsonF.Empty;
 
 	/// <inheritdoc/>
 	public string GetFilePath(string wpUploadsPath) =>
