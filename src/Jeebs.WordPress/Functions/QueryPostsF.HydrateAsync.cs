@@ -36,10 +36,8 @@ public static partial class QueryPostsF
 		foreach (var post in posts)
 		{
 			// Get meta
-			if (meta.Get(post) is Some<MetaDictionary> some)
+			if (meta.Get(post) is Some<MetaDictionary>(var metaDict))
 			{
-				var metaDict = some.Value;
-
 				// Add each custom field
 				foreach (var info in fields)
 				{

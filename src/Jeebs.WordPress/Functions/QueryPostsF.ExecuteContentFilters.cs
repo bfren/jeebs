@@ -30,10 +30,8 @@ public static partial class QueryPostsF
 		foreach (var post in posts)
 		{
 			// Get post content
-			if (content.Get(post) is Some<string> some)
+			if (content.Get(post) is Some<string>(var postContent))
 			{
-				var postContent = some.Value;
-
 				// Apply filters
 				foreach (var filter in filters)
 				{
