@@ -45,14 +45,14 @@ public interface IImageWrapper : IDisposable
 	Result<byte[]> ToJpegByteArray(int quality);
 
 	/// <summary>
-	/// Return image as a PNG byte array with quality 80.
+	/// Return image as a PNG byte array.
 	/// </summary>
 	Result<byte[]> ToPngByteArray();
 
 	/// <summary>
 	/// Return image as a PNG byte array.
 	/// </summary>
-	/// <param name="quality">[Optional] Image quality (0 - 100).</param>
+	/// <param name="quality">Image quality (0 - 100) - PNG is lossless, so the Skia and Stb drivers ignore it.</param>
 	Result<byte[]> ToPngByteArray(int quality);
 
 	/// <summary>

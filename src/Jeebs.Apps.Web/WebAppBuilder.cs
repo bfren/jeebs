@@ -24,7 +24,7 @@ internal static class WebAppBuilder
 
 	/// <inheritdoc cref="WebAppBuilder"/>
 	/// <remarks>
-	///   - Default configuration is loaded using <see cref="Microsoft.Extensions.Hosting.Host.CreateDefaultBuilder(string[])"/><br/>
+	///   - Default configuration is loaded using <see cref="WebApplication.CreateBuilder(string[])"/><br/>
 	///   - Jeebs configuration is loaded from JSON files and (optionally) Azure Key Vault<br/>
 	///   - Options classes are bound to configuration<br/>
 	///   - Application services are registered with the DI container<br/>

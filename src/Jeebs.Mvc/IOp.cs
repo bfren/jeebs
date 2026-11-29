@@ -26,7 +26,7 @@ public interface IOp : IActionResult
 public interface IOp<out T> : IOp
 {
 	/// <summary>
-	/// Returns the value if the operation succeeded, or null if not.
+	/// Returns the value if the operation succeeded, or default if not.
 	/// </summary>
 	T? Value { get; }
 }

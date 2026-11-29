@@ -27,7 +27,7 @@ public sealed class JwtTagHelper : TagHelper
 	/// <summary>
 	/// Inject dependencies.
 	/// </summary>
-	/// <param name="provider">IJwtAuthenticationProvider.</param>
+	/// <param name="provider">IAuthJwtProvider.</param>
 	public JwtTagHelper(IAuthJwtProvider provider) =>
 		Provider = provider;
 

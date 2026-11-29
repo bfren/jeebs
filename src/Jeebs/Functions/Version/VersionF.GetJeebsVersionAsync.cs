@@ -21,7 +21,7 @@ public static partial class VersionF
 		typeof(VersionF).Assembly.GetName().Version;
 
 	/// <summary>
-	/// Get Jeebs Version, or return the package version if the resource cannot be found.
+	/// Get Jeebs version from the embedded Version resource, or the assembly version (no suffix) if it cannot be read.
 	/// </summary>
 	/// <returns>Jeebs version.</returns>
 	public static Task<string> GetJeebsVersionAsync() =>

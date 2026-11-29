@@ -4,6 +4,6 @@
 namespace Jeebs.Cryptography;
 
 /// <summary>
-/// for <see cref="object"/> extension methods.
+/// <see cref="object"/> extension methods.
 /// </summary>
 public static partial class ObjectExtensions { }

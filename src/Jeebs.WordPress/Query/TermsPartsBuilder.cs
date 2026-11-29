@@ -11,7 +11,7 @@ using Jeebs.WordPress.Enums;
 
 namespace Jeebs.WordPress.Query;
 
-/// <inheritdoc cref="IQueryPostsPartsBuilder"/>
+/// <inheritdoc cref="IQueryTermsPartsBuilder"/>
 public sealed class TermsPartsBuilder : PartsBuilder<WpTermId>, IQueryTermsPartsBuilder
 {
 	/// <inheritdoc/>
@@ -78,7 +78,13 @@ public sealed class TermsPartsBuilder : PartsBuilder<WpTermId>, IQueryTermsParts
 		return parts;
 	}
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Always sort by term name ascending, then count descending - <paramref name="sortRandom"/> and
+	/// <paramref name="sort"/> are ignored.
+	/// </summary>
+	/// <param name="parts">QueryParts.</param>
+	/// <param name="sortRandom">Ignored.</param>
+	/// <param name="sort">Ignored.</param>
 	public override Result<QueryParts> AddSort(QueryParts parts, bool sortRandom, IImmutableList<(IColumn, SortOrder)> sort) =>
 		from title in DataF.GetColumnFromExpression(T.Terms, t => t.Title)
 		from count in DataF.GetColumnFromExpression(T.TermTaxonomies, tx => tx.Count)

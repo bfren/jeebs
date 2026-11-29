@@ -6,7 +6,7 @@ using System;
 namespace Jeebs.Data.Common.Exceptions;
 
 /// <summary>
-/// Thrown by <see cref="Db(IDbClient, Config.Db.DbConnectionConfig, Logging.ILog)"/>.
+/// Thrown when a connection to the database cannot be made.
 /// </summary>
 public sealed class UnableToConnectToDatabaseException : Exception
 {

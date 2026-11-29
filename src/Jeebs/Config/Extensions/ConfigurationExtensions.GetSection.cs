@@ -12,7 +12,7 @@ public static partial class ConfigurationExtensions
 	/// Return a configuration section from the cache as type T.
 	/// </summary>
 	/// <typeparam name="T">Configuration section type.</typeparam>
-	/// <param name="config">IConfigurationRoot object.</param>
+	/// <param name="config">IConfiguration.</param>
 	/// <param name="sectionKey">Section key.</param>
 	/// <returns>Configuration Section as bound object.</returns>
 	public static T GetSection<T>(this IConfiguration config, string sectionKey)
@@ -23,9 +23,10 @@ public static partial class ConfigurationExtensions
 	/// Return a configuration section as type T.
 	/// </summary>
 	/// <typeparam name="T">Configuration settings type.</typeparam>
-	/// <param name="config">IConfigurationRoot object.</param>
+	/// <param name="config">IConfiguration.</param>
 	/// <param name="sectionKey">Section key.</param>
-	/// <param name="useCache">If true the config section will be retrieved from / added to the cache.</param>
+	/// <param name="useCache">If true the section is retrieved from / added to the cache, keyed by <typeparamref name="T"/>
+	/// (not by <paramref name="sectionKey"/>).</param>
 	/// <returns>Configuration Section as bound object.</returns>
 	public static T GetSection<T>(this IConfiguration config, string sectionKey, bool useCache)
 		where T : class, new()

@@ -91,7 +91,7 @@ public abstract class MvcController : Controller
 		new(nameof(ErrorController.Handle), "Error", new { code });
 
 	/// <summary>
-	/// Return a 403 Not Allowed result.
+	/// Return a 403 Forbidden result.
 	/// </summary>
 	protected StatusCodeResult NotAllowed() =>
 		StatusCode(403);

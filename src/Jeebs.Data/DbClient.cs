@@ -19,8 +19,9 @@ public abstract partial class DbClient : IDbClient
 	protected DbClient() : this(Map.EntityMapper.Instance) { }
 
 	/// <summary>
-	/// Create using default instances.
+	/// Create using the specified entity mapper.
 	/// </summary>
+	/// <param name="entities">Entity / table mapper.</param>
 	protected DbClient(IEntityMapper entities) =>
 		EntityMapper = entities;
 }

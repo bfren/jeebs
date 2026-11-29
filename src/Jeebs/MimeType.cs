@@ -133,10 +133,10 @@ public sealed record class MimeType : Enumerated
 		[.. Snapshot(All)];
 
 	/// <summary>
-	/// Add a custom mime types.
+	/// Add a custom mime type.
 	/// </summary>
-	/// <param name="mimeType">Mime types to add.</param>
-	/// <returns>True on success.</returns>
+	/// <param name="mimeType">Mime type to add.</param>
+	/// <returns>True if added, false if already registered.</returns>
 	public static bool AddCustomMimeType(MimeType mimeType) =>
 		Add(All, mimeType);
 

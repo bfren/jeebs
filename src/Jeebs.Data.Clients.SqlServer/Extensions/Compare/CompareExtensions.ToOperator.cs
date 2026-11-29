@@ -9,8 +9,7 @@ namespace Jeebs.Data.Clients.SqlServer;
 public static partial class CompareExtensions
 {
 	/// <summary>
-	/// Convert a <see cref="Compare"/> type to the actual MS SQL operator<br/>
-	/// Default value is "="
+	/// Convert a <see cref="Compare"/> type to the actual MS SQL operator.
 	/// </summary>
 	/// <param name="this">Compare.</param>
 	/// <exception cref="UnrecognisedSearchOperatorException"></exception>

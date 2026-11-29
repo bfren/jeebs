@@ -21,7 +21,7 @@ public sealed class RedirectExactMiddleware : IMiddleware
 	/// <summary>
 	/// Construct object.
 	/// </summary>
-	/// <param name="config">JeebsConfig.</param>
+	/// <param name="config">RedirectionsConfig.</param>
 	public RedirectExactMiddleware(IOptions<RedirectionsConfig> config) =>
 		this.config = config.Value;
 

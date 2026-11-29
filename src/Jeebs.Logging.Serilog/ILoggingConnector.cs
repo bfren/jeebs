@@ -13,7 +13,7 @@ namespace Jeebs.Logging.Serilog;
 public interface ILoggingConnector
 {
 	/// <summary>
-	/// Enable this user.
+	/// Enable this connector.
 	/// </summary>
 	/// <param name="serilog">Serilog configuration object.</param>
 	/// <param name="jeebs">JeebsConfig.</param>

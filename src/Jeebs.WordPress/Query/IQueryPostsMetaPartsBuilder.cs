@@ -19,7 +19,7 @@ public interface IQueryPostsMetaPartsBuilder : IQueryPartsBuilder<WpPostMetaId>
 	Result<QueryParts> AddWherePostId(QueryParts parts, WpPostId? postId, IImmutableList<WpPostId> postIds);
 
 	/// <summary>
-	/// Add Where Post Status.
+	/// Add Where Meta Key.
 	/// </summary>
 	/// <param name="parts">QueryParts.</param>
 	/// <param name="key">Meta Key.</param>

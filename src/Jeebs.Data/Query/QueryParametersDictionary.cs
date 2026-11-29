@@ -75,7 +75,7 @@ public sealed class QueryParametersDictionary : Dictionary<string, object>, IQue
 	}
 
 	/// <summary>
-	/// Return parameters as JSON.
+	/// Return the parameter count followed by each key = value pair, or '(Empty)'.
 	/// </summary>
 	public override string ToString()
 	{

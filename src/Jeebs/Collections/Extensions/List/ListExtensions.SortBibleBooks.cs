@@ -12,12 +12,11 @@ namespace Jeebs.Collections;
 public static partial class ListExtensions
 {
 	/// <summary>
-	/// Sort a list of items containing a Bible Book property, according to their place in Scripture.
+	/// Sort a list of items containing a Bible Book property, according to their place in Scripture - sorts the list in place.
 	/// </summary>
 	/// <typeparam name="T">List item type.</typeparam>
 	/// <param name="this">The list of objects to sort by Bible Book.</param>
 	/// <param name="getName">Bible Book selector.</param>
-	/// <returns>List of items sorted by Bible Book.</returns>
 	public static void SortBibleBooks<T>(this List<T> @this, Func<T, string> getName)
 	{
 		// If empty list, do nothing

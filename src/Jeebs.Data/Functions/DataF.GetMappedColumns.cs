@@ -12,7 +12,8 @@ namespace Jeebs.Data.Functions;
 public static partial class DataF
 {
 	/// <summary>
-	/// Get all columns as <see cref="Column"/> objects.
+	/// Get table columns that match entity properties (excluding those marked with <see cref="IgnoreAttribute"/>)
+	/// as <see cref="Column"/> objects.
 	/// </summary>
 	/// <typeparam name="TTable">Table type.</typeparam>
 	/// <typeparam name="TEntity">Entity type.</typeparam>

@@ -38,14 +38,14 @@ public interface IQueryPostsPartsBuilder : IQueryPartsBuilder<WpPostId>
 	Result<QueryParts> AddWhereSearch(QueryParts parts, SearchPostField fields, Compare cmp, string? text);
 
 	/// <summary>
-	/// Add Where From / To.
+	/// Add Where Published From (start of the day).
 	/// </summary>
 	/// <param name="parts">QueryParts.</param>
 	/// <param name="fromDate">Published Start date.</param>
 	Result<QueryParts> AddWherePublishedFrom(QueryParts parts, DateTime? fromDate);
 
 	/// <summary>
-	/// Add Where From / To.
+	/// Add Where Published To (end of the day).
 	/// </summary>
 	/// <param name="parts">QueryParts.</param>
 	/// <param name="toDate">Published End date.</param>

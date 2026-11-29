@@ -13,7 +13,7 @@ namespace Jeebs.Mvc;
 public static partial class MvcControllerExtensions
 {
 	/// <summary>
-	/// Execute a Maybe.None result and return the View.
+	/// Log <paramref name="failure"/> and return the Error500 (or Default) error view.
 	/// </summary>
 	/// <param name="this">Controller.</param>
 	/// <param name="failure">Failure value.</param>
@@ -21,11 +21,12 @@ public static partial class MvcControllerExtensions
 		ExecuteErrorAsync(@this, failure, null);
 
 	/// <summary>
-	/// Execute a Maybe.None result and return the View.
+	/// Log <paramref name="failure"/> and return the Error{code} (or Default) error view with that status code -
+	/// if neither view exists, writes a 500 text response and returns an empty result.
 	/// </summary>
 	/// <param name="this">Controller.</param>
 	/// <param name="failure">Failure value.</param>
-	/// <param name="code">HTTP Status Code.</param>
+	/// <param name="code">HTTP Status Code - 500 if null.</param>
 	public static async Task<IActionResult> ExecuteErrorAsync(this MvcController @this, Failure failure, int? code)
 	{
 		// Log error

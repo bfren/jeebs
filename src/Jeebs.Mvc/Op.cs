@@ -45,7 +45,10 @@ public record class Op<T> : Op, IOp<T>
 				false
 		};
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Alert message - if not set, a success alert when the operation succeeded, or an error alert built from
+	/// the failure message.
+	/// </summary>
 	public Alert Message
 	{
 		get => field switch

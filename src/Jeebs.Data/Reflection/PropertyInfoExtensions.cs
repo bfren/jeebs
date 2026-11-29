@@ -13,7 +13,7 @@ namespace Jeebs.Data.Reflection;
 public static class PropertyInfoExtensions
 {
 	/// <summary>
-	/// Returns true if the specified PropertyInfo has either <see cref="IdAttribute"/>, <see cref="IgnoreAttribute"/>,
+	/// Returns true if the specified PropertyInfo has <see cref="IdAttribute"/>, <see cref="VersionAttribute"/>, <see cref="IgnoreAttribute"/>,
 	/// <see cref="ComputedAttribute"/>, or <see cref="ReadonlyAttribute"/>
 	/// </summary>
 	/// <param name="this">PropertyInfo.</param>

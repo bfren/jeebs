@@ -8,7 +8,7 @@ namespace Jeebs;
 public static partial class DateTimeExtensions
 {
 	/// <summary>
-	/// Return one minute to midnight on the last day of the week for the specified date.
+	/// Return one second to midnight on the last day of the week for the specified date.
 	/// </summary>
 	/// <param name="this">DateTime object.</param>
 	/// <returns>One second to midnight on the last day of the week specified by <paramref name="this"/>.</returns>

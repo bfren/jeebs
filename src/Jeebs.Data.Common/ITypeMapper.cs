@@ -23,7 +23,7 @@ public interface ITypeMapper
 	   where T : Enumerated;
 
 	/// <summary>
-	/// Persist a nullable Guid type to the database.
+	/// Persist a Guid to the database (null or blank values are read as Guid.Empty).
 	/// </summary>
 	void AddGuidTypeHandler();
 
@@ -40,10 +40,11 @@ public interface ITypeMapper
 
 	/// <summary>
 	/// Persist list types to the database by encoding as JSON:<br/>
+	///  - T[]<br/>
 	///  - <see cref="Collections.ImmutableList{T}"/><br/>
 	///  - <see cref="System.Collections.Generic.List{T}"/>
 	/// </summary>
-	/// <typeparam name="T"></typeparam>
+	/// <typeparam name="T">List item type.</typeparam>
 	void AddListTypeHandlers<T>();
 
 	/// <summary>

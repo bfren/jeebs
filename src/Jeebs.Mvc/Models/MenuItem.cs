@@ -23,7 +23,7 @@ public record class MenuItem
 	public string? Text { get; init; }
 
 	/// <summary>
-	/// The link description - if set, will be added as the title attribute.
+	/// The link description (not currently output by NavMenuTagHelper).
 	/// </summary>
 	public string? Description { get; init; }
 
@@ -48,12 +48,13 @@ public record class MenuItem
 	public List<MenuItem> Children { get; init; } = [];
 
 	/// <summary>
-	/// Whether or not this menu item is a link (if false, it is just text to output).
+	/// Whether or not this menu item is a link (not currently used by NavMenuTagHelper, which outputs
+	/// every item as a link).
 	/// </summary>
 	public bool IsLink { get; protected init; } = true;
 
 	/// <summary>
-	/// Required user roles - if set, the item will only be shown if the user HAS one of the specified roles.
+	/// Required user roles (not currently checked when the menu is output).
 	/// </summary>
 	public string[] Roles { get; init; } = [];
 
@@ -80,7 +81,7 @@ public record class MenuItem
 	/// </summary>
 	/// <param name="action">The action for the link.</param>
 	/// <param name="text">The text to display in the link - if null, action will be used instead.</param>
-	/// <param name="description">If set, will add a description and title attribute to the menu item.</param>
+	/// <param name="description">If set, will be stored as the menu item's description.</param>
 	public void AddChild(string action, string? text, string? description)
 	{
 		// If the text is empty, use action by default

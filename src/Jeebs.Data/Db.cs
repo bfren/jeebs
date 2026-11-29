@@ -58,7 +58,8 @@ public abstract partial class Db : IDb
 		Log.Vrb;
 
 	/// <summary>
-	/// Shorthand for escaping a column with its table name and alias.
+	/// Shorthand for escaping a column with its alias (without the table name) - throws
+	/// InvalidOperationException if the column cannot be resolved.
 	/// </summary>
 	/// <typeparam name="TTable">Table type.</typeparam>
 	/// <param name="table">Table object.</param>

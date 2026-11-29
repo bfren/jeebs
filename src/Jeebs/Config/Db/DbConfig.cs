@@ -33,7 +33,7 @@ public sealed partial record class DbConfig : IOptions<DbConfig>
 	}
 
 	/// <summary>
-	/// Time in seconds to cache database query results. Set to 0 to disable caching.
+	/// Time in seconds to cache database query results. Set to 0 (or less) to disable caching.
 	/// </summary>
 	public int QueryCacheSeconds { get; init; }
 

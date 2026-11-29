@@ -16,7 +16,7 @@ public static class ConfigValidator
 	/// Validate a Jeebs config file against the schema.
 	/// </summary>
 	/// <param name="path">Absolute path to Jeebs configuration file.</param>
-	/// <returns>Whether or not the config file is valid.</returns>
+	/// <returns>True if the config file is valid - otherwise an exception is thrown.</returns>
 	/// <exception cref="FileNotFoundException"/>
 	/// <exception cref="ConfigSchemaValidationFailedException"/>
 	public static bool Validate(string path)

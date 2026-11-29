@@ -16,7 +16,7 @@ public static partial class LoggerConfigurationExtensions
 	/// <summary>
 	/// Configure all enabled <see cref="ILoggingProvider"/> services.
 	/// </summary>
-	/// <param name="serilog">Seilog configuration object.</param>
+	/// <param name="serilog">Serilog configuration object.</param>
 	/// <param name="jeebs">JeebsConfig.</param>
 	internal static void ConfigureProviders(ref LoggerConfiguration serilog, JeebsConfig jeebs)
 	{

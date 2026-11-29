@@ -73,7 +73,7 @@ public abstract class AuthControllerBase : Mvc.Controllers.MvcController
 		View(new SignInModel());
 
 	/// <summary>
-	/// Check TOTP requirement or perform sign in.
+	/// Validate credentials and perform sign in.
 	/// </summary>
 	/// <param name="model">SignInModel.</param>
 	[HttpPost, ValidateAntiForgeryToken]

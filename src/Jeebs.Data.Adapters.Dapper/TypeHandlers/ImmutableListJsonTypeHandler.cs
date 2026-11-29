@@ -9,7 +9,7 @@ namespace Jeebs.Data.Adapters.Dapper.TypeHandlers;
 /// <summary>
 /// ImmutableList JsonTypeHandler.
 /// </summary>
-/// <typeparam name="T">Enumerated type.</typeparam>
+/// <typeparam name="T">List item type.</typeparam>
 public sealed class ImmutableListJsonTypeHandler<T> : JsonTypeHandler<ImmutableList<T>>
 {
 	/// <summary>

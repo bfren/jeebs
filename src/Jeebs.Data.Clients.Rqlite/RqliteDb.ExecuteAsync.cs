@@ -12,7 +12,12 @@ public abstract partial class RqliteDb : Db
 	public override Task<Result<bool>> ExecuteAsync(string query, object? param) =>
 		ExecuteAsync(true, (query, param ?? new()));
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Run <paramref name="commands"/>, optionally as a single rqlite transaction.
+	/// </summary>
+	/// <param name="asSingleTransaction">If true, run all commands in one transaction.</param>
+	/// <param name="commands">Queries and parameters.</param>
+	/// <returns>True if every command affected at least one row.</returns>
 	public async Task<Result<bool>> ExecuteAsync(bool asSingleTransaction, params (string query, object param)[] commands)
 	{
 		using var c = Connect();

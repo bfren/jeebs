@@ -9,7 +9,7 @@ public static partial class ServiceCollectionExtensions
 {
 	/// <summary>
 	/// Add distributed memory cache implementation to the service collection,
-	/// and register a distribute cache implementation of <see cref="ICacheService"/>.
+	/// and register a distributed cache implementation of <see cref="ICacheService"/>.
 	/// </summary>
 	/// <param name="this">IServiceCollection.</param>
 	/// <returns>IServiceCollection.</returns>

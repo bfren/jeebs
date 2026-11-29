@@ -21,7 +21,7 @@ public sealed partial class DapperAdapter : IAdapter
 	public ITypeMapper Mapper { get; init; }
 
 	/// <summary>
-	/// [Optional] Caching service.
+	/// Caching service - a <see cref="NullCacheService"/> when there is no cache.
 	/// </summary>
 	private ICacheService Cache { get; init; }
 

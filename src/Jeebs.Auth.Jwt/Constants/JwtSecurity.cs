@@ -27,7 +27,7 @@ public static class JwtSecurity
 	public static readonly string KeyWrapAlgorithm = JwtConstants.DirectKeyUseAlg;
 
 	/// <summary>
-	/// Minimum length of signing key (in bytes)
+	/// Minimum length of encrypting key (in bytes)
 	/// </summary>
 	public static readonly int EncryptingKeyBytes = 64;
 

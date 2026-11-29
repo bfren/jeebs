@@ -18,7 +18,7 @@ public static partial class ImageF
 	/// <para>
 	/// GNU General Public License, version 2
 	/// http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-	/// </para>		///
+	/// </para>
 	/// </summary>
 	/// <param name="imgWidth">Original image width.</param>
 	/// <param name="imgHeight">Original image height.</param>

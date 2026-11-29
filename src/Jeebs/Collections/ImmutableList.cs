@@ -83,7 +83,7 @@ public record class ImmutableList<T> : IImmutableList<T>, IEquatable<ImmutableLi
 	/// Compare sequences.
 	/// </summary>
 	/// <param name="other">Another list to compare with this one.</param>
-	/// <returns>True if <see cref="this"/> and <paramref name="other"/> are equal.</returns>
+	/// <returns>True if this list and <paramref name="other"/> contain the same items in the same order.</returns>
 	public virtual bool Equals(ImmutableList<T>? other) =>
 		other switch
 		{

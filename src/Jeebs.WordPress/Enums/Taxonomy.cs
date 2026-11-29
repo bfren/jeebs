@@ -34,12 +34,12 @@ public sealed record class Taxonomy : Enumerated
 	public static readonly Taxonomy PostTag = new("post_tag");
 
 	/// <summary>
-	/// Link.
+	/// Link Category.
 	/// </summary>
 	public static readonly Taxonomy LinkCategory = new("link_category");
 
 	/// <summary>
-	/// Menu Item.
+	/// Navigation Menu.
 	/// </summary>
 	public static readonly Taxonomy NavMenu = new("nav_menu");
 

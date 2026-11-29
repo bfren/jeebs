@@ -461,7 +461,7 @@ public static class BibleBooks
 		[with([Romans, FirstCorinthians, SecondCorinthians, Galatians, Ephesians, Philippians, Colossians, FirstThessalonians, SecondThessalonians, FirstTimothy, SecondTimothy, Titus, Philemon])];
 
 	/// <summary>
-	/// Epistles.
+	/// Epistles and Revelation.
 	/// </summary>
 	public static List<string> Epistles =>
 		[with([.. PaulineLetters, Hebrews, James, FirstPeter, SecondPeter, FirstJohn, SecondJohn, ThirdJohn, Jude, Revelation])];

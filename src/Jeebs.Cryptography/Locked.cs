@@ -65,7 +65,7 @@ public sealed class Locked<T> : Locked
 	/// Unlock this box and decrypt contents.
 	/// </summary>
 	/// <param name="key">Encryption Key.</param>
-	/// <result>Unlocked box.</result>
+	/// <returns>Unlocked box.</returns>
 	public Result<Lockable<T>> Unlock(byte[] key) =>
 		CryptoF.Unlock(this, key);
 
@@ -73,7 +73,7 @@ public sealed class Locked<T> : Locked
 	/// Unlock this box and decrypt contents.
 	/// </summary>
 	/// <param name="key">Encryption Key.</param>
-	/// <result>Unlocked box.</result>
+	/// <returns>Unlocked box.</returns>
 	public Result<Lockable<T>> Unlock(string key) =>
 		CryptoF.Unlock(this, HashKey(key));
 

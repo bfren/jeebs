@@ -7,9 +7,9 @@ using Jeebs.Functions;
 namespace Jeebs.Data.Clients.PostgreSql.TypeHandlers;
 
 /// <summary>
-/// ImmutableList JsonTypeHandler.
+/// ImmutableList JsonbTypeHandler.
 /// </summary>
-/// <typeparam name="T">Enumerated type.</typeparam>
+/// <typeparam name="T">List item type.</typeparam>
 public sealed class ImmutableListJsonbTypeHandler<T> : JsonbTypeHandler<ImmutableList<T>>
 {
 	/// <summary>

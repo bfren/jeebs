@@ -87,7 +87,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 		};
 
 	/// <summary>
-	/// Parse a given name and return the correct Enum value - or throw an exception if no match is found.
+	/// Parse a given name and return the matching value - or a failure if no match is found.
 	/// </summary>
 	/// <typeparam name="T">Enum value type.</typeparam>
 	/// <param name="name">Enum name.</param>
@@ -167,7 +167,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 		e.ToString();
 
 	/// <summary>
-	/// Compare an enumerated type with a value type
+	/// Compare an enumerated value with a string.
 	/// <para>The name of <paramref name="l"/> will be compared to <paramref name="r"/></para>
 	/// </summary>
 	/// <param name="l">Enumerated.</param>
@@ -176,7 +176,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 		l.Equals(r);
 
 	/// <summary>
-	/// Compare an enumerated type with a value type
+	/// Compare an enumerated value with a string.
 	/// <para>The name of <paramref name="l"/> will be compared to <paramref name="r"/></para>
 	/// </summary>
 	/// <param name="l">Value.</param>
@@ -185,7 +185,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 		r.Equals(l);
 
 	/// <summary>
-	/// Compare an enumerated type with a value type
+	/// Compare an enumerated value with a string.
 	/// <para>The name of <paramref name="l"/> will be compared to <paramref name="r"/></para>
 	/// </summary>
 	/// <param name="l">Enumerated.</param>
@@ -194,7 +194,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 		!l.Equals(r);
 
 	/// <summary>
-	/// Compare an enumerated type with a value type
+	/// Compare an enumerated value with a string.
 	/// <para>The name of <paramref name="l"/> will be compared to <paramref name="r"/></para>
 	/// </summary>
 	/// <param name="l">Value.</param>

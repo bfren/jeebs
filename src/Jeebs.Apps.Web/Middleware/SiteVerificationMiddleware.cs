@@ -22,7 +22,7 @@ public sealed class SiteVerificationMiddleware : IMiddleware
 	/// <summary>
 	/// Set Site Verification configuration.
 	/// </summary>
-	/// <param name="config">JeebsConfig.</param>
+	/// <param name="config">VerificationConfig.</param>
 	public SiteVerificationMiddleware(IOptions<VerificationConfig> config) =>
 		this.config = config.Value;
 

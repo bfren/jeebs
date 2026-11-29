@@ -11,7 +11,7 @@ public static partial class ThreadF
 	/// <summary>
 	/// Start a task and forget about it.
 	/// </summary>
-	/// <param name="task">The task be anything you want - doesn't matter.</param>
+	/// <param name="task">The task to run.</param>
 	public static void FireAndForget(Func<Task> task) =>
 		_ = Task.Run(task);
 

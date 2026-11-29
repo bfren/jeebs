@@ -69,13 +69,12 @@ public interface IQueryParts
 	bool SortRandom { get; init; }
 
 	/// <summary>
-	/// Maximum number of results to return (if null will select all rows) - default is 10.
+	/// Maximum number of results to return (if null will select all rows).
 	/// </summary>
 	ulong? Maximum { get; init; }
 
 	/// <summary>
-	/// The number of results to skip<br/>
-	/// Note: setting this will do nothing if <see cref="Maximum"/> is not also set
+	/// The number of results to skip.
 	/// </summary>
 	ulong Skip { get; init; }
 }

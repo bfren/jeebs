@@ -6,6 +6,6 @@ using Jeebs.WordPress.Entities.Ids;
 namespace Jeebs.WordPress.Entities;
 
 /// <summary>
-/// UserMeta entity.
+/// UserMeta entity with ID properties.
 /// </summary>
 public abstract record class WpUserMetaEntityWithId : WithId<WpUserMetaId, ulong>;

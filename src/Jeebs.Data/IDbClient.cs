@@ -49,7 +49,7 @@ public interface IDbClient
 	/// Escape a column.
 	/// </summary>
 	/// <param name="column">Column.</param>
-	/// <param name="withAlias">[Optional] If true, will escape and add the column alias as well.</param>
+	/// <param name="withAlias">If true, will escape and add the column alias as well.</param>
 	string Escape(IColumn column, bool withAlias);
 
 	/// <summary>
@@ -62,7 +62,7 @@ public interface IDbClient
 	/// Escape a column with its table name.
 	/// </summary>
 	/// <param name="column">Column.</param>
-	/// <param name="withAlias">[Optional] If true, will escape and add the column alias as well.</param>
+	/// <param name="withAlias">If true, will escape and add the column alias as well.</param>
 	string EscapeWithTable(IColumn column, bool withAlias);
 
 	/// <summary>
@@ -84,7 +84,7 @@ public interface IDbClient
 	string GetParamRef(string paramName);
 
 	/// <summary>
-	/// Join a list of columns or parameters to be used in a query, e.g. to (@P0,@P1,@P2).
+	/// Join a list of columns or parameters to be used in a query, e.g. to (@P0, @P1, @P2).
 	/// </summary>
 	/// <param name="objects">Objects to join.</param>
 	/// <param name="wrap">If true, the list will be wrapped (usually in parentheses).</param>
@@ -130,7 +130,7 @@ public interface IDbClient
 	/// Return a query to update a single entity.
 	/// </summary>
 	/// <typeparam name="TEntity">Entity type.</typeparam>
-	/// <typeparam name="TModel">Return model type.</typeparam>
+	/// <typeparam name="TModel">Model type whose properties select the columns to update.</typeparam>
 	/// <remarks>The query expects the ID as a parameter named Id.</remarks>
 	Result<string> GetUpdateQuery<TEntity, TModel>()
 		where TEntity : IWithId;

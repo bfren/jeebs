@@ -12,7 +12,7 @@ public static partial class ClaimsPrincipalExtensions
 	/// <summary>
 	/// Returns the ID of the current user.
 	/// </summary>
-	/// <param name="this">CLaimsPrincipal.</param>
+	/// <param name="this">ClaimsPrincipal.</param>
 	/// <remarks>User ID or None if not logged in.</remarks>
 	public static Maybe<AuthUserId> GetUserId(this ClaimsPrincipal @this) =>
 		@this.GetClaim(CT.UserId)

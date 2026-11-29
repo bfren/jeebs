@@ -14,7 +14,7 @@ namespace Jeebs.Auth.Data.Tables;
 public sealed record class AuthUserTable() : Table(AuthDb.Schema, TableName)
 {
 	/// <summary>
-	/// Table name will be added as a prefix to all column names.
+	/// Table name - also used, by convention, as the prefix of every column name.
 	/// </summary>
 	public static readonly string TableName = "user";
 
@@ -37,7 +37,7 @@ public sealed record class AuthUserTable() : Table(AuthDb.Schema, TableName)
 	public string GivenName =>
 		"user_given_name";
 
-	/// <inheritdoc cref="AuthUserModel{TRole}.FriendlyName"/>
+	/// <inheritdoc cref="AuthUserModel{TRole}.FamilyName"/>
 	public string FamilyName =>
 		"user_family_name";
 

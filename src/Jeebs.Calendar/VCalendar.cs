@@ -65,7 +65,7 @@ public class VCalendar(CalendarModel calendar, string tzid) : CalendarBase(calen
 	}
 
 	/// <summary>
-	/// Get GMT Timezone.
+	/// Get the Europe/London timezone (GMT / BST).
 	/// </summary>
 	/// <returns>Timezone string.</returns>
 	internal static string GetTimezoneGmt()

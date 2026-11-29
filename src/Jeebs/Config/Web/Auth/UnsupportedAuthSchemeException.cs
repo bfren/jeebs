@@ -21,7 +21,7 @@ public sealed class UnsupportedAuthSchemeException : Exception
 	public UnsupportedAuthSchemeException() { }
 
 	/// <inheritdoc/>
-	/// <param name="scheme">Service type (e.g. 'cookies').</param>
+	/// <param name="scheme">Authentication scheme (e.g. 'cookies').</param>
 	public UnsupportedAuthSchemeException(string scheme) : base(string.Format(CultureInfo.InvariantCulture, Format, scheme)) { }
 
 	/// <inheritdoc/>

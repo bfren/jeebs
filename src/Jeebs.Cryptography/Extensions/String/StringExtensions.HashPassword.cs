@@ -15,7 +15,8 @@ public static partial class StringExtensions
 		PasswordHash.StrengthArgon.Interactive;
 
 	/// <summary>
-	/// Hash a password using argon2id - returns hash containing the salt (of length 128 bytes).
+	/// Hash a password using argon2id - returns an encoded hash string that includes the salt and settings
+	/// (or an empty string if <paramref name="this"/> is null or whitespace).
 	/// </summary>
 	/// <param name="this">Password to hash.</param>
 	public static string HashPassword(this string @this)

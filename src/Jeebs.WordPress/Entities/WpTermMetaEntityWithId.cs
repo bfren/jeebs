@@ -6,6 +6,6 @@ using Jeebs.WordPress.Entities.Ids;
 namespace Jeebs.WordPress.Entities;
 
 /// <summary>
-/// TermMeta entity.
+/// TermMeta entity with ID properties.
 /// </summary>
 public abstract record class WpTermMetaEntityWithId : WithId<WpTermMetaId, ulong>;
