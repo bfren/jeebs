@@ -24,6 +24,22 @@ public class AssertWhereNotIn_Tests : Setup
 	}
 
 	[Fact]
+	public void With_List__Asserts_WhereNotIn()
+	{
+		// Arrange
+		var fluent = Create();
+		var values = new[] { Rnd.Str, Rnd.Str };
+		List<string> list = [.. values];
+		fluent.WhereNotIn(x => x.Foo, list);
+
+		// Act
+		var action = (ICall c) => FluentQueryHelper.AssertWhereNotIn<TestEntity, string>(c, x => x.Foo, values);
+
+		// Assert
+		fluent.AssertCalls(action);
+	}
+
+	[Fact]
 	public void Incorrect_Method__Throws_MethodNameException()
 	{
 		// Arrange
