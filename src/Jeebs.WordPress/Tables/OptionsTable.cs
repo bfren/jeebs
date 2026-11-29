@@ -31,12 +31,6 @@ public sealed record class OptionsTable : Table
 		"option_value";
 
 	/// <summary>
-	/// IsAutoloaded.
-	/// </summary>
-	public string IsAutoloaded =>
-		"autoload";
-
-	/// <summary>
 	/// Create object.
 	/// </summary>
 	/// <param name="prefix">Table prefix.</param>

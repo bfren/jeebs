@@ -17,9 +17,4 @@ public abstract record class WpOptionEntity : WpOptionEntityWithId
 	/// Value.
 	/// </summary>
 	public string Value { get; init; } = string.Empty;
-
-	/// <summary>
-	/// IsAutoloaded.
-	/// </summary>
-	public bool IsAutoloaded { get; init; }
 }
