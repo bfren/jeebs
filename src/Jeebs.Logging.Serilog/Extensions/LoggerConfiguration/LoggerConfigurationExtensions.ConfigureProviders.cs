@@ -52,10 +52,10 @@ public static partial class LoggerConfigurationExtensions
 						  from p in providers.GetValueOrNone(d.type)
 						  select (p, d.name);
 
-			if (service is Some<(ILoggingProvider provider, string name)> s)
+			if (service is Some<(ILoggingProvider provider, string name)>(var (provider, name)))
 			{
 				// Configure the provider and keep track of whether at least one is successfully configured
-				var configure = s.Value.provider.Configure(serilog, jeebs, s.Value.name, providerMinimum);
+				var configure = provider.Configure(serilog, jeebs, name, providerMinimum);
 				atLeastOneEnabled = atLeastOneEnabled || configure.IsTrue();
 
 				// Output any errors to the console
