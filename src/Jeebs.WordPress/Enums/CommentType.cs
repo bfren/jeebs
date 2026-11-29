@@ -26,6 +26,16 @@ public sealed record class CommentType : Enumerated
 	/// </summary>
 	public static readonly CommentType Pingback = new("pingback");
 
+	/// <summary>
+	/// Comment (WordPress 5.5 and later store normal comments as 'comment' instead of blank).
+	/// </summary>
+	public static readonly CommentType Comment = new("comment");
+
+	/// <summary>
+	/// Trackback comment.
+	/// </summary>
+	public static readonly CommentType Trackback = new("trackback");
+
 	#endregion Default Comment Types
 
 	/// <summary>
@@ -33,5 +43,5 @@ public sealed record class CommentType : Enumerated
 	/// </summary>
 	/// <param name="name">Value name.</param>
 	public static CommentType Parse(string name) =>
-		Parse(name, values: [Blank, Pingback]).Unwrap(_ => Blank);
+		Parse(name, values: [Blank, Pingback, Comment, Trackback]).Unwrap(_ => Blank);
 }

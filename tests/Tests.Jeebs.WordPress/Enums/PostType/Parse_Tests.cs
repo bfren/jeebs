@@ -13,7 +13,18 @@ public class Parse_Tests
 			{ "nav_menu_item", PostType.MenuItem },
 			{ "page", PostType.Page },
 			{ "post", PostType.Post },
-			{ "revision", PostType.Revision }
+			{ "revision", PostType.Revision },
+			{ "custom_css", PostType.CustomCss },
+			{ "customize_changeset", PostType.CustomizeChangeset },
+			{ "oembed_cache", PostType.OEmbedCache },
+			{ "user_request", PostType.UserRequest },
+			{ "wp_block", PostType.Block },
+			{ "wp_template", PostType.Template },
+			{ "wp_template_part", PostType.TemplatePart },
+			{ "wp_global_styles", PostType.GlobalStyles },
+			{ "wp_navigation", PostType.Navigation },
+			{ "wp_font_family", PostType.FontFamily },
+			{ "wp_font_face", PostType.FontFace }
 		};
 
 	[Theory]
