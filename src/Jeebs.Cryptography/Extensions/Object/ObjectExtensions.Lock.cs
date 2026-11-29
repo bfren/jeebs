@@ -8,7 +8,7 @@ namespace Jeebs.Cryptography;
 public static partial class ObjectExtensions
 {
 	/// <summary>
-	/// Create a Locked box by encrypting <paramref name="this"/> using the specified key and return it serialised as JSON.
+	/// Create a Locked box by encrypting <paramref name="this"/> using the specified key.
 	/// </summary>
 	/// <typeparam name="T">Type of object being encrypted.</typeparam>
 	/// <param name="this">Value to encrypt.</param>
@@ -18,7 +18,7 @@ public static partial class ObjectExtensions
 		CryptoF.Lock(@this, key);
 
 	/// <summary>
-	/// Create a Locked box by encrypting <paramref name="this"/> using the specified key and return it serialised as JSON.
+	/// Create a Locked box by encrypting <paramref name="this"/> using the specified key.
 	/// </summary>
 	/// <typeparam name="T">Type of object being encrypted.</typeparam>
 	/// <param name="this">Value to encrypt.</param>

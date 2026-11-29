@@ -13,7 +13,7 @@ namespace Jeebs.Data.Repository;
 /// Build a database query using fluent syntax.
 /// </summary>
 /// <typeparam name="TEntity">Entity type.</typeparam>
-/// <typeparam name="TId">StrongId type.</typeparam>
+/// <typeparam name="TId">Entity ID type.</typeparam>
 public interface IFluentQuery<TEntity, TId>
 	where TEntity : IWithId
 	where TId : class, IMonad, new()
@@ -48,7 +48,7 @@ public interface IFluentQuery<TEntity, TId>
 	/// </summary>
 	/// <typeparam name="TValue">Column value type.</typeparam>
 	/// <param name="columnAlias">Column alias.</param>
-	/// <param name="values">Array of column values.</param>
+	/// <param name="values">Column values.</param>
 	IFluentQuery<TEntity, TId> WhereIn<TValue>(string columnAlias, IEnumerable<TValue> values);
 
 	/// <inheritdoc cref="WhereIn{TValue}(string, IEnumerable{TValue})"/>
@@ -59,10 +59,10 @@ public interface IFluentQuery<TEntity, TId>
 	/// </summary>
 	/// <typeparam name="TValue">Column value type.</typeparam>
 	/// <param name="columnAlias">Column alias.</param>
-	/// <param name="values">Array of column values.</param>
+	/// <param name="values">Column values.</param>
 	IFluentQuery<TEntity, TId> WhereNotIn<TValue>(string columnAlias, IEnumerable<TValue> values);
 
-	/// <inheritdoc cref="WhereNotIn{TValue}(Expression{Func{TEntity, TValue}}, IEnumerable{TValue})"/>
+	/// <inheritdoc cref="WhereNotIn{TValue}(string, IEnumerable{TValue})"/>
 	IFluentQuery<TEntity, TId> WhereNotIn<TValue>(Expression<Func<TEntity, TValue>> aliasSelector, IEnumerable<TValue> values);
 
 	/// <summary>
@@ -125,7 +125,8 @@ public interface IFluentQuery<TEntity, TId>
 	#region Count
 
 	/// <summary>
-	/// Return the number of rows matching the query.
+	/// Return the number of rows matching the query (fails if there were build errors or no WHERE
+	/// predicates have been added).
 	/// </summary>
 	Task<Result<long>> CountAsync();
 
@@ -134,7 +135,8 @@ public interface IFluentQuery<TEntity, TId>
 	#region Query
 
 	/// <summary>
-	/// Execute the query and return multiple items.
+	/// Execute the query and return multiple items (fails if there were build errors or no WHERE
+	/// predicates have been added).
 	/// </summary>
 	/// <typeparam name="TModel">Return model type.</typeparam>
 	/// <returns>List of matching items.</returns>

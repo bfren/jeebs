@@ -99,7 +99,7 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 	}
 
 	/// <summary>
-	/// Get the current DateTime.
+	/// Convert to a UTC DateTime - fails if any part is invalid.
 	/// </summary>
 	public Result<DateTime> ToDateTime() =>
 		IsValidDateTime() switch

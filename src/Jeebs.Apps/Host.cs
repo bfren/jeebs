@@ -9,7 +9,7 @@ using Microsoft.Extensions.Hosting;
 namespace Jeebs.Apps;
 
 /// <summary>
-/// Uses .NET 6 hosting model, with default options.
+/// Create, configure and run an <see cref="IHost"/> with default Jeebs configuration.
 /// </summary>
 public static class Host
 {

@@ -20,6 +20,14 @@ public sealed class DropUpdateLastSignInProcedure : Migration
 	/// Migrate up
 	/// </summary>
 	protected override void Up() => Execute($@"
+		DROP FUNCTION IF EXISTS {AuthDb.Schema}.{Procedures.UpdateUserLastSignIn}(bigint)
+		;
+	");
+
+	/// <summary>
+	/// Migrate down
+	/// </summary>
+	protected override void Down() => Execute($@"
 		CREATE OR REPLACE FUNCTION {AuthDb.Schema}.{Procedures.UpdateUserLastSignIn}(
 			id bigint DEFAULT 0)
 			RETURNS boolean
@@ -34,14 +42,6 @@ public sealed class DropUpdateLastSignInProcedure : Migration
 			RETURN FOUND;
 		END;
 		$BODY$
-		;
-	");
-
-	/// <summary>
-	/// Migrate down
-	/// </summary>
-	protected override void Down() => Execute($@"
-		DROP FUNCTION IF EXISTS {AuthDb.Schema}.{Procedures.UpdateUserLastSignIn}(bigint)
 		;
 	");
 }

@@ -12,7 +12,7 @@ public static class CacheProfiles
 	/// Specifies no caching.
 	/// </summary>
 	/// <remarks>
-	/// It is a constant so it can be used in the <see cref="Microsoft.AspNetCore.Mvc.CacheProfile"/> attribute.
+	/// It is a constant so it can be used as the CacheProfileName in the <see cref="Microsoft.AspNetCore.Mvc.ResponseCacheAttribute"/> attribute.
 	/// </remarks>
 	public const string None = nameof(None);
 
@@ -20,7 +20,7 @@ public static class CacheProfiles
 	/// Specifies default caching profile.
 	/// </summary>
 	/// <remarks>
-	/// It is a constant so it can be used in the <see cref="Microsoft.AspNetCore.Mvc.CacheProfile"/> attribute.
+	/// It is a constant so it can be used as the CacheProfileName in the <see cref="Microsoft.AspNetCore.Mvc.ResponseCacheAttribute"/> attribute.
 	/// </remarks>
 	public const string Default = nameof(Default);
 }

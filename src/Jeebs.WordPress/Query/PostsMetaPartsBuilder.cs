@@ -10,7 +10,7 @@ using Jeebs.WordPress.Entities.Ids;
 
 namespace Jeebs.WordPress.Query;
 
-/// <inheritdoc cref="IQueryPostsPartsBuilder"/>
+/// <inheritdoc cref="IQueryPostsMetaPartsBuilder"/>
 public sealed class PostsMetaPartsBuilder : PartsBuilder<WpPostMetaId>, IQueryPostsMetaPartsBuilder
 {
 	/// <inheritdoc/>

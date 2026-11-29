@@ -41,7 +41,7 @@ public sealed record class KeyVaultConfig : IOptions<KeyVaultConfig>
 
 	/// <summary>
 	/// Only returns True if <see cref="Name"/>, <see cref="TenantId"/>,
-	/// <see cref="ClientId"/> and <see cref="ClientSecret"/> are all not null or empty.
+	/// <see cref="ClientId"/> and <see cref="ClientSecret"/> are all not null, empty or whitespace.
 	/// </summary>
 	public bool IsValid =>
 		!string.IsNullOrWhiteSpace(Name)

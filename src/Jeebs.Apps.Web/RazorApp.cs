@@ -13,9 +13,6 @@ namespace Jeebs.Apps.Web;
 /// <summary>
 /// Razor Pages Web Application - see <see cref="MvcApp"/>.
 /// </summary>
-/// <remarks>
-/// Create Razor application.
-/// </remarks>
 public class RazorApp : MvcApp
 {
 	#region Run

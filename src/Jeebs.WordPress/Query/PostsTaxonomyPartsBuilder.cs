@@ -12,7 +12,7 @@ using Jeebs.WordPress.Enums;
 
 namespace Jeebs.WordPress.Query;
 
-/// <inheritdoc cref="IQueryPostsPartsBuilder"/>
+/// <inheritdoc cref="IQueryPostsTaxonomyPartsBuilder"/>
 public sealed class PostsTaxonomyPartsBuilder : PartsBuilder<WpTermId>, IQueryPostsTaxonomyPartsBuilder
 {
 	/// <inheritdoc/>

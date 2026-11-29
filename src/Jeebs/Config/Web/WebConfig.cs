@@ -26,7 +26,7 @@ public sealed record class WebConfig : IOptions<WebConfig>
 	public Redirections.RedirectionsConfig Redirections { get; init; } = [];
 
 	/// <summary>
-	/// SiteVerificationConfig.
+	/// Site verification configuration.
 	/// </summary>
 	public Verification.VerificationConfig Verification { get; init; } = new();
 

@@ -25,7 +25,7 @@ public sealed partial record class FluentQuery<TEntity, TId> : IFluentQuery<TEnt
 	internal IList<Failure> Errors { get; private init; } = [];
 
 	/// <summary>
-	/// Log (should come with the context of the calling class).
+	/// Log (with the context of FluentQuery{TEntity, TId}).
 	/// </summary>
 	internal ILog Log { get; private init; }
 
@@ -43,8 +43,8 @@ public sealed partial record class FluentQuery<TEntity, TId> : IFluentQuery<TEnt
 	/// Create object.
 	/// </summary>
 	/// <param name="db">Database instance.</param>
-	/// <param name="mapper">IMapper.</param>
-	/// <param name="log">ILog (should come with the context of the calling class).</param>
+	/// <param name="mapper">IEntityMapper.</param>
+	/// <param name="log">ILog (with the context of FluentQuery{TEntity, TId}).</param>
 	internal FluentQuery(IDb db, IEntityMapper mapper, ILog log)
 	{
 		(Db, Log) = (db, log);

@@ -8,13 +8,11 @@ namespace Jeebs.Cryptography.Functions;
 public static partial class CryptoF
 {
 	/// <summary>
-	/// Validates the specified contents and returns a successful result if the value is not null; otherwise, returns a
-	/// failed result indicating that the contents are required.
+	/// Serialise <paramref name="contents"/> as JSON, or return a failure if they are null.
 	/// </summary>
-	/// <typeparam name="T">The type of the contents to validate.</typeparam>
-	/// <param name="contents">The value to validate. Cannot be null.</param>
-	/// <returns>A <see cref="Result{T}"/> containing the validated contents if not null; otherwise, a failed result with an error
-	/// message.</returns>
+	/// <typeparam name="T">The type of the contents.</typeparam>
+	/// <param name="contents">The value to serialise (null returns a failure).</param>
+	/// <returns>JSON-serialised <paramref name="contents"/>, or a failure if they are null.</returns>
 	internal static Result<string> CheckContents<T>(T contents) =>
 		contents switch
 		{

@@ -104,7 +104,7 @@ public interface IDb
 	/// </summary>
 	/// <param name="query">Query text.</param>
 	/// <param name="param">Query parameters.</param>
-	/// <returns>Whether or not the query was successful.</returns>
+	/// <returns>True if any rows were affected, false if none were.</returns>
 	Task<Result<bool>> ExecuteAsync(string query, object? param);
 
 	/// <summary>

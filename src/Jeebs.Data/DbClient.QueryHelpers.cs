@@ -84,7 +84,7 @@ public abstract partial class DbClient : IDbClient
 	/// Add version to where string for <see cref="GetUpdateQuery(ITableName, IColumnList, IColumn, IColumn?)"/>
 	/// and <see cref="GetDeleteQuery(ITableName, IColumn, IColumn?)"/>
 	/// </summary>
-	/// <param name="sql">SQL query StringBuilder.</param>
+	/// <param name="sql">WHERE clause so far (the version predicate is appended with AND if it is not empty).</param>
 	/// <param name="versionColumn">[Optional] Version column.</param>
 	protected virtual string AddVersionToWhere(string sql, IColumn? versionColumn)
 	{

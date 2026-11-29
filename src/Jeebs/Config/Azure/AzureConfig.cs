@@ -16,9 +16,9 @@ public sealed record class AzureConfig : IOptions<AzureConfig>
 	public static readonly string Key = JeebsConfig.Key + ":azure";
 
 	/// <summary>
-	/// KeyVaultConfig.
+	/// Azure Key Vault configuration.
 	/// </summary>
-	public KeyVault.KeyVaultConfig Redirections { get; init; } = new();
+	public KeyVault.KeyVaultConfig KeyVault { get; init; } = new();
 
 	/// <inheritdoc/>
 	AzureConfig IOptions<AzureConfig>.Value =>

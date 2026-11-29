@@ -14,7 +14,7 @@ public static partial class ClaimsPrincipalExtensions
 	/// <summary>
 	/// Returns whether or not the current user is a Super user.
 	/// </summary>
-	/// <param name="this">CLaimsPrincipal.</param>
+	/// <param name="this">ClaimsPrincipal.</param>
 	/// <returns>True if the current user has Super permissions.</returns>
 	public static bool IsSuper(this ClaimsPrincipal @this) =>
 		@this.HasClaim(CT.IsSuper);

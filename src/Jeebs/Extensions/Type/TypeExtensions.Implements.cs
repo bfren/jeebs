@@ -8,19 +8,21 @@ namespace Jeebs;
 public static partial class TypeExtensions
 {
 	/// <summary>
-	/// True if <paramref name="this"/> implements <typeparamref name="T"/>.
+	/// True if reference type <paramref name="this"/> is a subclass of / implements <typeparamref name="T"/>
+	/// (false for value types and for <typeparamref name="T"/> itself).
 	/// </summary>
-	/// <typeparam name="T">Implementation type.</typeparam>
-	/// <param name="this">Base type.</param>
+	/// <typeparam name="T">Base / interface type.</typeparam>
+	/// <param name="this">Type to check.</param>
 	/// <returns>Whether or not <paramref name="this"/> implements <typeparamref name="T"/>.</returns>
 	public static bool Implements<T>(this Type @this) =>
 		@this.Implements(typeof(T));
 
 	/// <summary>
-	/// True if <paramref name="this"/> implements <paramref name="type"/>.
+	/// True if reference type <paramref name="this"/> is a subclass of / implements <paramref name="type"/>
+	/// (false for value types and for <paramref name="type"/> itself).
 	/// </summary>
-	/// <param name="this">Base type.</param>
-	/// <param name="type">Implementation type.</param>
+	/// <param name="this">Type to check.</param>
+	/// <param name="type">Base / interface type.</param>
 	/// <returns>Whether or not <paramref name="this"/> implements <paramref name="type"/>.</returns>
 	public static bool Implements(this Type @this, Type type)
 	{

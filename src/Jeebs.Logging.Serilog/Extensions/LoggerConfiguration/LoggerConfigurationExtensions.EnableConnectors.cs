@@ -14,7 +14,7 @@ public static partial class LoggerConfigurationExtensions
 	/// <summary>
 	/// Enable all <see cref="ILoggingConnector"/> services.
 	/// </summary>
-	/// <param name="serilog">Seilog configuration object.</param>
+	/// <param name="serilog">Serilog configuration object.</param>
 	/// <param name="jeebs">JeebsConfig.</param>
 	internal static void EnableConnectors(LoggerConfiguration serilog, JeebsConfig jeebs)
 	{

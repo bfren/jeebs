@@ -14,7 +14,7 @@ public interface IAuthJwtProvider
 	/// <summary>
 	/// Generate a new JSON Web Token for the specified user.
 	/// </summary>
-	/// <param name="principal">IPrincipal.</param>
+	/// <param name="principal">ClaimsPrincipal.</param>
 	/// <returns>JSON Web Token.</returns>
 	Result<JsonWebToken> CreateToken(ClaimsPrincipal principal);
 

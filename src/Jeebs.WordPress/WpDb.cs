@@ -17,8 +17,7 @@ namespace Jeebs.WordPress;
 
 /// <inheritdoc cref="IWpDb"/>
 /// <remarks>
-/// It should be registered with a DI container as a singleton to avoid the (expensive) table creation
-/// each time the instance is required
+/// Each WordPress instance creates its own (AddWordPressInstance registers the instance as scoped).
 /// </remarks>
 /// <typeparam name="TC">WpCommentEntity.</typeparam>
 /// <typeparam name="TCm">WpCommentMetaEntity.</typeparam>
@@ -56,7 +55,7 @@ public sealed class WpDb<TC, TCm, TL, TO, TP, TPm, TT, TTm, TTr, TTt, TU, TUm> :
 	public IWpDbSchema Schema { get; private init; }
 
 	/// <summary>
-	/// Create tables and map entity types.
+	/// Build the schema, map entity types to tables and add WordPress type handlers.
 	/// </summary>
 	/// <param name="client">Database client.</param>
 	/// <param name="dbConfig">Database configuration.</param>

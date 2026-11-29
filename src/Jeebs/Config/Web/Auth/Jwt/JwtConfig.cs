@@ -16,12 +16,12 @@ public sealed record class JwtConfig : IOptions<JwtConfig>
 	public static readonly string Key = AuthConfig.Key + ":jwt";
 
 	/// <summary>
-	/// The generated signing key (key is rotated each time the application restarts).
+	/// Key used to sign tokens (at least JwtSecurity.SigningKeyBytes long).
 	/// </summary>
 	public string SigningKey { get; init; } = string.Empty;
 
 	/// <summary>
-	/// The generated signing key (key is rotated each time the application restarts).
+	/// [Optional] Key used to encrypt tokens - if not set, tokens are not encrypted.
 	/// </summary>
 	public string? EncryptingKey { get; init; }
 

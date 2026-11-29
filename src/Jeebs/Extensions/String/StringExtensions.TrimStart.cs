@@ -17,7 +17,7 @@ public static partial class StringExtensions
 		@this.StartsWith(value, StringComparison.InvariantCulture) switch
 		{
 			true =>
-				@this[..@this.IndexOf(value, StringComparison.InvariantCulture)],
+				@this[value.Length..],
 
 			false =>
 				@this

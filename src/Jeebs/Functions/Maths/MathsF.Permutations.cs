@@ -7,7 +7,7 @@ public static partial class MathsF
 {
 	/// <summary>
 	/// Calculate the number of permutations - i.e. the number of ways <paramref name="r"/> objects can be arranged
-	/// among <paramref name="n"/> placesbr/>
+	/// among <paramref name="n"/> places.<br/>
 	/// Use this when <strong>order matters</strong>.
 	/// </summary>
 	/// <remarks>

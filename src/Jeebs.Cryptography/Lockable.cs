@@ -6,7 +6,7 @@ using Jeebs.Cryptography.Functions;
 namespace Jeebs.Cryptography;
 
 /// <summary>
-/// Contains contents that can been encrypted.
+/// Contains contents that can be encrypted.
 /// </summary>
 /// <typeparam name="T">Value type.</typeparam>
 public sealed record class Lockable<T>(T Value) : Lockable, IMonad<Lockable<T>, T>

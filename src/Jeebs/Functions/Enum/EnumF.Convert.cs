@@ -8,12 +8,11 @@ namespace Jeebs.Functions;
 public static partial class EnumF
 {
 	/// <summary>
-	/// Parse an integer value into the specified Enum
-	/// Throws
-	///		KeyNotFoundException when the value does not exist in the specified Enum type
+	/// Start converting an Enum value to another Enum type - use To() to get the result (fails if the value
+	/// is not defined in the target type).
 	/// </summary>
 	/// <typeparam name="TFrom">Enum type.</typeparam>
-	/// <param name="value">The value to parse.</param>
+	/// <param name="value">The value to convert.</param>
 	public static FluentConvert<TFrom> Convert<TFrom>(TFrom value)
 		where TFrom : struct, Enum =>
 		new(value);

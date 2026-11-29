@@ -14,7 +14,7 @@ namespace Jeebs.Functions;
 public static partial class TypeF
 {
 	/// <summary>
-	/// Return list of all loaded assembly names - excludes Microsoft.* and System.* assemblies.
+	/// Return names of all assemblies (*.dll) in the application base directory - excludes Microsoft.* and System.*.
 	/// </summary>
 	/// <remarks>
 	/// See https://dotnetcoretutorials.com/2020/07/03/getting-assemblies-is-harder-than-you-think-in-c/.
@@ -47,7 +47,8 @@ public static partial class TypeF
 		}, true);
 
 	/// <summary>
-	/// Return list of all public class types in all loaded assemblies - excludes Microsoft.* and System.* types.
+	/// Return all types from the assemblies in <see cref="AllAssemblyNames"/> - excludes Microsoft.* and System.*
+	/// assemblies.
 	/// </summary>
 	public static Lazy<IEnumerable<Type>> AllTypes { get; } =
 		new(() =>

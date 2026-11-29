@@ -15,7 +15,14 @@ namespace Jeebs.WordPress.Functions;
 
 public static partial class QueryPostsF
 {
-	/// <inheritdoc cref="ExecuteAsync{TModel}(IWpDb, IUnitOfWork, ulong, GetPostsOptions, IContentFilter[])"/>
+	/// <summary>
+	/// Run a query and return multiple items (not paged).
+	/// </summary>
+	/// <typeparam name="TModel">Return value type.</typeparam>
+	/// <param name="db">IWpDb.</param>
+	/// <param name="unitOfWork">IUnitOfWork.</param>
+	/// <param name="opt">Function to return query options.</param>
+	/// <param name="filters">Optional content filters to apply.</param>
 	internal static Task<Result<IEnumerable<TModel>>> ExecuteAsync<TModel>(
 		IWpDb db,
 		IUnitOfWork unitOfWork,

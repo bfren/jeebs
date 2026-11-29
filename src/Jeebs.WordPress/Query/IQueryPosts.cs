@@ -15,7 +15,14 @@ namespace Jeebs.WordPress.Query;
 /// </summary>
 public interface IQueryPosts
 {
-	/// <inheritdoc cref="ExecuteAsync{T}(IWpDb, IUnitOfWork, ulong, GetPostsOptions, IContentFilter[])"/>
+	/// <summary>
+	/// Run a query and return multiple items (not paged).
+	/// </summary>
+	/// <typeparam name="T">Return value type.</typeparam>
+	/// <param name="db">IWpDb.</param>
+	/// <param name="unitOfWork">IUnitOfWork.</param>
+	/// <param name="opt">Function to return query options.</param>
+	/// <param name="filters">Optional content filters to apply.</param>
 	Task<Result<IEnumerable<T>>> ExecuteAsync<T>(
 		IWpDb db,
 		IUnitOfWork unitOfWork,

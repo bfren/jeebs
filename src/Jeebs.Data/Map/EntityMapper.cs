@@ -90,8 +90,7 @@ internal sealed partial class EntityMapper : IEntityMapper, IDisposable
 	private bool disposed;
 
 	/// <summary>
-	/// Suppress garbage collection and clear mapped entities
-	/// https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/implementing-dispose
+	/// Clear mapped entities.
 	/// </summary>
 	public void Dispose()
 	{

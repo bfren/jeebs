@@ -59,7 +59,8 @@ public sealed partial class Dispatcher : IDispatcher
 	}
 
 	/// <summary>
-	/// Use <see cref="Provider"/> to get a service of type <paramref name="genericType"/>.
+	/// Use <see cref="Provider"/> to get the service for <paramref name="genericType"/> closed over
+	/// <paramref name="typeArguments"/>, or null if none is registered.
 	/// </summary>
 	/// <param name="genericType">The generic handler type.</param>
 	/// <param name="typeArguments">Specific type arguments used to create the handler type.</param>

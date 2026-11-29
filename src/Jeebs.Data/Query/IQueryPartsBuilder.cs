@@ -78,7 +78,7 @@ public interface IQueryPartsBuilder<TId>
 		TId? id, IImmutableList<TId> ids);
 
 	/// <summary>
-	/// Add Sort - SortRandom takes precendence over Sort.
+	/// Add Sort - SortRandom takes precedence over Sort.
 	/// </summary>
 	/// <param name="parts">QueryParts.</param>
 	/// <param name="sortRandom">If true, will sort results randomly.</param>

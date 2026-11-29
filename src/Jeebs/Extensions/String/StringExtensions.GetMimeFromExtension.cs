@@ -9,7 +9,7 @@ public static partial class StringExtensions
 	/// Parse the Mime Type of a filename using its extension.
 	/// </summary>
 	/// <param name="this">String object.</param>
-	/// <returns>Mime Type.</returns>
+	/// <returns>Mime Type (or <paramref name="this"/> unchanged if it has no extension).</returns>
 	public static string GetMimeFromExtension(this string @this) =>
 		Modify(@this, () =>
 		{

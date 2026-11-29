@@ -18,9 +18,6 @@ namespace Jeebs.Apps.Web;
 /// <summary>
 /// Web Application - see <see cref="App"/>.
 /// </summary>
-/// <remarks>
-/// Create web application.
-/// </remarks>
 public class WebApp : App
 {
 	#region Run
@@ -179,7 +176,8 @@ public class WebApp : App
 	}
 
 	/// <summary>
-	/// Override to configure authentication and authorisation - it is only called if Auth is enabled.
+	/// Override to configure authentication and authorisation - WebApp only calls it when Auth is enabled,
+	/// and MvcApp always calls it, after routing.
 	/// </summary>
 	/// <remarks>
 	/// Calls to app.UseAuthentication() should come *before* app.UseAuthorization()

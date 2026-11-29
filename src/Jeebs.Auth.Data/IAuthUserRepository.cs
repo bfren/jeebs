@@ -19,9 +19,9 @@ public interface IAuthUserRepository : IRepository<AuthUserEntity, AuthUserId>
 	/// <summary>
 	/// Create a new User.
 	/// </summary>
-	/// <param name="email">Email address (used for login).</param>
+	/// <param name="email">Email address (used for login) - stored trimmed and lower case.</param>
 	/// <param name="plainTextPassword">Password (will be hashed).</param>
-	/// <param name="friendlyName">[Optional] The user's actual name.</param>
+	/// <param name="friendlyName">[Optional] Friendly name for the user interface.</param>
 	/// <returns>New User's ID.</returns>
 	Task<Result<AuthUserId>> CreateAsync(string email, string plainTextPassword, string? friendlyName);
 
@@ -29,7 +29,7 @@ public interface IAuthUserRepository : IRepository<AuthUserEntity, AuthUserId>
 	/// Retrieve a user by email address.
 	/// </summary>
 	/// <typeparam name="TModel">User model type.</typeparam>
-	/// <param name="email">Email address.</param>
+	/// <param name="email">Email address - trimmed and lower cased before the lookup.</param>
 	/// <returns>User Model.</returns>
 	Task<Result<TModel>> RetrieveAsync<TModel>(string email);
 
@@ -37,6 +37,6 @@ public interface IAuthUserRepository : IRepository<AuthUserEntity, AuthUserId>
 	/// Update the user's last sign in to now.
 	/// </summary>
 	/// <param name="userId">User ID.</param>
-	/// <returns>Success or failure.</returns>
+	/// <returns>True if the user's row was updated, false if no user has that ID.</returns>
 	Task<Result<bool>> UpdateLastSignInAsync(AuthUserId userId);
 }

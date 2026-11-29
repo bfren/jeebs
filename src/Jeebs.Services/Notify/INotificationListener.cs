@@ -8,7 +8,7 @@ namespace Jeebs.Services.Notify;
 /// </summary>
 public interface INotificationListener
 {
-	/// <inheritdoc cref="INotifier.Send(string, NotificationLevel)"/>
+	/// <inheritdoc cref="INotifier.Send(string)"/>
 	void Send(string message);
 
 	/// <inheritdoc cref="INotifier.Send(string, NotificationLevel)"/>

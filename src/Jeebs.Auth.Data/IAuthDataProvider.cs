@@ -72,10 +72,11 @@ public interface IAuthDataProvider
 		where TRole : AuthRoleModel;
 
 	/// <summary>
-	/// Validate a User based on their email and password.
+	/// Validate a User based on their email and password - upgrades the stored hash if it was made with
+	/// older settings.
 	/// </summary>
 	/// <param name="email">Email address.</param>
 	/// <param name="password">Password entered by the user.</param>
-	/// <returns>Whether or not the User was validated successfully.</returns>
+	/// <returns>True if the user exists, is enabled and the password is correct, otherwise a failure.</returns>
 	Task<Result<bool>> ValidateUserAsync(string email, string password);
 }

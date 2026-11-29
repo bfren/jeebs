@@ -6,7 +6,7 @@ using System;
 namespace Jeebs.Data.Query.Exceptions;
 
 /// <summary>
-/// Thrown when an entity is not mapped - see <see cref="QueryPartsBuilderWithEntity{TEntity, TId}.Map"/>
+/// Thrown when an entity has not been mapped to a table.
 /// </summary>
 public class EntityNotMappedException : Exception
 {

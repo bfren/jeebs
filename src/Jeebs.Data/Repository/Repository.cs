@@ -20,7 +20,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 		Db;
 
 	/// <summary>
-	/// ILog (should be given a context of the implementing class).
+	/// ILog with the context of IRepository{TEntity, TId}.
 	/// </summary>
 	protected ILog<IRepository<TEntity, TId>> Log { get; private init; }
 
@@ -31,7 +31,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 	/// Inject database and log objects.
 	/// </summary>
 	/// <param name="db">IDb.</param>
-	/// <param name="log">ILog (should be given a context of the implementing class).</param>
+	/// <param name="log">ILog with the context of IRepository{TEntity, TId}.</param>
 	protected Repository(IDb db, ILog<IRepository<TEntity, TId>> log) =>
 		(Db, Log) = (db, log);
 
@@ -40,7 +40,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 		new FluentQuery<TEntity, TId>(Db, Db.Client.EntityMapper, Log.ForContext<FluentQuery<TEntity, TId>>());
 
 	/// <summary>
-	/// Use Debug log by default - override to send elsewhere (or to disable entirely).
+	/// Use Verbose log by default - override to send elsewhere (or to disable entirely).
 	/// </summary>
 	/// <param name="message">Log message.</param>
 	/// <param name="args">Log message arguments.</param>

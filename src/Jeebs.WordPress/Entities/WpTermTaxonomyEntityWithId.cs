@@ -6,6 +6,6 @@ using Jeebs.WordPress.Entities.Ids;
 namespace Jeebs.WordPress.Entities;
 
 /// <summary>
-/// TermTaxonomy entity.
+/// TermTaxonomy entity with ID properties.
 /// </summary>
 public abstract record class WpTermTaxonomyEntityWithId : WithId<WpTermTaxonomyId, ulong>;

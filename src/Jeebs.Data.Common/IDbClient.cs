@@ -17,7 +17,7 @@ public interface IDbClient : Data.IDbClient
 	IAdapter Adapter { get; }
 
 	/// <summary>
-	/// Return an open database connection.
+	/// Create a database connection (not yet opened) for the connection string.
 	/// </summary>
 	/// <param name="connectionString">Database connection string.</param>
 	DbConnection GetConnection(string connectionString);

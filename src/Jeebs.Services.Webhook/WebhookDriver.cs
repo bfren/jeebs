@@ -23,7 +23,7 @@ public abstract class WebhookDriver<TConfig, TMessage> : Driver<TConfig>, IWebho
 	/// Create object.
 	/// </summary>
 	/// <param name="name">Service name.</param>
-	/// <param name="args">WebhookServiceArgs.</param>
+	/// <param name="args">WebhookDriverArgs.</param>
 	protected WebhookDriver(string name, WebhookDriverArgs<TConfig> args) : base(name, args) =>
 		Factory = args.Factory;
 

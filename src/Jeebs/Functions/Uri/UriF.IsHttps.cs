@@ -5,7 +5,11 @@ namespace Jeebs.Functions;
 
 public static partial class UriF
 {
-	/// <inheritdoc cref="IsHttp(string, bool)"/>
+	/// <summary>
+	/// Returns true if <paramref name="input"/> is a valid HTTPS URI.
+	/// </summary>
+	/// <param name="input">Input URI.</param>
+	/// <returns>Whether or not <paramref name="input"/> is a valid HTTPS URI.</returns>
 	public static bool IsHttps(string input) =>
 		IsHttp(input, true);
 }

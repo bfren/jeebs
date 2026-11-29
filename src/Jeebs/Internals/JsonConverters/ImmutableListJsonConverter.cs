@@ -29,10 +29,10 @@ public sealed class ImmutableListJsonConverter<T> : JsonConverter<IImmutableList
 	}
 
 	/// <summary>
-	/// Ensure Paging Values and Items list are serialised separately.
+	/// Write the list as an object with an Items array.
 	/// </summary>
 	/// <param name="writer">Utf8JsonWriter.</param>
-	/// <param name="value">IPagedList.</param>
+	/// <param name="value">IImmutableList.</param>
 	/// <param name="options">JsonSerializerOptions.</param>
 	public override void Write(Utf8JsonWriter writer, IImmutableList<T> value, JsonSerializerOptions options)
 	{

@@ -30,7 +30,7 @@ public sealed record class SlackMessage
 	/// </summary>
 	/// <param name="config">JeebsConfig.</param>
 	/// <param name="text">Message text.</param>
-	/// <param name="level">MessageLevel.</param>
+	/// <param name="level">NotificationLevel.</param>
 	public SlackMessage(JeebsConfig config, string text, NotificationLevel level)
 	{
 		// Set plain text (fallback) message content

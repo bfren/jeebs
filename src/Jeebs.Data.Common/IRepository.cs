@@ -10,7 +10,7 @@ namespace Jeebs.Data.Common;
 /// Repository for an entity type, including CRUD and custom queries.
 /// </summary>
 /// <typeparam name="TEntity">Entity type.</typeparam>
-/// <typeparam name="TId">StrongId type.</typeparam>
+/// <typeparam name="TId">Entity ID type.</typeparam>
 public interface IRepository<TEntity, TId> : Base.IRepository<TEntity, TId>
 	where TEntity : IWithId
 	where TId : class, IMonad, new()

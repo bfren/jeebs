@@ -18,7 +18,7 @@ namespace Jeebs.WordPress;
 public abstract class Wp
 {
 	/// <summary>
-	/// Whether or not the class has been initialised.
+	/// Cache of the WpConfig types that have already been initialised.
 	/// </summary>
 	private static MemoryCache Initialised { get; } = new(new MemoryCacheOptions());
 
@@ -46,10 +46,10 @@ public abstract class Wp
 			return true;
 		});
 
-	/// <inheritdoc/>
+	/// <inheritdoc cref="IWp.RegisterCustomPostTypes"/>
 	public abstract void RegisterCustomPostTypes();
 
-	/// <inheritdoc/>
+	/// <inheritdoc cref="IWp.RegisterCustomTaxonomies"/>
 	public abstract void RegisterCustomTaxonomies();
 }
 
@@ -93,7 +93,7 @@ public abstract class Wp<TConfig, TC, TCm, TL, TO, TP, TPm, TT, TTm, TTr, TTt, T
 		Db;
 
 	/// <summary>
-	/// Create object and register custom fields / post types / taxonomies.
+	/// Create object and register custom post types and taxonomies (once per <typeparamref name="TConfig"/>).
 	/// </summary>
 	/// <param name="dbClient">IDbClient.</param>
 	/// <param name="dbConfig">DbConfig.</param>

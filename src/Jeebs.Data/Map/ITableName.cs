@@ -28,7 +28,7 @@ public interface ITableName
 	string GetFullName(Func<string, string> escape);
 
 	/// <summary>
-	/// Escape and return object <see cref="Schema"/> and <see cref="Name"/> separated by '.',
+	/// Escape and return object <see cref="Schema"/> and <see cref="Name"/> separated by <paramref name="schemaSeparator"/>,
 	/// or simply the <see cref="Name"/> if <see cref="Schema"/> is null
 	/// </summary>
 	/// <param name="escape">Escape function.</param>

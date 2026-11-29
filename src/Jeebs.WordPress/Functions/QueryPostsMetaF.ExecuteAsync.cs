@@ -16,7 +16,7 @@ public static partial class QueryPostsMetaF
 	/// Execute Posts Meta query.
 	/// </summary>
 	/// <typeparam name="TModel">Return Model type.</typeparam>
-	/// <param name="db">IWpDbQuery.</param>
+	/// <param name="db">IWpDb.</param>
 	/// <param name="unitOfWork">IUnitOfWork.</param>
 	/// <param name="opt">Function to return query options.</param>
 	public static Task<Result<IEnumerable<TModel>>> ExecuteAsync<TModel>(IWpDb db, IUnitOfWork unitOfWork, GetPostsMetaOptions opt)

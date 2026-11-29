@@ -9,7 +9,9 @@ namespace Jeebs.Data.Map;
 public interface IEntityMapper
 {
 	/// <summary>
-	/// Map the specified <typeparamref name="TEntity"/> to the specified <paramref name="table"/>.
+	/// Map the specified <typeparamref name="TEntity"/> to the specified <paramref name="table"/> - returns the
+	/// existing map if <typeparamref name="TEntity"/> is already mapped, and throws InvalidTableMapException if
+	/// the table and entity do not match.
 	/// </summary>
 	/// <typeparam name="TEntity">Entity type.</typeparam>
 	/// <typeparam name="TTable">Table type.</typeparam>

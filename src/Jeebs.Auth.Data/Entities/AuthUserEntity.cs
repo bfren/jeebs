@@ -17,7 +17,7 @@ public sealed record class AuthUserEntity : AuthUserModel<AuthRoleEntity>, IWith
 	public long Version { get; init; }
 
 	/// <summary>
-	/// The user's encrypted password.
+	/// The user's hashed password.
 	/// </summary>
 	public string PasswordHash { get; init; } =
 		string.Empty;

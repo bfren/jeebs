@@ -26,8 +26,7 @@ public sealed record class DateRange : IRange<DateTime>
 		(Start, Finish) = (startAndEnd.StartOfDay(), startAndEnd.EndOfDay());
 
 	/// <summary>
-	/// Create range object, making sure start is before end (!)
-	/// Start and end are inclusive
+	/// Create range object (start and end are inclusive) - throws ArgumentException unless start is before end.
 	/// </summary>
 	/// <param name="start">Range start.</param>
 	/// <param name="end">Range end.</param>

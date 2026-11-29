@@ -9,7 +9,7 @@ namespace Jeebs.Functions;
 public static partial class PhpF
 {
 	/// <summary>
-	/// Serialise object as PHP string..
+	/// Serialise object as PHP string.
 	/// </summary>
 	/// <typeparam name="T">Object type.</typeparam>
 	/// <param name="obj">Object value.</param>

@@ -7,7 +7,7 @@ using Jeebs.Data.Map;
 namespace Jeebs.WordPress.Tables;
 
 /// <summary>
-/// User Table.
+/// User Meta Table.
 /// </summary>
 public sealed record class UsersMetaTable : Table
 {

@@ -43,7 +43,13 @@ public interface IDb : Data.IDb
 	/// <returns>List of matching items.</returns>
 	Task<Result<IEnumerable<T>>> QueryAsync<T>(string query, object? param, CommandType type, IUnitOfWork unitOfWork);
 
-	/// <inheritdoc cref="QueryAsync{T}(ulong, IQueryParts, IUnitOfWork)"/>
+	/// <summary>
+	/// Build a query from <see cref="IQueryParts"/> and return multiple items.
+	/// </summary>
+	/// <typeparam name="T">Return value type.</typeparam>
+	/// <param name="parts">Query parts.</param>
+	/// <param name="unitOfWork">Unit of Work.</param>
+	/// <returns>List of matching items.</returns>
 	Task<Result<IEnumerable<T>>> QueryAsync<T>(IQueryParts parts, IUnitOfWork unitOfWork);
 
 	/// <summary>
@@ -66,12 +72,13 @@ public interface IDb : Data.IDb
 	Task<Result<IEnumerable<T>>> QueryAsync<T>(Func<IQueryBuilder, IQueryBuilderWithFrom> builder, IUnitOfWork unitOfWork);
 
 	/// <summary>
-	/// Use a fluent <see cref="IQueryBuilder"/> to create a query to run against the database.
+	/// Build a query using <see cref="IQueryBuilder"/> and return paged items.
 	/// </summary>
 	/// <typeparam name="T">Return model type.</typeparam>
 	/// <param name="page">Page number.</param>
 	/// <param name="builder">Query builder.</param>
 	/// <param name="unitOfWork">Unit of Work.</param>
+	/// <returns>Paged list of matching items.</returns>
 	Task<Result<IPagedList<T>>> QueryAsync<T>(ulong page, Func<IQueryBuilder, IQueryBuilderWithFrom> builder, IUnitOfWork unitOfWork);
 
 	/// <inheritdoc cref="QuerySingleAsync{T}(string, object?, CommandType, IUnitOfWork)"/>
@@ -101,12 +108,13 @@ public interface IDb : Data.IDb
 	Task<Result<bool>> ExecuteAsync(string query, object? param, CommandType type);
 
 	/// <summary>
-	/// Execute a query and return a single value.
+	/// Execute a query.
 	/// </summary>
 	/// <param name="query">Query text.</param>
 	/// <param name="param">Query parameters.</param>
 	/// <param name="type">Command type.</param>
 	/// <param name="unitOfWork">Unit of Work.</param>
+	/// <returns>True if any rows were affected, false if none were.</returns>
 	Task<Result<bool>> ExecuteAsync(string query, object? param, CommandType type, IUnitOfWork unitOfWork);
 
 	/// <inheritdoc cref="InsertAsync{TReturn}(string, object?, CommandType, IUnitOfWork)"/>

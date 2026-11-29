@@ -19,7 +19,7 @@ public interface IPagingValues
 	ulong ItemsPer { get; }
 
 	/// <summary>
-	/// The index of the first item being displayed.
+	/// The (1-based) number of the first item being displayed.
 	/// </summary>
 	ulong FirstItem { get; }
 

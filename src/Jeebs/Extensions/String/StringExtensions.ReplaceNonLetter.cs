@@ -7,16 +7,20 @@ namespace Jeebs;
 
 public static partial class StringExtensions
 {
-	/// <inheritdoc cref="ReplaceNonWord(string, string?)"/>
+	/// <summary>
+	/// Remove non-letter characters from a string.
+	/// </summary>
+	/// <param name="this">String to perform operation on.</param>
+	/// <returns><paramref name="this"/> with non-letter characters removed.</returns>
 	public static string ReplaceNonLetter(this string @this) =>
-		ReplaceNonWord(@this, string.Empty);
+		ReplaceNonLetter(@this, string.Empty);
 
 	/// <summary>
 	/// Replace non-letter characters in a string.
 	/// </summary>
 	/// <param name="this">String to perform operation on.</param>
 	/// <param name="with">String to replace unwanted characters with.</param>
-	/// <returns><paramref name="this"/> with non-word characters replaced by <paramref name="with"/>.</returns>
+	/// <returns><paramref name="this"/> with non-letter characters replaced by <paramref name="with"/>.</returns>
 	public static string ReplaceNonLetter(this string @this, string with) =>
 		Modify(@this, () => NonLetterCharactersRegex().Replace(@this, with ?? string.Empty));
 

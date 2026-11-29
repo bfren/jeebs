@@ -8,7 +8,7 @@ namespace Jeebs.Cqrs;
 public static partial class ServiceCollectionExtensions
 {
 	/// <summary>
-	/// Register all <see cref="QueryHandler{TQuery, TResult}"/> and <see cref="CommandHandler{TCommand}"/>
+	/// Register <see cref="IDispatcher"/> and all <see cref="QueryHandler{TQuery, TResult}"/> and <see cref="CommandHandler{TCommand}"/>
 	/// types to <paramref name="services"/>.
 	/// </summary>
 	/// <param name="services">IServiceCollection.</param>

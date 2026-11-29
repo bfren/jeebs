@@ -27,9 +27,9 @@ public abstract partial class RqliteDb : Db
 		Factory = factory;
 
 	/// <summary>
-	/// Connect to rqlite using a new RqliteClient object - this does not begin a transaction or unit of work.
+	/// Connect to rqlite using a new client - this does not begin a transaction or unit of work.
 	/// </summary>
-	/// <returns>New RqliteClient object.</returns>
+	/// <returns>New IRqliteClient.</returns>
 	public IRqliteClient Connect()
 	{
 		var name = Config.ConnectionString;

@@ -15,7 +15,7 @@ public static partial class EnumerableExtensions
 	/// <typeparam name="TReturn">Output value type.</typeparam>
 	/// <param name="this">List.</param>
 	/// <param name="map">Mapping function.</param>
-	/// <returns>Original list with null and empty items removed.</returns>
+	/// <returns>Mapped values, with null and empty / whitespace strings removed.</returns>
 	public static IEnumerable<TReturn> Filter<T, TReturn>(this IEnumerable<T> @this, Func<T, TReturn?> map)
 		where TReturn : class
 	{
@@ -45,7 +45,7 @@ public static partial class EnumerableExtensions
 	/// <typeparam name="TReturn">Output value type.</typeparam>
 	/// <param name="this">List.</param>
 	/// <param name="map">Mapping function.</param>
-	/// <returns>Original list with null items removed.</returns>
+	/// <returns>Mapped values, with nulls removed.</returns>
 	public static IEnumerable<TReturn> Filter<T, TReturn>(this IEnumerable<T> @this, Func<T, TReturn?> map)
 		where TReturn : struct
 	{

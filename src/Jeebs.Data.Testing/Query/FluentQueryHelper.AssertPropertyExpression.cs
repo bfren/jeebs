@@ -12,7 +12,7 @@ public static partial class FluentQueryHelper
 {
 	/// <summary>
 	/// Assert that <paramref name="actual"/> is an <see cref="Expression{TDelegate}"/> that resolves
-	/// to a property with name <paramref name="expected"/> <see cref="Func{TEntity, TValue}"/>
+	/// to a property with name <paramref name="expected"/> (an Expression of Func{TEntity, TValue})
 	/// </summary>
 	/// <typeparam name="TEntity">Entity Type.</typeparam>
 	/// <typeparam name="TValue">Value Type.</typeparam>

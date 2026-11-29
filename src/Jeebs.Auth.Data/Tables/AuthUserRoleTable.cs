@@ -13,7 +13,7 @@ namespace Jeebs.Auth.Data.Tables;
 public sealed record class AuthUserRoleTable() : Table(AuthDb.Schema, TableName)
 {
 	/// <summary>
-	/// Table name will be added as a prefix to all column names
+	/// Table name - also used, by convention, as the prefix of every column name.
 	/// </summary>
 	public static readonly string TableName = "user_role";
 
