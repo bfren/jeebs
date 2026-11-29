@@ -65,10 +65,9 @@ public static partial class AuthF
 			);
 
 		// Perform sign in
-		if (result is Ok<AuthUserModel> ok)
+		if (result is Ok<AuthUserModel>(var user))
 		{
 			// Get user principal
-			var user = ok.Value;
 			var principal = await GetPrincipalAsync(user, v.Model.Password, v.GetClaims);
 
 			// Update last sign in

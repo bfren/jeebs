@@ -39,9 +39,8 @@ public sealed class JwtTagHelper : TagHelper
 	public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
 	{
 		// ViewContext is required or we can't get the current user
-		if (ViewContext != null && Provider.CreateToken(ViewContext.HttpContext.User) is Ok<JsonWebToken> ok)
+		if (ViewContext != null && Provider.CreateToken(ViewContext.HttpContext.User) is Ok<JsonWebToken>(var token))
 		{
-			var token = ok.Value;
 			output.TagName = "input";
 			output.TagMode = TagMode.SelfClosing;
 			output.Attributes.Add("type", "hidden");

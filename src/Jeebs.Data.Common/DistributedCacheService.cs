@@ -35,9 +35,9 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 		if (!string.IsNullOrEmpty(cachedString))
 		{
 			var cachedValue = JsonF.Deserialise<T>(cachedString);
-			if (cachedValue is Ok<T> ok)
+			if (cachedValue is Ok<T>(var x))
 			{
-				return ok.Value;
+				return x;
 			}
 		}
 
