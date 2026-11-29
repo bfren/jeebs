@@ -10,9 +10,12 @@ public class Parse_Tests
 		{
 			{ "auto-draft", PostStatus.AutoDraft },
 			{ "draft", PostStatus.Draft },
+			{ "future", PostStatus.Future },
 			{ "inherit", PostStatus.Inherit },
 			{ "pending", PostStatus.Pending },
-			{ "publish", PostStatus.Publish }
+			{ "private", PostStatus.Private },
+			{ "publish", PostStatus.Publish },
+			{ "trash", PostStatus.Trash }
 		};
 
 	[Theory]
