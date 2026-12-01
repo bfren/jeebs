@@ -1,6 +1,6 @@
 # Audit fix plan
 
-Six audits so far, phases 1–22 done. Each phase is one issue / branch, one commit per item, and ends with:
+Seven audits so far, phases 1–22 done, phases 23–24 planned. Each phase is one issue / branch, one commit per item, and ends with:
 
 ```bash
 dotnet test --solution "Jeebs (v10).slnx" --configuration Test
@@ -19,6 +19,7 @@ Mark items `[x]` as they land.
 | 16–17 | Fourth audit, 2026-11-11 (v10.0.0-beta.2) | D1–D14 | #647, #648 | yes (D10 won't do) |
 | 18–20 | Fifth audit, 2026-11-21 (v10.0.0-beta.2) | E1–E13 | #654, #655, #656 | yes |
 | 21–22 | Sixth audit, 2026-11-29 (v10.0.0-beta.8) | F1–F9 | #677 | yes |
+| 23–24 | Seventh audit, 2026-12-01 (v10.0.0-beta.8) | G1–G6 | #679 | no |
 
 Released in **v10.0.0-beta.2** (2026-11-10, #645 / #646), the first published v10 pre-release
 (beta.1 was never released), then beta.7 (2026-11-27) and beta.8 (2026-11-29). Beta.2's release
@@ -173,6 +174,79 @@ an app or queried a real database, so the other findings come from reading the c
   true only for `1` / `y` / `yes` / `true` (any case). Its `SetValue` writes the boolean as it is,
   instead of `"1"` / `"yes"` / `"Y"` by column name (Dapper never sets `SourceColumn`, so that only
   ever worked in its tests).
+
+---
+
+# Seventh audit — 2026-12-01 (v10.0.0-beta.8)
+
+Items G1–G6 (F1–F6 in its report), phases 23–24. Checked against the earlier audits, git history and the code
+on 2026-12-01: nothing in it was fixed by #673, #675 or #677. Must fix: G1. Should fix: G2, G3.
+Nice to have: G4, G5, G6.
+
+Checked and dropped from the report: sign-in rate limiting (Won't do above); the "unused"
+`System.Threading.RateLimiting` reference in `Jeebs.Data.Clients.SqlServer.csproj` (it pins the
+version `Microsoft.Data.SqlClient` 8.0.0 pulls in - #590); query cache staleness (auth is never
+cached since E2 / E11, and other data is stale for at most `QueryCacheSeconds` by design); a cache
+stampede on expiry (the cache is off by default); and the sample image controller doing its work
+on every request (sample only, size already capped in D14). `ChangeUserPasswordAsync` returning
+`Ok(false)` for an old version is documented ("whether or not the password was changed"), so it
+is not an item.
+
+## Phase 23 — auth (G1, G2, G4) — #679
+
+- [ ] **G1 Sessions are never checked against the database** — `src/Jeebs.Mvc.Auth/AuthBuilder.cs:80`,
+  `src/Jeebs.Mvc.Auth/Functions/AuthF/AuthF.CreateCookieAsync.cs:27`, `AuthF.GetPrincipalAsync.cs`
+  `WithCookie()` sets only the login and denied paths, so the cookie is trusted until it expires: 28
+  days idle, and for ever while the user is active (sliding expiration renews it). Disabling a user
+  or changing their password doesn't end their sessions - E2 / E11 fixed this at sign-in only.
+  `ChangeUserPasswordAsync` also skips the `IsEnabled` check `ValidateUserAsync` makes, so a disabled
+  user who is still signed in can change their password.
+  Fix: add the user's `Version` as a claim in `GetPrincipalAsync` (any update - password, enabled -
+  bumps it), and in `WithCookie()` set `opt.Events.OnValidatePrincipal` to re-read the user's version
+  and `IsEnabled` (`IAuthDataProvider` from `context.HttpContext.RequestServices`), calling
+  `RejectPrincipal()` and signing out when either changed or the claim is missing. Add
+  `if (!x.IsEnabled) return UserNotEnabled(...)` to `ChangeUserPasswordAsync`.
+  `GetPrincipalAsync` takes an `AuthUserModel`, which has no `Version` (only `AuthUserEntity` does):
+  add it to the model or read it there. Every versioned update bumps it, including a user editing
+  their own name and the password rehash at sign in (`ValidateUserAsync`), so after a user's own
+  update the cookie must be issued again or they are signed out. `UpdateLastSignInAsync` runs its
+  own SQL and doesn't bump it.
+  **Investigate first:** a query per request may be too much - if so, check only when the ticket is
+  older than a few minutes. JWTs keep relying on `ValidForHours` (1 hour by default) - `JwtHandler`
+  has no database access and the tokens are short-lived.
+  **Breaking:** existing cookies have no version claim, so everyone signs in once more.
+  Test: a principal whose version no longer matches, whose user is disabled, or with no version
+  claim, is rejected; a matching one is kept.
+- [ ] **G2 Password change has one test** — `tests/Tests.Jeebs.Auth.Data/_/AuthDataProvider/ChangeUserPasswordAsync_Tests.cs`
+  Only the empty-password case is tested. Fix: a test per branch - passwords don't match, same as
+  old, wrong current password, old version (`Ok(false)`), disabled user (G1) and success.
+- [ ] **G4 Sign in reads the user twice** — `src/Jeebs.Mvc.Auth/Functions/AuthF/AuthF.ValidateUserAsync.cs:27-29`
+  `auth.ValidateUserAsync` reads the user, then `RetrieveUserAsync` reads it again plus its roles:
+  three reads and a write per sign in where two reads would do. Fix: have validation return the
+  user and load only the roles after it. The user it returns must carry the version after any
+  rehash, or G1 signs them out on their next request. May change `IAuthDataProvider.ValidateUserAsync`'s
+  return type - **breaking** if so. Do after G1.
+
+## Phase 24 — data clients and small fixes (G3, G5, G6)
+
+- [ ] **G3 CRUD queries copied into five clients** — `src/Jeebs.Data.Clients.*/…Queries.Crud.cs`
+  Each file is about 107 lines (SQL Server 101); against PostgreSQL, SQLite differs by 2 diff lines,
+  MySQL 8, Rqlite 14, SQL Server 18. C5 had to change 15 places across all five. Fix: move the shared
+  queries into `src/Jeebs.Data/DbClient.StandardQueries.cs` (its methods are abstract today) as
+  virtual defaults, and keep only the differences in each client (the insert's id: `LASTVAL()`,
+  `last_insert_rowid()`, SQL Server's `OUTPUT`; terminators). The clients' expected-SQL tests must
+  pass unchanged. About -380 lines.
+- [ ] **G5 Null custom field value throws** — `src/Jeebs.WordPress/Query/PostsPartsBuilder.cs:255`
+  `value.ToString()` throws on a null `value`; #627 covered a `ToString()` that returns null, not a
+  null value. Nullable is on and `value` is `object`, so a caller gets a warning first. Fix:
+  `value?.ToString()`. Test: a null value is skipped like `NullString`.
+- [ ] **G6 Open test actions in the sample auth controller** — `apps/AppMvc/Controllers/AuthController.cs:33, 48, 61, 74, 93`
+  `InsertTestData` (creates a user with password "fred" and roles), `ShowUser`, `ShowUserByEmail`
+  and both `UpdateUser`s need no sign in. No workflow deploys `AppMvc`, but anyone copying it gets
+  them. Fix: `[Authorize]` on each of those actions, and `InsertTestData` returning 404 outside
+  Development - or delete the test-only actions. Not `[Authorize]` on the class: it inherits
+  `Jeebs.Mvc.Auth.Controllers.AuthController`, which has no `[AllowAnonymous]`, so sign in itself
+  would need a sign in.
 
 ---
 
