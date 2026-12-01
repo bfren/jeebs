@@ -103,12 +103,6 @@ public sealed record class CommentsTable : Table
 		"user_id";
 
 	/// <summary>
-	/// AuthorIsSubscribed.
-	/// </summary>
-	public string AuthorIsSubscribed =>
-		"comment_subscribe";
-
-	/// <summary>
 	/// Create object.
 	/// </summary>
 	/// <param name="prefix">Table prefix.</param>

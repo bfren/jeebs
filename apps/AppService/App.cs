@@ -8,22 +8,16 @@ namespace ServiceApp;
 
 public class App : Jeebs.Apps.ServiceApp<AppService>;
 
-public class AppService(ILog log) : IHostedService
+// BackgroundService runs ExecuteAsync after startup, so waiting for input doesn't hold up the host
+public class AppService(ILog log) : BackgroundService
 {
-	public Task StartAsync(CancellationToken cancellationToken)
+	protected override async Task ExecuteAsync(CancellationToken stoppingToken)
 	{
 		log.Dbg("Hello, world!");
 
-		if (Console.ReadLine() is string response)
+		while (await Console.In.ReadLineAsync(stoppingToken) is string response)
 		{
 			log.Dbg("Response: {Response}", response);
 		}
-
-		Console.Read();
-
-		return Task.Delay(2000, cancellationToken);
 	}
-
-	public Task StopAsync(CancellationToken cancellationToken) =>
-		Task.CompletedTask;
 }

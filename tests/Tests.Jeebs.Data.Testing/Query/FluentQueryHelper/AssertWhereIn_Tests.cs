@@ -24,6 +24,22 @@ public class AssertWhereIn_Tests : Setup
 	}
 
 	[Fact]
+	public void With_List__Asserts_WhereIn()
+	{
+		// Arrange
+		var fluent = Create();
+		var values = new[] { Rnd.Str, Rnd.Str };
+		List<string> list = [.. values];
+		fluent.WhereIn(x => x.Foo, list);
+
+		// Act
+		var action = (ICall c) => FluentQueryHelper.AssertWhereIn<TestEntity, string>(c, x => x.Foo, values);
+
+		// Assert
+		fluent.AssertCalls(action);
+	}
+
+	[Fact]
 	public void Incorrect_Method__Throws_MethodNameException()
 	{
 		// Arrange

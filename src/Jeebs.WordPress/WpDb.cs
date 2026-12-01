@@ -93,6 +93,7 @@ public sealed class WpDb<TC, TCm, TL, TO, TP, TPm, TT, TTm, TTr, TTt, TU, TUm> :
 		{
 			if (!m.HasTypeHandler<WpPostId>())
 			{
+				m.AddTypeHandler(new BooleanTypeHandler());
 				m.AddTypeHandler(new CommentTypeTypeHandler());
 				m.AddTypeHandler(new MimeTypeTypeHandler());
 				m.AddTypeHandler(new PostStatusTypeHandler());

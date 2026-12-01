@@ -56,17 +56,7 @@ public static partial class FluentQueryHelper
 			actualCompare => AssertEqualType(expectedCompare, actualCompare),
 
 			// Check that the correct value is being used
-			actualValue =>
-			{
-				if (actualValue is null)
-				{
-					Assert.Null(actualValue);
-				}
-				else
-				{
-					AssertEqual(expectedValue, actualValue);
-				}
-			}
+			actualValue => AssertEqual(expectedValue, actualValue)
 		);
 	}
 

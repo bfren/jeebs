@@ -2,7 +2,6 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
@@ -11,55 +10,43 @@ namespace Jeebs.WordPress.TypeHandlers;
 /// <summary>
 /// Boolean TypeHandler.
 /// </summary>
+/// <remarks>
+/// Dapper type handlers are global, so this is used for every database in the app, not only WordPress:
+/// real booleans and numbers are read as Dapper would read them without it.
+/// </remarks>
 public sealed class BooleanTypeHandler : Dapper.SqlMapper.TypeHandler<bool>
 {
-	private static readonly string[] YesValues = ["1", "y", "yes"];
+	private static readonly string[] YesValues = ["1", "y", "yes", "true"];
 
 	/// <summary>
-	/// Columns where value is 1 / 0.
-	/// </summary>
-	private readonly List<string> oneZero = new() { { "comment_approved" } };
-
-	/// <summary>
-	/// Columns where value is yes / no.
-	/// </summary>
-	private readonly List<string> yesNo = new() { { "autoload" } };
-
-	/// <summary>
-	/// Columns where value is Y / N.
-	/// </summary>
-	private readonly List<string> yN = new() { { "comment_subscribe" }, { "link_visible" } };
-
-	/// <summary>
-	/// Parse the various options of boolean values in WordPress database.
+	/// Parse the various options of boolean values in WordPress database -
+	/// any text other than 1 / Y / yes / true (e.g. a comment marked 'spam' or 'trash') is false.
 	/// </summary>
 	/// <param name="value">Database value.</param>
 	public override bool Parse(object value) =>
-		YesValues.Contains(value?.ToString()?.ToLower(F.DefaultCulture));
+		value switch
+		{
+			bool b =>
+				b,
+
+			string s =>
+				YesValues.Contains(s.ToLower(F.DefaultCulture)),
+
+			DBNull =>
+				false,
+
+			IConvertible c =>
+				c.ToBoolean(F.DefaultCulture),
+
+			_ =>
+				false
+		};
 
 	/// <summary>
-	/// Set the value based on the column name.
+	/// Set the value as a boolean, as Dapper would without this handler.
 	/// </summary>
 	/// <param name="parameter">IDbDataParameter object.</param>
 	/// <param name="value">True / False.</param>
-	/// <exception cref="InvalidOperationException"></exception>
-	public override void SetValue(IDbDataParameter parameter, bool value)
-	{
-		if (oneZero.Contains(parameter.SourceColumn))
-		{
-			parameter.Value = value ? "1" : "0";
-		}
-		else if (yesNo.Contains(parameter.SourceColumn))
-		{
-			parameter.Value = value ? "yes" : "no";
-		}
-		else if (yN.Contains(parameter.SourceColumn))
-		{
-			parameter.Value = value ? "Y" : "N";
-		}
-		else
-		{
-			throw new InvalidOperationException($"Don't know how to map boolean column: '{parameter.SourceColumn}'.");
-		}
-	}
+	public override void SetValue(IDbDataParameter parameter, bool value) =>
+		parameter.Value = value;
 }

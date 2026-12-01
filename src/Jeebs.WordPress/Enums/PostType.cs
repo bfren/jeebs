@@ -48,6 +48,61 @@ public sealed record class PostType : Enumerated
 	/// </summary>
 	public static readonly PostType AdvancedCustomField = new("acf");
 
+	/// <summary>
+	/// Additional CSS from the Customizer.
+	/// </summary>
+	public static readonly PostType CustomCss = new("custom_css");
+
+	/// <summary>
+	/// Unpublished Customizer changes.
+	/// </summary>
+	public static readonly PostType CustomizeChangeset = new("customize_changeset");
+
+	/// <summary>
+	/// Cached oEmbed response.
+	/// </summary>
+	public static readonly PostType OEmbedCache = new("oembed_cache");
+
+	/// <summary>
+	/// Personal data export or erasure request.
+	/// </summary>
+	public static readonly PostType UserRequest = new("user_request");
+
+	/// <summary>
+	/// Reusable block / synced pattern.
+	/// </summary>
+	public static readonly PostType Block = new("wp_block");
+
+	/// <summary>
+	/// Block theme template.
+	/// </summary>
+	public static readonly PostType Template = new("wp_template");
+
+	/// <summary>
+	/// Block theme template part.
+	/// </summary>
+	public static readonly PostType TemplatePart = new("wp_template_part");
+
+	/// <summary>
+	/// Block theme global styles.
+	/// </summary>
+	public static readonly PostType GlobalStyles = new("wp_global_styles");
+
+	/// <summary>
+	/// Navigation menu (block themes).
+	/// </summary>
+	public static readonly PostType Navigation = new("wp_navigation");
+
+	/// <summary>
+	/// Font family.
+	/// </summary>
+	public static readonly PostType FontFamily = new("wp_font_family");
+
+	/// <summary>
+	/// Font face.
+	/// </summary>
+	public static readonly PostType FontFace = new("wp_font_face");
+
 	#endregion Default Post Types
 
 	/// <summary>
@@ -63,7 +118,10 @@ public sealed record class PostType : Enumerated
 	/// Populate set of post types.
 	/// </summary>
 	static PostType() =>
-		All = [with([Post, Page, Revision, Attachment, MenuItem, AdvancedCustomField])];
+		All = [with([
+			Post, Page, Revision, Attachment, MenuItem, AdvancedCustomField, CustomCss, CustomizeChangeset,
+			OEmbedCache, UserRequest, Block, Template, TemplatePart, GlobalStyles, Navigation, FontFamily, FontFace
+		])];
 
 	/// <summary>
 	/// Add a custom post type.

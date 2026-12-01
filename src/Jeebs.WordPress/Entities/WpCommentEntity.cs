@@ -80,9 +80,4 @@ public abstract record class WpCommentEntity : WpCommentEntityWithId
 	/// AuthorId.
 	/// </summary>
 	public Ids.WpUserId AuthorId { get; init; } = new();
-
-	/// <summary>
-	/// AuthorIsSubscribed.
-	/// </summary>
-	public bool AuthorIsSubscribed { get; init; }
 }

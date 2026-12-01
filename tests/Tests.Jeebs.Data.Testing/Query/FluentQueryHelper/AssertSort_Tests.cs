@@ -56,4 +56,32 @@ public class AssertSort_Tests : Setup
 		// Assert
 		Assert.Throws<GenericArgumentException>(() => fluent.AssertCalls(action));
 	}
+
+	[Fact]
+	public void Incorrect_Property__Throws_PropertyExpressionException()
+	{
+		// Arrange
+		var fluent = Create();
+		fluent.Sort(x => x.Foo, SortOrder.Ascending);
+
+		// Act
+		var action = (ICall c) => FluentQueryHelper.AssertSort<TestEntity, string>(c, nameof(TestEntity.Id), SortOrder.Ascending);
+
+		// Assert
+		Assert.Throws<PropertyExpressionException>(() => fluent.AssertCalls(action));
+	}
+
+	[Fact]
+	public void Incorrect_Order__Throws_EqualTypeException()
+	{
+		// Arrange
+		var fluent = Create();
+		fluent.Sort(x => x.Id, SortOrder.Ascending);
+
+		// Act
+		var action = (ICall c) => FluentQueryHelper.AssertSort<TestEntity, TestId>(c, x => x.Id, SortOrder.Descending);
+
+		// Assert
+		Assert.Throws<EqualTypeException>(() => fluent.AssertCalls(action));
+	}
 }

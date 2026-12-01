@@ -1,6 +1,8 @@
 // Jeebs Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
+using Jeebs.Functions;
+
 namespace Jeebs.WordPress.Entities.PostAttachment_Tests;
 
 public class Info_Tests
@@ -50,6 +52,46 @@ public class Info_Tests
 
 		// Assert
 		Assert.Equal(expected, result);
+	}
+
+	[Fact]
+	public void Not_Set__Returns_Empty_Json()
+	{
+		// Arrange
+		var attachment = new Test();
+
+		// Act
+		var result = attachment.Info;
+
+		// Assert
+		Assert.Equal(JsonF.Empty, result);
+	}
+
+	[Fact]
+	public void Copied_From_Another_Attachment__Keeps_Json()
+	{
+		// Arrange
+		var original = new Test { Info = SamplePhp };
+
+		// Act
+		var result = original with { Info = original.Info };
+
+		// Assert
+		Assert.Equal(original.Info, result.Info);
+	}
+
+	[Fact]
+	public void Json_Round_Trip__Keeps_Info()
+	{
+		// Arrange
+		var original = new Test { Info = SamplePhp };
+		var json = JsonF.Serialise(original).Unsafe().Unwrap();
+
+		// Act
+		var result = JsonF.Deserialise<Test>(json).Unsafe().Unwrap();
+
+		// Assert
+		Assert.Equal(original.Info, result.Info);
 	}
 
 	public sealed record class Test : PostAttachment;

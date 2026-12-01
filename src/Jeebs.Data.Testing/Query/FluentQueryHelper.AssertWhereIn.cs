@@ -44,7 +44,8 @@ public static partial class FluentQueryHelper
 			actualProperty => AssertPropertyExpression<TEntity, TValue>(expectedProperty, actualProperty),
 
 			// Check that the correct values are being used
-			actualValue => AssertEqualType(expectedValues, actualValue)
+			// WhereIn takes any IEnumerable, so compare the values rather than the collection type
+			actualValue => AssertEqualType(expectedValues, actualValue is IEnumerable<TValue> values ? values.ToArray() : actualValue)
 		);
 	}
 }

@@ -9,7 +9,9 @@ public class Parse_Tests
 		new()
 		{
 			{ string.Empty, CommentType.Blank },
-			{ "pingback", CommentType.Pingback }
+			{ "pingback", CommentType.Pingback },
+			{ "comment", CommentType.Comment },
+			{ "trackback", CommentType.Trackback }
 		};
 
 	[Theory]

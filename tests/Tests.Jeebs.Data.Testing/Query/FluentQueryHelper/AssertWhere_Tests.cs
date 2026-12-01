@@ -58,6 +58,37 @@ public class AssertWhere_Tests : Setup
 	}
 
 	[Fact]
+	public void With_Null_Value__Asserts_Where()
+	{
+		// Arrange
+		var fluent = Create();
+		var compare = Compare.Is;
+		fluent.Where(x => x.Nll, compare, null);
+
+		// Act
+		var action = (ICall c) => FluentQueryHelper.AssertWhere<TestEntity, long?>(c, x => x.Nll, compare, null);
+
+		// Assert
+		fluent.AssertCalls(action);
+	}
+
+	[Fact]
+	public void Value_Null_But_Expected_Not_Null__Throws_EqualTypeException()
+	{
+		// Arrange
+		var fluent = Create();
+		var compare = Compare.Equal;
+		fluent.Where(x => x.Nll, compare, null);
+		var action = (ICall c) => FluentQueryHelper.AssertWhere<TestEntity, long?>(c, x => x.Nll, compare, Rnd.Lng);
+
+		// Act
+		var result = Record.Exception(() => fluent.AssertCalls(action));
+
+		// Assert
+		Assert.IsType<EqualTypeException>(result);
+	}
+
+	[Fact]
 	public void Incorrect_Method__Throws_MethodNameException()
 	{
 		// Arrange
