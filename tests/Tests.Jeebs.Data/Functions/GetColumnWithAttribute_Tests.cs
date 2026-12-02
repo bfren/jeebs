@@ -11,7 +11,7 @@ public class GetColumnWithAttribute_Tests
 	public void Missing_Id_Property_Attribute_Returns_None_With_NoPropertyWithAttributeMsg()
 	{
 		// Arrange
-		var columns = DataF.GetColumns<FooTableWithoutIdAttribute, Foo>(new()).Unsafe().Unwrap();
+		var columns = DataF.GetColumns<FooTableWithoutIdAttribute, Foo>(new()).Unwrap();
 
 		// Act
 		var result = DataF.GetColumnWithAttribute<FooTableWithoutIdAttribute, IdAttribute>(columns);
@@ -27,7 +27,7 @@ public class GetColumnWithAttribute_Tests
 	public void Multiple_Id_Properties_Returns_None_With_TooManyPropertiesWithAttributeMsg()
 	{
 		// Arrange
-		var columns = DataF.GetColumns<FooTableWithMultipleIdAttributes, Foo>(new()).Unsafe().Unwrap();
+		var columns = DataF.GetColumns<FooTableWithMultipleIdAttributes, Foo>(new()).Unwrap();
 
 		// Act
 		var result = DataF.GetColumnWithAttribute<FooTableWithMultipleIdAttributes, IdAttribute>(columns);

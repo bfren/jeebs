@@ -83,13 +83,14 @@ public static partial class JwtF
 				SigningCredentials = new SigningCredentials(config.GetSigningKey(), JwtSecurity.SigningAlgorithm)
 			};
 
-			_ = config.GetEncryptingKey().IfSome(encryptingKey2 =>
-				  descriptor.EncryptingCredentials = new EncryptingCredentials(
-					  encryptingKey2,
+			if (config.GetEncryptingKey() is Some<SecurityKey>(var k))
+			{
+				descriptor.EncryptingCredentials = new EncryptingCredentials(
+					  k,
 					  JwtSecurity.KeyWrapAlgorithm,
 					  JwtSecurity.EncryptingAlgorithm
-				  )
-			);
+				  );
+			}
 
 			// Create handler to create and write token
 			var handler = new JwtSecurityTokenHandler();

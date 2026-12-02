@@ -22,7 +22,7 @@ public sealed class SlackLoggingProvider : ILoggingProvider
 		jeebs.Services.GetServiceConfig(
 			c => c.Slack, name
 		)
-		.IfOk(
+		.Inspect(
 			c => _ = logger.WriteTo.Async(
 				a => a.Slack(
 					webhookUrl: c.Webhook,

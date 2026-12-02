@@ -31,6 +31,6 @@ public static partial class LoggerConfigurationExtensions
 
 		return LevelF
 			.ConvertToSerilogLevel(min)
-			.Unwrap(v => throw new LoadFromJeebsConfigException(v));
+			.UnwrapOrElse(v => throw new LoadFromJeebsConfigException(v));
 	}
 }

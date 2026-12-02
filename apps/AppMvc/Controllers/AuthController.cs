@@ -53,7 +53,7 @@ public class AuthController(AuthDataProvider auth, ILog<AuthController> log) :
 			.MapAsync(
 				View
 			)
-			.UnwrapAsync(
+			.UnwrapOrElseAsync(
 				f => View("Unknown", f)
 			);
 
@@ -63,11 +63,13 @@ public class AuthController(AuthDataProvider auth, ILog<AuthController> log) :
 			.User.UpdateAsync(
 				model
 			)
-			.MapIfAsync<bool, IActionResult>(
-				x => x,
-				_ => RedirectToAction("ShowUser", new { id = model.Id.Value })
+			.FilterAsync(
+				x => x
 			)
-			.UnwrapAsync(
+			.MapAsync(
+				_ => (IActionResult)RedirectToAction("ShowUser", new { id = model.Id.Value })
+			)
+			.UnwrapOrElseAsync(
 				f => View("Unknown", f)
 			);
 
@@ -85,7 +87,7 @@ public class AuthController(AuthDataProvider auth, ILog<AuthController> log) :
 			.MapAsync<AuthUserModel, IActionResult>(
 				x => Content(x.ToString())
 			)
-			.UnwrapAsync(
+			.UnwrapOrElseAsync(
 				_ => Content("Ooops")
 			)
 			.ConfigureAwait(false);
@@ -98,7 +100,7 @@ public class AuthController(AuthDataProvider auth, ILog<AuthController> log) :
 			.MapAsync(
 				x => View("ShowUser", x)
 			)
-			.UnwrapAsync(
+			.UnwrapOrElseAsync(
 				f => View("Unknown", f)
 			);
 

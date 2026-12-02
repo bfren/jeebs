@@ -30,7 +30,10 @@ public static partial class JwtF
 				IssuerSigningKey = config.GetSigningKey()
 			};
 
-			_ = config.GetEncryptingKey().IfSome(encryptingKey => parameters.TokenDecryptionKey = encryptingKey);
+			if (config.GetEncryptingKey() is Some<SecurityKey>(var k))
+			{
+				parameters.TokenDecryptionKey = k;
+			}
 
 			// Create handler to validate token
 			var handler = new JwtSecurityTokenHandler();

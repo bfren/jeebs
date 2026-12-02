@@ -24,7 +24,7 @@ public static partial class FluentQueryHelper
 		try
 		{
 			var actualName = Assert.IsAssignableFrom<Expression<Func<TEntity, TValue>>>(actual)
-				.GetPropertyInfo().Unsafe().Unwrap().Name;
+				.GetPropertyInfo().Unwrap().Name;
 
 			try
 			{

@@ -53,9 +53,10 @@ public sealed partial record class TableMap : ITableMap
 				  && c.PropertyInfo.GetCustomAttribute<ReadonlyAttribute>() is null
 				  select c
 		)
-		.IfNot(
-			x => x.Any(),
-			_ => NoWriteableColumns()
+		.Bind(
+			x => x.Any()
+				? R.Wrap(x)
+				: NoWriteableColumns()
 		)
 		.Map(
 			x => (x.Select(w => w.ColName).ToList(), x.Select(w => w.ColAlias).ToList())

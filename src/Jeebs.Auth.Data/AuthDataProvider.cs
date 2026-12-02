@@ -129,7 +129,7 @@ public sealed partial class AuthDataProvider : IAuthDataProvider
 			.RetrieveAsync<AuthUserEntity>(
 				email
 			)
-			.IfFailedAsync(
+			.InspectFailureAsync(
 				// verify a password even when the user doesn't exist so the response time doesn't reveal it
 				_ => DummyHash.Value.VerifyPassword(password)
 			)

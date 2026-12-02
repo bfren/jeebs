@@ -63,11 +63,11 @@ internal sealed partial class EntityMapper : IEntityMapper, IDisposable
 									 from map in mapResult
 									 from version in DataF.GetColumnWithAttribute<TTable, VersionAttribute>(col)
 									 select map with { VersionColumn = version };
-				return mapWithVersion.Unwrap(f => throw new InvalidTableMapException([f]));
+				return mapWithVersion.UnwrapOrElse(f => throw new InvalidTableMapException([f]));
 			}
 
 			// Return map without Version property
-			return mapResult.Unwrap(f => throw new InvalidTableMapException([f]));
+			return mapResult.UnwrapOrElse(f => throw new InvalidTableMapException([f]));
 		});
 
 	/// <inheritdoc/>

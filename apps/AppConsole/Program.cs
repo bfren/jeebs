@@ -67,7 +67,7 @@ log.Inf("Testing Result failure");
 R.Try(
 	() => Basic.DoSomething(Rnd.Str),
 	e => R.Fail(e).WithContext(nameof(Program), "Main")
-).IfFailed(log.Failure);
+).InspectFailure(log.Failure);
 
 // Test Microsoft ILogger
 var microsoftLogTest = LoggerMessage.Define<string>(LogLevel.Information, new(), "{Msg}");

@@ -38,7 +38,7 @@ public class AddWherePostId_Tests : QueryPartsBuilder_Tests<PostsMetaPartsBuilde
 		var postId = IdGen.ULongId<WpPostId>();
 
 		// Act
-		var result = builder.AddWherePostId(v.Parts, postId, Substitute.For<IImmutableList<WpPostId>>()).Unsafe().Unwrap();
+		var result = builder.AddWherePostId(v.Parts, postId, Substitute.For<IImmutableList<WpPostId>>()).Unwrap();
 
 		// Assert
 		AssertWhere(v.Parts, result, PostsMeta.PostId, Compare.Equal, postId.Value);
@@ -55,7 +55,7 @@ public class AddWherePostId_Tests : QueryPartsBuilder_Tests<PostsMetaPartsBuilde
 		var postIdValues = postIds.Select(p => p.Value);
 
 		// Act
-		var result = builder.AddWherePostId(v.Parts, null, postIds).Unsafe().Unwrap();
+		var result = builder.AddWherePostId(v.Parts, null, postIds).Unwrap();
 
 		// Assert
 		AssertWhere(v.Parts, result, PostsMeta.PostId, Compare.In, postIdValues);

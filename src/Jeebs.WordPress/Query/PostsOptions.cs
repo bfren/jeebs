@@ -32,28 +32,34 @@ public sealed record class PostsOptions : Options.PostsOptions
 		.Bind(
 			x => Builder.AddWhereStatus(x, Status)
 		)
-		.If(
-			_ => !string.IsNullOrEmpty(SearchText),
-			x => Builder.AddWhereSearch(x, SearchFields, SearchComparison, SearchText)
+		.Bind(
+			x => !string.IsNullOrEmpty(SearchText)
+				? Builder.AddWhereSearch(x, SearchFields, SearchComparison, SearchText)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => FromDate is not null,
-			x => Builder.AddWherePublishedFrom(x, FromDate)
+		.Bind(
+			x => FromDate is not null
+				? Builder.AddWherePublishedFrom(x, FromDate)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => ToDate is not null,
-			x => Builder.AddWherePublishedTo(x, ToDate)
+		.Bind(
+			x => ToDate is not null
+				? Builder.AddWherePublishedTo(x, ToDate)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => ParentId is not null,
-			x => Builder.AddWhereParentId(x, ParentId)
+		.Bind(
+			x => ParentId is not null
+				? Builder.AddWhereParentId(x, ParentId)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => Taxonomies.Count > 0,
-			x => Builder.AddWhereTaxonomies(x, Taxonomies)
+		.Bind(
+			x => Taxonomies.Count > 0
+				? Builder.AddWhereTaxonomies(x, Taxonomies)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => CustomFields.Count > 0,
-			x => Builder.AddWhereCustomFields(x, CustomFields)
+		.Bind(
+			x => CustomFields.Count > 0
+				? Builder.AddWhereCustomFields(x, CustomFields)
+				: R.Wrap(x)
 		);
 }

@@ -57,10 +57,14 @@ public abstract record class QueryOptions<TId> : IQueryOptions<TId>
 	/// </summary>
 	/// <param name="parts">Initial QueryParts.</param>
 	protected virtual Result<QueryParts> Build(Result<QueryParts> parts) =>
-		parts.If(_ => Id is not null || Ids.Count > 0,
-			x => Builder.AddWhereId(x, Id, Ids)
+		parts.Bind(
+			x => Id is not null || Ids.Count > 0
+				? Builder.AddWhereId(x, Id, Ids)
+				: R.Wrap(x)
 		)
-		.If(_ => SortRandom || Sort.Count > 0,
-			x => Builder.AddSort(x, SortRandom, Sort)
+		.Bind(
+			x => SortRandom || Sort.Count > 0
+				? Builder.AddSort(x, SortRandom, Sort)
+				: R.Wrap(x)
 		);
 }

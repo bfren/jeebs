@@ -27,12 +27,14 @@ public sealed record class PostsMetaOptions : Options.PostsMetaOptions
 		base.Build(
 			parts
 		)
-		.If(
-			_ => PostId?.Value > 0 || PostIds.Count > 0,
-			x => Builder.AddWherePostId(x, PostId, PostIds)
+		.Bind(
+			x => PostId?.Value > 0 || PostIds.Count > 0
+				? Builder.AddWherePostId(x, PostId, PostIds)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => !string.IsNullOrEmpty(Key),
-			x => Builder.AddWhereKey(x, Key)
+		.Bind(
+			x => !string.IsNullOrEmpty(Key)
+				? Builder.AddWhereKey(x, Key)
+				: R.Wrap(x)
 		);
 }

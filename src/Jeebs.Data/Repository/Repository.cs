@@ -63,7 +63,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 	/// <inheritdoc/>
 	public virtual Task<Result<TId>> CreateAsync(TEntity entity) =>
 		Db.Client.GetCreateQuery<TEntity>()
-		.IfOk(
+		.Inspect(
 			_ => LogFunc(nameof(CreateAsync))
 		)
 		.BindAsync(
@@ -73,7 +73,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 	/// <inheritdoc/>
 	public virtual Task<Result<TModel>> RetrieveAsync<TModel>(TId id) =>
 		Db.Client.GetRetrieveQuery<TEntity, TModel>()
-		.IfOk(
+		.Inspect(
 			_ => LogFunc(nameof(RetrieveAsync))
 		)
 		.BindAsync(
@@ -84,7 +84,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 	public virtual Task<Result<bool>> UpdateAsync<TModel>(TModel model)
 		where TModel : IWithId =>
 		Db.Client.GetUpdateQuery<TEntity, TModel>()
-		.IfOk(
+		.Inspect(
 			_ => LogFunc(nameof(UpdateAsync))
 		)
 		.BindAsync(
@@ -95,7 +95,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 	public virtual Task<Result<bool>> DeleteAsync<TModel>(TModel model)
 		where TModel : IWithId =>
 		Db.Client.GetDeleteQuery<TEntity>()
-		.IfOk(
+		.Inspect(
 			_ => LogFunc(nameof(DeleteAsync))
 		)
 		.BindAsync(

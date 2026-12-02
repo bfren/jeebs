@@ -29,16 +29,19 @@ public sealed record class TermsOptions : Options.TermsOptions
 		.Bind(
 			x => Builder.AddInnerJoin(x, T.Terms, t => t.Id, T.TermTaxonomies, tx => tx.TermId)
 		)
-		.If(
-			_ => Taxonomy is not null,
-			x => Builder.AddWhereTaxonomy(x, Taxonomy)
+		.Bind(
+			x => Taxonomy is not null
+				? Builder.AddWhereTaxonomy(x, Taxonomy)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => !string.IsNullOrEmpty(Slug),
-			x => Builder.AddWhereSlug(x, Slug)
+		.Bind(
+			x => !string.IsNullOrEmpty(Slug)
+				? Builder.AddWhereSlug(x, Slug)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => CountAtLeast > 0,
-			x => Builder.AddWhereCount(x, CountAtLeast)
+		.Bind(
+			x => CountAtLeast > 0
+				? Builder.AddWhereCount(x, CountAtLeast)
+				: R.Wrap(x)
 		);
 }

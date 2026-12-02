@@ -67,7 +67,7 @@ public record class Op<T> : Op, IOp<T>
 
 	/// <inheritdoc/>
 	public T? Value =>
-		Result.Unwrap(_ => default!);
+		Result.UnwrapOrElse(_ => default!);
 
 	/// <inheritdoc/>
 	[JsonIgnore]

@@ -28,7 +28,7 @@ public static partial class QueryPostsF
 			foreach (var info in termLists)
 			{
 				// Get PropertyInfo<> for the TermList
-				_ = new PropertyInfo<TModel, TermList>(info).Get(post).IfSome(list =>
+				if (new PropertyInfo<TModel, TermList>(info).Get(post) is Some<TermList>(var list))
 				{
 					// Get terms
 					var termsForThisPost = from t in terms
@@ -41,7 +41,7 @@ public static partial class QueryPostsF
 					{
 						list.AddRange(termsForThisPost);
 					}
-				});
+				}
 			}
 		}
 

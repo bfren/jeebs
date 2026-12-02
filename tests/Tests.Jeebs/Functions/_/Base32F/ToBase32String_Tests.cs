@@ -36,7 +36,7 @@ public class ToBase32String_Tests
 	{
 		// Arrange
 		var expected = "5C5NHZDVBT4RWPBK";
-		var bytes = Base32F.FromBase32String(expected).Unsafe().Unwrap();
+		var bytes = Base32F.FromBase32String(expected).Unwrap();
 
 		// Act
 		var result = Base32F.ToBase32String(bytes);

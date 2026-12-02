@@ -85,10 +85,10 @@ public class Info_Tests
 	{
 		// Arrange
 		var original = new Test { Info = SamplePhp };
-		var json = JsonF.Serialise(original).Unsafe().Unwrap();
+		var json = JsonF.Serialise(original).Unwrap();
 
 		// Act
-		var result = JsonF.Deserialise<Test>(json).Unsafe().Unwrap();
+		var result = JsonF.Deserialise<Test>(json).Unwrap();
 
 		// Assert
 		Assert.Equal(original.Info, result.Info);

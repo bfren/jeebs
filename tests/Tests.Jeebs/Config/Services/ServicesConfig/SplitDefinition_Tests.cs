@@ -33,8 +33,8 @@ public class SplitDefinition_Tests
 		var d1 = $"{type}";
 
 		// Act
-		var (t0, n0) = ServicesConfig.SplitDefinition(d0).Unsafe().Unwrap();
-		var (t1, n1) = ServicesConfig.SplitDefinition(d1).Unsafe().Unwrap();
+		var (t0, n0) = ServicesConfig.SplitDefinition(d0).Unwrap();
+		var (t1, n1) = ServicesConfig.SplitDefinition(d1).Unwrap();
 
 		// Assert
 		Assert.Equal(type, t0);

@@ -30,7 +30,7 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 
 		// Check cache before fetching - the key includes the result type, because the same query can be
 		// read into different types (e.g. WordPress attachments) and must not share an entry
-		var key = $"{typeof(T).FullName}:{query}:{JsonF.Serialise(param).Unwrap(_ => JsonF.Empty)}";
+		var key = $"{typeof(T).FullName}:{query}:{JsonF.Serialise(param).UnwrapOrElse(_ => JsonF.Empty)}";
 		var cachedString = await cache.GetStringAsync(key);
 		if (!string.IsNullOrEmpty(cachedString))
 		{
@@ -43,7 +43,7 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 
 		// Not cached so fetch and store
 		var value = await fetch();
-		var json = JsonF.Serialise(value).Unwrap(_ => JsonF.Empty);
+		var json = JsonF.Serialise(value).UnwrapOrElse(_ => JsonF.Empty);
 		await cache.SetStringAsync(key, json, new DistributedCacheEntryOptions
 		{
 			AbsoluteExpirationRelativeToNow = relativeExpiration

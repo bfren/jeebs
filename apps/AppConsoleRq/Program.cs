@@ -150,7 +150,7 @@ await db
 		fOk: x => log.Dbg("Found {Count} entities:", x.Count()),
 		fFail: log.Failure
 	)
-	.IfOkAsync(
+	.InspectAsync(
 		x =>
 		{
 			foreach (var y in x)

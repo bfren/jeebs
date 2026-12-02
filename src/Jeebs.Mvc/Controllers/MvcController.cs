@@ -23,7 +23,7 @@ public abstract class MvcController : Controller
 	/// Current page number.
 	/// </summary>
 	public ulong Page =>
-		M.ParseUInt64(Request.Query["p"]).Unwrap(() => 1UL);
+		M.ParseUInt64(Request.Query["p"]).UnwrapOr(1UL);
 
 	/// <summary>
 	/// Create object.

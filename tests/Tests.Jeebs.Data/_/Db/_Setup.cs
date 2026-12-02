@@ -31,7 +31,7 @@ public abstract class Db_Setup
 
 	public static bool Cmp(object expected, object actual) =>
 		Equals(
-			JsonF.Serialise(expected).Unsafe().Unwrap(),
-			JsonF.Serialise(actual).Unsafe().Unwrap()
+			JsonF.Serialise(expected).Unwrap(),
+			JsonF.Serialise(actual).Unwrap()
 		);
 }

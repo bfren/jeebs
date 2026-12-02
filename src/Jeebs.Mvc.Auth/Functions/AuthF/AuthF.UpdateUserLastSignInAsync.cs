@@ -26,7 +26,7 @@ public static partial class AuthF
 		log.Vrb("Updating last sign in for user {UserId}.", user.Value);
 		return await auth.User
 			.UpdateLastSignInAsync(user)
-			.IfFailedAsync(log.Failure)
-			.UnwrapAsync(fFail: _ => false);
+			.InspectFailureAsync(log.Failure)
+			.UnwrapOrAsync(false);
 	}
 }
