@@ -21,7 +21,7 @@ jobs:
     uses: bfren/dotnet/.github/workflows/prepare.yml@main
     with:
       solution: "Jeebs (v10).slnx"
-      dotnet-versions: 10.0.x
+      dotnet-versions: 11.0.x # Jeebs targets net11.0
       submodules: "true" # the config schema is embedded from the schemas submodule
       style: false # the build enforces style (EnforceCodeStyleInBuild, TreatWarningsAsErrors under CI)
   nuget:
