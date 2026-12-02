@@ -25,9 +25,9 @@ log.Dbg("Project {Name}", jeebs.App.Name);
 log.Dbg("Version: {0}", await VersionF.GetJeebsVersionAsync());
 
 log.Err("Test error");
-log.Err(new Exception("Test"), "Something went badly wrong {here}", "just now");
+log.Err(new InvalidOperationException("Test"), "Something went badly wrong {here}", "just now");
 
-log.Ftl(new Exception("Fatal"), "Something went fatally wrong {here}", "just now");
+log.Ftl(new InvalidOperationException("Fatal"), "Something went fatally wrong {here}", "just now");
 
 var slack = app.Services.GetRequiredService<Slack>();
 slack.Send("test ok");
@@ -41,7 +41,7 @@ async Task<Result<int>> one(int input) =>
 	await Task.FromResult(input + 1);
 
 async Task<Result<string>> two(int input) =>
-	await Task.FromResult(input.ToString());
+	await Task.FromResult(input.ToString(F.DefaultCulture));
 
 async Task<Result<bool>> three(string input) =>
 	await Task.FromResult(input == "3");
@@ -58,7 +58,7 @@ var result = from r0 in one(2)
 
 // Test exception output
 log.Inf("Testing exception output");
-var ex = new InvalidOperationException(Rnd.Str, new NullReferenceException(nameof(Program)));
+var ex = new InvalidOperationException(Rnd.Str, new InvalidOperationException(nameof(Program)));
 log.Err(ex, "Testing Failure with exception.");
 log.Err("Testing Failure with exception object: {@Exception}.", ex);
 
