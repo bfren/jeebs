@@ -83,14 +83,14 @@
   </PropertyGroup>
 
   <!--
-		[Optional]
-		Create Local Packages
-			1. Import local repo
-			2. Enable package validation
-			3. Create package
-			4. Publish package to local repository
-			5. Cleanup
-	-->
+    [Optional]
+    Create Local Packages
+      1. Import local repo
+      2. Enable package validation
+      3. Create package
+      4. Publish package to local repository
+      5. Cleanup
+  -->
   <Import Project="$(LocalPackPath)" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'"/>
   <PropertyGroup Label="Local Package Validation" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'">
     <EnablePackageValidation>false</EnablePackageValidation>
