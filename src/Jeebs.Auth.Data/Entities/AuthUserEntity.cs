@@ -17,18 +17,18 @@ public sealed record class AuthUserEntity : AuthUserModel<AuthRoleEntity>, IWith
 	public long Version { get; init; }
 
 	/// <summary>
-	/// The user's hashed password.
+	/// Gets the user's hashed password.
 	/// </summary>
 	public string PasswordHash { get; init; } =
 		string.Empty;
 
 	/// <summary>
-	/// Whether or not the user account is enabled.
+	/// Gets whether the user account is enabled.
 	/// </summary>
 	public bool IsEnabled { get; init; }
 
 	/// <summary>
-	/// The last time the user signed in.
+	/// Gets the last time the user signed in.
 	/// </summary>
 	public DateTimeOffset? LastSignedIn { get; init; }
 

@@ -32,7 +32,7 @@ public abstract class Menu
 	public delegate ValueTask<string> LoadUri(HttpClient client, string uri, CancellationToken token);
 
 	/// <summary>
-	/// List of top-level menu items.
+	/// Gets the list of top-level menu items.
 	/// </summary>
 	public List<MenuItem> Items { get; private init; } = [];
 

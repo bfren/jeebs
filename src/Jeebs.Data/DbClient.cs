@@ -9,7 +9,7 @@ namespace Jeebs.Data;
 public abstract partial class DbClient : IDbClient
 {
 	/// <summary>
-	/// IEntityMapper.
+	/// Gets the IEntityMapper.
 	/// </summary>
 	public IEntityMapper EntityMapper { get; private init; }
 

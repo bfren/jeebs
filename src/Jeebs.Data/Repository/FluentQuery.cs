@@ -15,27 +15,27 @@ public sealed partial record class FluentQuery<TEntity, TId> : IFluentQuery<TEnt
 	where TId : class, IMonad, new()
 {
 	/// <summary>
-	/// Database object.
+	/// Gets the database object.
 	/// </summary>
 	internal IDb Db { get; private init; }
 
 	/// <summary>
-	/// List of errors encountered while building.
+	/// Gets the list of errors encountered while building.
 	/// </summary>
 	internal IList<Failure> Errors { get; private init; } = [];
 
 	/// <summary>
-	/// Log (with the context of FluentQuery{TEntity, TId}).
+	/// Gets the log (with the context of FluentQuery{TEntity, TId}).
 	/// </summary>
 	internal ILog Log { get; private init; }
 
 	/// <summary>
-	/// Query Parts - used to build the query.
+	/// Gets the query parts - used to build the query.
 	/// </summary>
 	internal IQueryParts Parts { get; private init; }
 
 	/// <summary>
-	/// Table that TEntity is mapped to.
+	/// Gets the table that TEntity is mapped to.
 	/// </summary>
 	internal ITable Table { get; private init; }
 

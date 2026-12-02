@@ -14,7 +14,7 @@ namespace Jeebs.Logging.Serilog;
 public interface ILoggingProvider
 {
 	/// <summary>
-	/// Type name (e.g. 'slack').
+	/// Gets the type name (e.g. 'slack').
 	/// </summary>
 	string Type { get; }
 

@@ -11,7 +11,7 @@ namespace Jeebs.Internals.JsonConverters;
 internal sealed class PagedListJsonConverterFactory : JsonConverterFactory
 {
 	/// <summary>
-	/// Returns true if <paramref name="typeToConvert"/> is <see cref="IPagedList{T}"/>
+	/// Return true if <paramref name="typeToConvert"/> is <see cref="IPagedList{T}"/>
 	/// or <see cref="PagedList{T}"/>.
 	/// </summary>
 	/// <param name="typeToConvert">Type to convert.</param>

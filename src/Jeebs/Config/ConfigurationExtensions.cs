@@ -12,7 +12,7 @@ namespace Jeebs.Config;
 public static partial class ConfigurationExtensions
 {
 	/// <summary>
-	/// Caches configuration section values.
+	/// Gets the cache of configuration section values.
 	/// </summary>
 	private static MemoryCache Cache { get; } = new(new MemoryCacheOptions());
 }

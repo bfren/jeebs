@@ -17,7 +17,7 @@ public sealed partial record class DbConfig : IOptions<DbConfig>
 	public static readonly string Key = JeebsConfig.Key + ":db";
 
 	/// <summary>
-	/// Default database connection name.
+	/// Gets the default database connection name.
 	/// </summary>
 	public string Default { get; init; } = string.Empty;
 
@@ -33,12 +33,12 @@ public sealed partial record class DbConfig : IOptions<DbConfig>
 	}
 
 	/// <summary>
-	/// Time in seconds to cache database query results. Set to 0 (or less) to disable caching.
+	/// Gets the time in seconds to cache database query results. Set to 0 (or less) to disable caching.
 	/// </summary>
 	public int QueryCacheSeconds { get; init; }
 
 	/// <summary>
-	/// Dictionary of database connections.
+	/// Gets the dictionary of database connections.
 	/// </summary>
 	public Dictionary<string, DbConnectionConfig> Connections { get; init; } = [];
 

@@ -20,37 +20,37 @@ public sealed class PagingTagHelper : TagHelper
 	public IPagingValues Values { get; set; } = new PagingValues();
 
 	/// <summary>
-	/// Base URL for paging links.
+	/// Gets the base URL for paging links.
 	/// </summary>
 	public string Url { get; set; } = string.Empty;
 
 	/// <summary>
-	/// The current Query string (for passing to each page via the URL Query string).
+	/// Gets the current query string (for passing to each page via the URL Query string).
 	/// </summary>
 	public string Query { get; set; } = string.Empty;
 
 	/// <summary>
-	/// The Query prefix (for passing to each page via the URL Query string).
+	/// Gets the query prefix (for passing to each page via the URL Query string).
 	/// </summary>
 	public string QueryPrefix { get; set; } = "q";
 
 	/// <summary>
-	/// Wrapper HTML Tag.
+	/// Gets the wrapper HTML tag.
 	/// </summary>
 	public string WrapperHtmlTag { get; set; } = "div";
 
 	/// <summary>
-	/// Wrapper CSS class.
+	/// Gets the wrapper CSS class.
 	/// </summary>
 	public string WrapperClass { get; set; } = "paging";
 
 	/// <summary>
-	/// Link HTML tag.
+	/// Gets the link HTML tag.
 	/// </summary>
 	public string LinkHtmlTag { get; set; } = "span";
 
 	/// <summary>
-	/// Active page CSS class.
+	/// Gets the active page CSS class.
 	/// </summary>
 	public string LinkOnClass { get; set; } = "on";
 

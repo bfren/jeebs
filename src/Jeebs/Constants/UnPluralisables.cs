@@ -11,7 +11,7 @@ namespace Jeebs.Constants;
 public static class UnPluralisables
 {
 	/// <summary>
-	/// Return all unpluralisable words.
+	/// Gets all unpluralisable words.
 	/// </summary>
 	public static List<string> All =>
 		[

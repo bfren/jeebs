@@ -12,7 +12,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 	where TId : class, IMonad, new()
 {
 	/// <summary>
-	/// IDb.
+	/// Gets the IDb.
 	/// </summary>
 	protected IDb Db { get; private init; }
 
@@ -20,7 +20,7 @@ public abstract class Repository<TEntity, TId> : IRepository<TEntity, TId>
 		Db;
 
 	/// <summary>
-	/// ILog with the context of IRepository{TEntity, TId}.
+	/// Gets the ILog with the context of IRepository{TEntity, TId}.
 	/// </summary>
 	protected ILog<IRepository<TEntity, TId>> Log { get; private init; }
 

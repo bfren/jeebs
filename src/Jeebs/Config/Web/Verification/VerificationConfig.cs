@@ -37,7 +37,7 @@ public sealed record class VerificationConfig : IOptions<VerificationConfig>
 	private string? google;
 
 	/// <summary>
-	/// True if there are any verification configurations.
+	/// Gets whether there are any verification configurations.
 	/// </summary>
 	public bool Any =>
 		!string.IsNullOrWhiteSpace(google);

@@ -9,7 +9,7 @@ namespace Jeebs.Config;
 public interface IServiceConfig
 {
 	/// <summary>
-	/// Whether or not this service configuration is valid.
+	/// Gets whether this service configuration is valid.
 	/// </summary>
 	bool IsValid { get; }
 }

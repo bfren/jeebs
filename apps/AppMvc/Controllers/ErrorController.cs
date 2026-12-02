@@ -10,7 +10,7 @@ namespace AppMvc.Controllers;
 public class ErrorController(ILog log) : Jeebs.Mvc.Controllers.ErrorController(log)
 {
 	public IActionResult ThrowException() =>
-		throw new Exception("Something");
+		throw new InvalidOperationException("Something");
 
 	public async Task<IActionResult> ReturnError() =>
 		await this.ExecuteErrorAsync(new("Test error."));

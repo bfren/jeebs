@@ -11,7 +11,7 @@ namespace Jeebs.Auth.Data;
 public interface IAuthRole : IWithId<AuthRoleId, long>
 {
 	/// <summary>
-	/// Role Name (should be a normalised string).
+	/// Gets the role name (should be a normalised string).
 	/// </summary>
 	string Name { get; init; }
 }

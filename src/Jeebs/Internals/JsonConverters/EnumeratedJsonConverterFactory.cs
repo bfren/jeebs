@@ -13,7 +13,7 @@ namespace Jeebs.Internals.JsonConverters;
 internal sealed class EnumeratedJsonConverterFactory : JsonConverterFactory
 {
 	/// <summary>
-	/// Returns true if <paramref name="typeToConvert"/> inherits from <see cref="Enumerated"/>.
+	/// Return true if <paramref name="typeToConvert"/> inherits from <see cref="Enumerated"/>.
 	/// </summary>
 	/// <param name="typeToConvert">Type to convert.</param>
 	/// <returns>Whether or not <paramref name="typeToConvert"/> inherits from <see cref="Enumerated"/>.</returns>
@@ -21,7 +21,7 @@ internal sealed class EnumeratedJsonConverterFactory : JsonConverterFactory
 		typeToConvert.Implements<Enumerated>();
 
 	/// <summary>
-	/// Creates JsonConverter using <see cref="Enumerated"/> type as generic argument.
+	/// Create JsonConverter using <see cref="Enumerated"/> type as generic argument.
 	/// </summary>
 	/// <param name="typeToConvert"><see cref="Enumerated"/> type.</param>
 	/// <param name="options">JsonSerializerOptions.</param>

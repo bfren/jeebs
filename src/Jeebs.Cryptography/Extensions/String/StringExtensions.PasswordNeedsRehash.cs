@@ -8,7 +8,7 @@ namespace Jeebs.Cryptography;
 public static partial class StringExtensions
 {
 	/// <summary>
-	/// Returns true if a password hash was not created with the settings <see cref="HashPassword"/> uses now,
+	/// Return true if a password hash was not created with the settings <see cref="HashPassword"/> uses now,
 	/// so the password should be hashed again (e.g. after the next successful sign in).
 	/// </summary>
 	/// <param name="this">Password hash.</param>

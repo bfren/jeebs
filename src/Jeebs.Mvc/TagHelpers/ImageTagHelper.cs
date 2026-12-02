@@ -26,23 +26,23 @@ public sealed class ImageTagHelper(
 ) : UrlResolutionTagHelper(urlHelperFactory, htmlEncoder)
 {
 	/// <summary>
-	/// Image src - if this starts '/' then it is assumed it is a path within the wwwroot/img directory -
+	/// Gets the image src - if this starts '/' then it is assumed it is a path within the wwwroot/img directory -
 	/// otherwise use ~/... to reference an image elsewhere within wwwroot or an absolute URL
 	/// </summary>
 	public string Src { get; set; } = string.Empty;
 
 	/// <summary>
-	/// If true, will override the '/' test and use Src as the image source.
+	/// Gets whether to override the '/' test and use Src as the image source.
 	/// </summary>
 	public bool SrcDirect { get; set; }
 
 	/// <summary>
-	/// Required alternative text (will be used to set the title attribute as well).
+	/// Gets the required alternative text (will be used to set the title attribute as well).
 	/// </summary>
 	public string Alt { get; set; } = string.Empty;
 
 	/// <summary>
-	/// [Optional] CSS class to apply to the element.
+	/// Gets the optional CSS class to apply to the element.
 	/// </summary>
 	public string CssClass { get; set; } = string.Empty;
 

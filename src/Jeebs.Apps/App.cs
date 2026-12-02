@@ -29,7 +29,7 @@ namespace Jeebs.Apps;
 public class App
 {
 	/// <summary>
-	/// Runs when the application is ready to go but before it is run.
+	/// Run code when the application is ready to go, before it is run.
 	/// </summary>
 	/// <param name="services">IServiceProvider.</param>
 	/// <param name="log">ILog.</param>

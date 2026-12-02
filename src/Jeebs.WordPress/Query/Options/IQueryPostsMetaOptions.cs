@@ -13,17 +13,17 @@ namespace Jeebs.WordPress.Query.Options;
 public interface IQueryPostsMetaOptions : IQueryOptions<WpPostMetaId>
 {
 	/// <summary>
-	/// Get meta for a single Post.
+	/// Gets the single post to get meta for.
 	/// </summary>
 	WpPostId? PostId { get; init; }
 
 	/// <summary>
-	/// Get meta for multiple Posts.
+	/// Gets the posts to get meta for.
 	/// </summary>
 	IImmutableList<WpPostId> PostIds { get; init; }
 
 	/// <summary>
-	/// Only return a single Key.
+	/// Gets the only key to return.
 	/// </summary>
 	string? Key { get; init; }
 }

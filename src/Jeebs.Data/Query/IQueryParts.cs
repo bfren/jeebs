@@ -13,17 +13,17 @@ namespace Jeebs.Data.Query;
 public interface IQueryParts
 {
 	/// <summary>
-	/// From table.
+	/// Gets the from table.
 	/// </summary>
 	ITable From { get; init; }
 
 	/// <summary>
-	/// If true, tells the query to select a count of rows instead of columns.
+	/// Gets whether the query selects a count of rows instead of columns.
 	/// </summary>
 	bool SelectCount { get; init; }
 
 	/// <summary>
-	/// Select columns (if empty will select all columns).
+	/// Gets the select columns (if empty will select all columns).
 	/// </summary>
 	IColumnList SelectColumns { get; init; }
 
@@ -64,17 +64,17 @@ public interface IQueryParts
 	IImmutableList<(IColumn column, SortOrder order)> Sort { get; init; }
 
 	/// <summary>
-	/// Sort randomly - if true, will take precedence over <see cref="Sort"/>.
+	/// Gets whether to sort randomly - if true, this takes precedence over <see cref="Sort"/>.
 	/// </summary>
 	bool SortRandom { get; init; }
 
 	/// <summary>
-	/// Maximum number of results to return (if null will select all rows).
+	/// Gets the maximum number of results to return (if null will select all rows).
 	/// </summary>
 	ulong? Maximum { get; init; }
 
 	/// <summary>
-	/// The number of results to skip.
+	/// Gets the number of results to skip.
 	/// </summary>
 	ulong Skip { get; init; }
 }

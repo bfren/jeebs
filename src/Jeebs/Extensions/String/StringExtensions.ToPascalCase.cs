@@ -6,7 +6,7 @@ namespace Jeebs;
 public static partial class StringExtensions
 {
 	/// <summary>
-	/// Converts a string to pascal case.
+	/// Convert a string to pascal case.
 	/// </summary>
 	/// <remarks>
 	/// Pascal Case = NumberOfDoughnuts

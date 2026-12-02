@@ -17,7 +17,7 @@ namespace Jeebs.WordPress.CustomFields;
 public abstract partial class AttachmentCustomField : CustomField<AttachmentCustomField.Attachment>
 {
 	/// <summary>
-	/// IQueryPosts.
+	/// Gets the IQueryPosts.
 	/// </summary>
 	protected IQueryPosts QueryPosts { get; private init; }
 

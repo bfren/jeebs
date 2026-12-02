@@ -7,7 +7,7 @@ namespace Jeebs.Data;
 public interface IWithVersion : IWithId
 {
 	/// <summary>
-	/// Version.
+	/// Gets the version.
 	/// </summary>
 	long Version { get; }
 }

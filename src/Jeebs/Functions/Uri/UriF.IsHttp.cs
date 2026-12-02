@@ -8,7 +8,7 @@ namespace Jeebs.Functions;
 public static partial class UriF
 {
 	/// <summary>
-	/// Returns true if <paramref name="input"/> is a valid HTTP URI.
+	/// Return true if <paramref name="input"/> is a valid HTTP URI.
 	/// </summary>
 	/// <param name="input">Input URI.</param>
 	/// <param name="requireHttps">Set to false if you want to match HTTP URIs.</param>

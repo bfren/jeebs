@@ -9,13 +9,13 @@ namespace Jeebs.Functions;
 public static partial class VersionF
 {
 	/// <summary>
-	/// Lazy property to avoid multiple reflection calls.
+	/// Gets the lazy property to avoid multiple reflection calls.
 	/// </summary>
 	private static LazyAsync<string> Version { get; } =
 		new(() => GetVersion(typeof(VersionF).Assembly.GetManifestResourceStream("Jeebs.Version"), AssemblyVersion));
 
 	/// <summary>
-	/// Get the compiled version of the current assembly - does not include suffixes (e.g. '-beta.1').
+	/// Gets the compiled version of the current assembly - does not include suffixes (e.g. '-beta.1').
 	/// </summary>
 	internal static Version? AssemblyVersion =>
 		typeof(VersionF).Assembly.GetName().Version;

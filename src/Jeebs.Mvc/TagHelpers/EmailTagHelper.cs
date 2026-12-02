@@ -16,17 +16,17 @@ namespace Jeebs.Mvc.TagHelpers;
 public sealed class EmailTagHelper : UrlResolutionTagHelper
 {
 	/// <summary>
-	/// Email address.
+	/// Gets the email address.
 	/// </summary>
 	public string To { get; set; } = string.Empty;
 
 	/// <summary>
-	/// The text to display in the link - if null, will display the email address.
+	/// Gets the text to display in the link - if null, will display the email address.
 	/// </summary>
 	public string? Display { get; set; }
 
 	/// <summary>
-	/// Email subject.
+	/// Gets the email subject.
 	/// </summary>
 	public string Subject { get; set; } = string.Empty;
 

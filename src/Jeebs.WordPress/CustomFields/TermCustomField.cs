@@ -16,7 +16,7 @@ namespace Jeebs.WordPress.CustomFields;
 public abstract partial class TermCustomField : CustomField<TermCustomField.Term>
 {
 	/// <summary>
-	/// IQueryTerms.
+	/// Gets the IQueryTerms.
 	/// </summary>
 	protected IQueryTerms QueryTerms { get; private init; }
 

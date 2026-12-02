@@ -12,7 +12,7 @@ public abstract record class QueryOptions<TId> : IQueryOptions<TId>
 	where TId : class, IMonad, new()
 {
 	/// <summary>
-	/// Abstraction for building query parts.
+	/// Gets the abstraction for building query parts.
 	/// </summary>
 	protected IQueryPartsBuilder<TId> Builder { get; init; }
 

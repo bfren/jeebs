@@ -16,12 +16,12 @@ public abstract record class WpTermTaxonomyEntity : WpTermTaxonomyEntityWithId
 	public Ids.WpTermId TermId { get; init; } = new();
 
 	/// <summary>
-	/// Taxonomy.
+	/// Gets the taxonomy.
 	/// </summary>
 	public Taxonomy Taxonomy { get; init; } = Taxonomy.Blank;
 
 	/// <summary>
-	/// Description.
+	/// Gets the description.
 	/// </summary>
 	public string Description { get; init; } = string.Empty;
 
@@ -31,7 +31,7 @@ public abstract record class WpTermTaxonomyEntity : WpTermTaxonomyEntityWithId
 	public Ids.WpTermId ParentId { get; init; } = new();
 
 	/// <summary>
-	/// Count.
+	/// Gets the count.
 	/// </summary>
 	public ulong Count { get; init; }
 }

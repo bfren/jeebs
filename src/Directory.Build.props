@@ -85,6 +85,7 @@
   <!--
     [Optional]
     Create Local Packages
+    Use 'DispatchToInnerBuilds' target to run after builds are completed for all frameworks
       1. Import local repo
       2. Enable package validation
       3. Create package
@@ -96,7 +97,7 @@
     <EnablePackageValidation>false</EnablePackageValidation>
     <PackageValidationBaselineVersion>9.3.0</PackageValidationBaselineVersion>
   </PropertyGroup>
-  <Target Name="PackAndPushToLocalNuget" AfterTargets="Build" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'">
+  <Target Name="PackAndPushToLocalNuget" AfterTargets="DispatchToInnerBuilds" Condition="Exists('$(LocalPackPath)') and '$(Configuration)'=='Release'">
     <Exec Command="dotnet pack &quot;$(ProjectFileName)&quot; -p:PackageVersion=$(JeebsVersion) --no-build --configuration Release" />
     <Exec Command="nuget init &quot;$(MSBuildProjectDirectory)\bin\Release&quot; &quot;$(LocalNugetRepository)&quot;" />
     <Exec Command="del &quot;$(MSBuildProjectDirectory)\bin\Release\*.nupkg&quot;" />

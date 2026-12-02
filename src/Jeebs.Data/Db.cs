@@ -52,7 +52,7 @@ public abstract partial class Db : IDb
 		(Client, Config, Log) = (client, config, log);
 
 	/// <summary>
-	/// Use Verbose log by default - override to send elsewhere (or to disable entirely).
+	/// Gets the action that writes to the log - Verbose by default, override to send elsewhere (or to disable entirely).
 	/// </summary>
 	protected virtual Action<string, object?[]> WriteToLog =>
 		Log.Vrb;

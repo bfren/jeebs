@@ -59,7 +59,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 	#region Static Members
 
 	/// <summary>
-	/// Thread-safe parser cache.
+	/// Gets the thread-safe parser cache.
 	/// </summary>
 	private static ConcurrentDictionary<string, object> Cache { get; }
 
@@ -146,7 +146,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 	}
 
 	/// <summary>
-	/// Returns true if the given name matches a registered Enum value.
+	/// Return true if the given name matches a registered Enum value.
 	/// </summary>
 	/// <typeparam name="T">Enum value type.</typeparam>
 	/// <param name="name">Enum name.</param>

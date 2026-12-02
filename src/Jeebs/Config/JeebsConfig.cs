@@ -47,7 +47,7 @@ public sealed record class JeebsConfig : IOptions<JeebsConfig>
 	public Web.WebConfig Web { get; init; } = new();
 
 	/// <summary>
-	/// WordPress configurations.
+	/// Gets the WordPress configurations.
 	/// </summary>
 	public Dictionary<string, WordPress.WpConfig> Wp { get; init; } = [];
 

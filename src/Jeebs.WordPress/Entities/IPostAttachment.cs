@@ -9,22 +9,22 @@ namespace Jeebs.WordPress.Entities;
 public interface IPostAttachment : IWithId<Ids.WpPostId, ulong>
 {
 	/// <summary>
-	/// Attachment description.
+	/// Gets the attachment description.
 	/// </summary>
 	string Description { get; init; }
 
 	/// <summary>
-	/// MetaDictionary.
+	/// Gets the MetaDictionary.
 	/// </summary>
 	MetaDictionary Meta { get; init; }
 
 	/// <summary>
-	/// UrlPath.
+	/// Gets the UrlPath.
 	/// </summary>
 	string UrlPath { get; init; }
 
 	/// <summary>
-	/// Additional information about the file (encoded as JSON).
+	/// Gets the additional information about the file (encoded as JSON).
 	/// </summary>
 	string Info { get; init; }
 

@@ -17,47 +17,47 @@ public abstract record class WpPostEntity : WpPostEntityWithId
 	public Ids.WpUserId AuthorId { get; init; } = new();
 
 	/// <summary>
-	/// PublishedOn.
+	/// Gets the PublishedOn.
 	/// </summary>
 	public DateTime PublishedOn { get; init; }
 
 	/// <summary>
-	/// PublishedOnGmt.
+	/// Gets the PublishedOnGmt.
 	/// </summary>
 	public DateTime PublishedOnGmt { get; init; }
 
 	/// <summary>
-	/// Content.
+	/// Gets the content.
 	/// </summary>
 	public string Content { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Title.
+	/// Gets the title.
 	/// </summary>
 	public string Title { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Excerpt.
+	/// Gets the excerpt.
 	/// </summary>
 	public string Excerpt { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Status.
+	/// Gets the status.
 	/// </summary>
 	public PostStatus Status { get; init; } = PostStatus.Draft;
 
 	/// <summary>
-	/// Slug.
+	/// Gets the slug.
 	/// </summary>
 	public string Slug { get; init; } = string.Empty;
 
 	/// <summary>
-	/// LastModifiedOn.
+	/// Gets the LastModifiedOn.
 	/// </summary>
 	public DateTime LastModifiedOn { get; init; }
 
 	/// <summary>
-	/// LastModifiedOnGmt.
+	/// Gets the LastModifiedOnGmt.
 	/// </summary>
 	public DateTime LastModifiedOnGmt { get; init; }
 
@@ -67,22 +67,22 @@ public abstract record class WpPostEntity : WpPostEntityWithId
 	public Ids.WpPostId ParentId { get; init; } = new();
 
 	/// <summary>
-	/// Url.
+	/// Gets the URL.
 	/// </summary>
 	public string Url { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Type.
+	/// Gets the type.
 	/// </summary>
 	public PostType Type { get; init; } = PostType.Post;
 
 	/// <summary>
-	/// MimeType.
+	/// Gets the MimeType.
 	/// </summary>
 	public MimeType MimeType { get; init; } = MimeType.Blank;
 
 	/// <summary>
-	/// CommentsCount.
+	/// Gets the CommentsCount.
 	/// </summary>
 	public ulong CommentsCount { get; init; }
 }

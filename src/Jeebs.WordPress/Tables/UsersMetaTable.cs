@@ -12,26 +12,26 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class UsersMetaTable : Table
 {
 	/// <summary>
-	/// UserMetaId.
+	/// Gets the UserMetaId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"umeta_id";
 
 	/// <summary>
-	/// UserId.
+	/// Gets the UserId.
 	/// </summary>
 	public string UserId =>
 		"user_id";
 
 	/// <summary>
-	/// Key.
+	/// Gets the key.
 	/// </summary>
 	public string Key =>
 		"meta_key";
 
 	/// <summary>
-	/// Value.
+	/// Gets the value.
 	/// </summary>
 	public string Value =>
 		"meta_value";

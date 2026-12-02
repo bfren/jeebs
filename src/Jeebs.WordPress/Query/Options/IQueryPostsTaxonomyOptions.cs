@@ -14,17 +14,17 @@ namespace Jeebs.WordPress.Query.Options;
 public interface IQueryPostsTaxonomyOptions : IQueryOptions<WpTermId>
 {
 	/// <summary>
-	/// The taxonomies to get.
+	/// Gets the taxonomies to get.
 	/// </summary>
 	IImmutableList<Taxonomy> Taxonomies { get; init; }
 
 	/// <summary>
-	/// Get taxonomies for specific Posts.
+	/// Gets the posts to get taxonomies for.
 	/// </summary>
 	IImmutableList<WpPostId> PostIds { get; init; }
 
 	/// <summary>
-	/// Sort order for Taxonomy terms - will be ignored if <see cref="IQueryOptions{TId}.Sort"/>
+	/// Gets the sort order for taxonomy terms - will be ignored if <see cref="IQueryOptions{TId}.Sort"/>
 	/// or <see cref="IQueryOptions{TId}.SortRandom"/> are used
 	/// </summary>
 	TaxonomySort SortBy { get; init; }

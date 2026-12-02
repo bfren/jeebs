@@ -12,98 +12,98 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class PostsTable : Table
 {
 	/// <summary>
-	/// PostId.
+	/// Gets the PostId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"ID";
 
 	/// <summary>
-	/// AuthorId.
+	/// Gets the AuthorId.
 	/// </summary>
 	public string AuthorId =>
 		"post_author";
 
 	/// <summary>
-	/// PublishedOn.
+	/// Gets the PublishedOn.
 	/// </summary>
 	public string PublishedOn =>
 		"post_date";
 
 	/// <summary>
-	/// PublishedOnGmt.
+	/// Gets the PublishedOnGmt.
 	/// </summary>
 	public string PublishedOnGmt =>
 		"post_date_gmt";
 
 	/// <summary>
-	/// Content.
+	/// Gets the content.
 	/// </summary>
 	public string Content =>
 		"post_content";
 
 	/// <summary>
-	/// Title.
+	/// Gets the title.
 	/// </summary>
 	public string Title =>
 		"post_title";
 
 	/// <summary>
-	/// Excerpt.
+	/// Gets the excerpt.
 	/// </summary>
 	public string Excerpt =>
 		"post_excerpt";
 
 	/// <summary>
-	/// Status.
+	/// Gets the status.
 	/// </summary>
 	public string Status =>
 		"post_status";
 
 	/// <summary>
-	/// Slug.
+	/// Gets the slug.
 	/// </summary>
 	public string Slug =>
 		"post_name";
 
 	/// <summary>
-	/// LastModifiedOn.
+	/// Gets the LastModifiedOn.
 	/// </summary>
 	public string LastModifiedOn =>
 		"post_modified";
 
 	/// <summary>
-	/// LastModifiedOnGmt.
+	/// Gets the LastModifiedOnGmt.
 	/// </summary>
 	public string LastModifiedOnGmt =>
 		"post_modified_gmt";
 
 	/// <summary>
-	/// ParentId.
+	/// Gets the ParentId.
 	/// </summary>
 	public string ParentId =>
 		"post_parent";
 
 	/// <summary>
-	/// Url.
+	/// Gets the URL.
 	/// </summary>
 	public string Url =>
 		"guid";
 
 	/// <summary>
-	/// Type.
+	/// Gets the type.
 	/// </summary>
 	public string Type =>
 		"post_type";
 
 	/// <summary>
-	/// MimeType.
+	/// Gets the MimeType.
 	/// </summary>
 	public string MimeType =>
 		"post_mime_type";
 
 	/// <summary>
-	/// CommentsCount.
+	/// Gets the CommentsCount.
 	/// </summary>
 	public string CommentsCount =>
 		"comment_count";

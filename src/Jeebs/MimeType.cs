@@ -116,7 +116,7 @@ public sealed record class MimeType : Enumerated
 	#endregion Default Mime Types
 
 	/// <summary>
-	/// List of all mime types.
+	/// Gets the list of all mime types.
 	/// </summary>
 	/// <remarks>
 	/// Must be static so it is thread safe.

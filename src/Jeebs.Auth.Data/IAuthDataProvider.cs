@@ -14,22 +14,22 @@ namespace Jeebs.Auth.Data;
 public interface IAuthDataProvider
 {
 	/// <summary>
-	/// Database instance.
+	/// Gets the database instance.
 	/// </summary>
 	IAuthDb Db { get; }
 
 	/// <summary>
-	/// User Repository.
+	/// Gets the user repository.
 	/// </summary>
 	IAuthUserRepository User { get; }
 
 	/// <summary>
-	/// Role Repository.
+	/// Gets the role repository.
 	/// </summary>
 	IAuthRoleRepository Role { get; }
 
 	/// <summary>
-	/// User/Role relationship Repository.
+	/// Gets the user/role relationship repository.
 	/// </summary>
 	IAuthUserRoleRepository UserRole { get; }
 

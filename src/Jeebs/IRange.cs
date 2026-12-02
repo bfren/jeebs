@@ -10,17 +10,17 @@ namespace Jeebs;
 public interface IRange<T>
 {
 	/// <summary>
-	/// Range start.
+	/// Gets the range start.
 	/// </summary>
 	T Start { get; }
 
 	/// <summary>
-	/// Range finish.
+	/// Gets the range finish.
 	/// </summary>
 	T Finish { get; }
 
 	/// <summary>
-	/// The length of the range.
+	/// Gets the length of the range.
 	/// </summary>
 	int Length { get; }
 

@@ -26,7 +26,7 @@ public static partial class CryptoF
 		};
 
 	/// <summary>
-	/// Validates that the specified key has the required length for cryptographic operations.
+	/// Validate that the specified key has the required length for cryptographic operations.
 	/// </summary>
 	/// <remarks>Use this method to ensure that a key meets the length requirements before performing operations
 	/// that depend on key size. The method does not modify the input key.</remarks>

@@ -12,21 +12,21 @@ namespace Jeebs.Services.Drivers.Webhook.Slack.Models;
 public sealed record class SlackSection : SlackBlock
 {
 	/// <summary>
-	/// Optional - text content.
+	/// Gets the optional text content.
 	/// </summary>
 	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 	[JsonPropertyName("text")]
 	public SlackText? Text { get; init; }
 
 	/// <summary>
-	/// Optional - accessory.
+	/// Gets the optional accessory.
 	/// </summary>
 	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 	[JsonPropertyName("accessory")]
 	public SlackAccessory? Accessory { get; init; }
 
 	/// <summary>
-	/// Optional - fields.
+	/// Gets the optional fields.
 	/// </summary>
 	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
 	[JsonPropertyName("fields")]

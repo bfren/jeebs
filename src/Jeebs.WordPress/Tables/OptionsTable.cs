@@ -12,20 +12,20 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class OptionsTable : Table
 {
 	/// <summary>
-	/// OptionId.
+	/// Gets the OptionId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"option_id";
 
 	/// <summary>
-	/// Key.
+	/// Gets the key.
 	/// </summary>
 	public string Key =>
 		"option_name";
 
 	/// <summary>
-	/// Value.
+	/// Gets the value.
 	/// </summary>
 	public string Value =>
 		"option_value";

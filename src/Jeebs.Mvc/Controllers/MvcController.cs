@@ -15,12 +15,12 @@ namespace Jeebs.Mvc.Controllers;
 public abstract class MvcController : Controller
 {
 	/// <summary>
-	/// ILog.
+	/// Gets the ILog.
 	/// </summary>
 	public ILog Log { get; }
 
 	/// <summary>
-	/// Current page number.
+	/// Gets the current page number.
 	/// </summary>
 	public ulong Page =>
 		M.ParseUInt64(Request.Query["p"]).UnwrapOr(1UL);

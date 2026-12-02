@@ -12,92 +12,92 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class CommentsTable : Table
 {
 	/// <summary>
-	/// CommentId.
+	/// Gets the CommentId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"comment_ID";
 
 	/// <summary>
-	/// PostId.
+	/// Gets the PostId.
 	/// </summary>
 	public string PostId =>
 		"comment_post_ID";
 
 	/// <summary>
-	/// AuthorName.
+	/// Gets the AuthorName.
 	/// </summary>
 	public string AuthorName =>
 		"comment_author";
 
 	/// <summary>
-	/// AuthorEmail.
+	/// Gets the AuthorEmail.
 	/// </summary>
 	public string AuthorEmail =>
 		"comment_author_email";
 
 	/// <summary>
-	/// AuthorUrl.
+	/// Gets the AuthorUrl.
 	/// </summary>
 	public string AuthorUrl =>
 		"comment_author_url";
 
 	/// <summary>
-	/// AuthorIp.
+	/// Gets the AuthorIp.
 	/// </summary>
 	public string AuthorIp =>
 		"comment_author_IP";
 
 	/// <summary>
-	/// PublishedOn.
+	/// Gets the PublishedOn.
 	/// </summary>
 	public string PublishedOn =>
 		"comment_date";
 
 	/// <summary>
-	/// PublishedOnGmt.
+	/// Gets the PublishedOnGmt.
 	/// </summary>
 	public string PublishedOnGmt =>
 		"comment_date_gmt";
 
 	/// <summary>
-	/// Content.
+	/// Gets the content.
 	/// </summary>
 	public string Content =>
 		"comment_content";
 
 	/// <summary>
-	/// Karma.
+	/// Gets the karma.
 	/// </summary>
 	public string Karma =>
 		"comment_karma";
 
 	/// <summary>
-	/// IsApproved.
+	/// Gets the IsApproved.
 	/// </summary>
 	public string IsApproved =>
 		"comment_approved";
 
 	/// <summary>
-	/// AuthorUserAgent.
+	/// Gets the AuthorUserAgent.
 	/// </summary>
 	public string AuthorUserAgent =>
 		"comment_agent";
 
 	/// <summary>
-	/// Type.
+	/// Gets the type.
 	/// </summary>
 	public string Type =>
 		"comment_type";
 
 	/// <summary>
-	/// ParentId.
+	/// Gets the ParentId.
 	/// </summary>
 	public string ParentId =>
 		"comment_parent";
 
 	/// <summary>
-	/// AuthorId.
+	/// Gets the AuthorId.
 	/// </summary>
 	public string AuthorId =>
 		"user_id";

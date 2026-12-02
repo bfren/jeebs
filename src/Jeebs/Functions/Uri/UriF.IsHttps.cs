@@ -6,7 +6,7 @@ namespace Jeebs.Functions;
 public static partial class UriF
 {
 	/// <summary>
-	/// Returns true if <paramref name="input"/> is a valid HTTPS URI.
+	/// Return true if <paramref name="input"/> is a valid HTTPS URI.
 	/// </summary>
 	/// <param name="input">Input URI.</param>
 	/// <returns>Whether or not <paramref name="input"/> is a valid HTTPS URI.</returns>

@@ -27,47 +27,47 @@ public sealed class NavMenuTagHelper(
 ) : UrlResolutionTagHelper(urlHelperFactory, htmlEncoder)
 {
 	/// <summary>
-	/// Menu.
+	/// Gets the menu.
 	/// </summary>
 	public Menu? Menu { get; set; }
 
 	/// <summary>
-	/// Default: ul.
+	/// Gets the wrapper element (default: ul).
 	/// </summary>
 	public string WrapperElement { get; set; } = "ul";
 
 	/// <summary>
-	/// Default: nav nav-pills flex-column.
+	/// Gets the wrapper CSS class (default: nav nav-pills flex-column).
 	/// </summary>
 	public string WrapperClass { get; set; } = "nav nav-pills flex-column";
 
 	/// <summary>
-	/// Default: li.
+	/// Gets the item element (default: li).
 	/// </summary>
 	public string ItemElement { get; set; } = "li";
 
 	/// <summary>
-	/// Default: nav-item.
+	/// Gets the item CSS class (default: nav-item).
 	/// </summary>
 	public string ItemClass { get; set; } = "nav-item";
 
 	/// <summary>
-	/// Default: nav-link.
+	/// Gets the link CSS class (default: nav-link).
 	/// </summary>
 	public string LinkClass { get; set; } = "nav-link";
 
 	/// <summary>
-	/// Default: active.
+	/// Gets the active link CSS class (default: active).
 	/// </summary>
 	public string LinkActiveClass { get; set; } = "active";
 
 	/// <summary>
-	/// Default: false.
+	/// Gets whether to include child menu items (default: false).
 	/// </summary>
 	public bool IncludeChildren { get; set; }
 
 	/// <summary>
-	/// Default: nav-child.
+	/// Gets the child menu wrapper CSS class (default: nav-child).
 	/// </summary>
 	public string ChildMenuWrapperClass { get; set; } = "nav-child";
 

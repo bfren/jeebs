@@ -15,7 +15,7 @@ namespace Jeebs.Auth.Data;
 public sealed class AuthDb : Db, IAuthDb
 {
 	/// <summary>
-	/// Schema name.
+	/// Gets the schema name.
 	/// </summary>
 	public static string Schema { get; } = "auth";
 

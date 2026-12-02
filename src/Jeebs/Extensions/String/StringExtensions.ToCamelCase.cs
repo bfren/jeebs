@@ -6,7 +6,7 @@ namespace Jeebs;
 public static partial class StringExtensions
 {
 	/// <summary>
-	/// Converts a string to camel case.
+	/// Convert a string to camel case.
 	/// </summary>
 	/// <remarks>
 	/// Camel Case = numberOfDoughnuts

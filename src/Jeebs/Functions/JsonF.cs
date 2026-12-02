@@ -14,7 +14,7 @@ namespace Jeebs.Functions;
 public static partial class JsonF
 {
 	/// <summary>
-	/// Empty JSON string.
+	/// Gets the empty JSON string.
 	/// </summary>
 	public static string Empty { get; } = "{}";
 

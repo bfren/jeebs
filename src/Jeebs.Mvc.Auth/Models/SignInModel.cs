@@ -9,19 +9,19 @@ namespace Jeebs.Mvc.Auth.Models;
 public sealed record class SignInModel
 {
 	/// <summary>
-	/// Email address.
+	/// Gets the email address.
 	/// </summary>
 	public string Email { get; init; } =
 		string.Empty;
 
 	/// <summary>
-	/// Password.
+	/// Gets the password.
 	/// </summary>
 	public string Password { get; init; } =
 		string.Empty;
 
 	/// <summary>
-	/// Remember Me.
+	/// Gets whether to remember the user.
 	/// </summary>
 	public bool RememberMe { get; init; }
 }

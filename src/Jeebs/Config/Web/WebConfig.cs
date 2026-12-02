@@ -21,7 +21,7 @@ public sealed record class WebConfig : IOptions<WebConfig>
 	public Auth.AuthConfig Auth { get; init; } = new();
 
 	/// <summary>
-	/// RedirectionsConfig.
+	/// Gets the RedirectionsConfig.
 	/// </summary>
 	public Redirections.RedirectionsConfig Redirections { get; init; } = [];
 

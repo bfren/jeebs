@@ -16,7 +16,7 @@ public abstract class CustomField<T> : ICustomField<T>
 	public virtual T ValueObj { get; protected set; }
 
 	/// <summary>
-	/// String representation of the value - normally retrieved from the database.
+	/// Gets the string representation of the value - normally retrieved from the database.
 	/// </summary>
 	protected string? ValueStr { get; set; }
 

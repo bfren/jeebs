@@ -11,17 +11,17 @@ namespace Jeebs.Config.Db;
 public sealed record class DbConnectionConfig
 {
 	/// <summary>
-	/// Database connection string.
+	/// Gets the database connection string.
 	/// </summary>
 	public string ConnectionString { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Database table prefix.
+	/// Gets the database table prefix.
 	/// </summary>
 	public string TablePrefix { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Additional settings required for configuring this database connection.
+	/// Gets the additional settings required for configuring this database connection.
 	/// </summary>
 	public Dictionary<string, string> AdditionalSettings { get; init; } = [];
 }

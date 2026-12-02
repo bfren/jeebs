@@ -16,7 +16,7 @@ public sealed record class AuthRoleEntity : AuthRoleModel, IWithVersion<AuthRole
 	public long Version { get; init; }
 
 	/// <summary>
-	/// Role Description.
+	/// Gets the role description.
 	/// </summary>
 	public string Description { get; init; } =
 		string.Empty;

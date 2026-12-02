@@ -14,22 +14,22 @@ public abstract class Driver<TConfig> : IDriver<TConfig>
 	where TConfig : IServiceConfig, new()
 {
 	/// <summary>
-	/// Driver name.
+	/// Gets the driver name.
 	/// </summary>
 	protected string Name { get; private init; }
 
 	/// <summary>
-	/// ILog.
+	/// Gets the ILog.
 	/// </summary>
 	protected ILog Log { get; private init; }
 
 	/// <summary>
-	/// Jeebs configuration.
+	/// Gets the Jeebs configuration.
 	/// </summary>
 	protected JeebsConfig JeebsConfig { get; private init; }
 
 	/// <summary>
-	/// Service configuration.
+	/// Gets the service configuration.
 	/// </summary>
 	protected TConfig ServiceConfig { get; private init; }
 

@@ -19,27 +19,27 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 	private static readonly int[] ThirtyDayMonths = [4, 6, 9, 11];
 
 	/// <summary>
-	/// Year.
+	/// Gets the year.
 	/// </summary>
 	public int Year { get; init; }
 
 	/// <summary>
-	/// Month.
+	/// Gets the month.
 	/// </summary>
 	public int Month { get; init; }
 
 	/// <summary>
-	/// Day.
+	/// Gets the day.
 	/// </summary>
 	public int Day { get; init; }
 
 	/// <summary>
-	/// Hour.
+	/// Gets the hour.
 	/// </summary>
 	public int Hour { get; init; }
 
 	/// <summary>
-	/// Minute.
+	/// Gets the minute.
 	/// </summary>
 	public int Minute { get; init; }
 
@@ -112,7 +112,7 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 		};
 
 	/// <summary>
-	/// Outputs object values as correctly formatted string
+	/// Output object values as correctly formatted string
 	/// If the object is not valid, returns a string of zeroes
 	/// </summary>
 	public override string ToString() =>
@@ -126,7 +126,7 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 		};
 
 	/// <summary>
-	/// Outputs object values as long
+	/// Output object values as long
 	/// If the object is not valid, returns 0
 	/// </summary>
 	public long ToLong() =>
@@ -204,13 +204,13 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 	#region Static
 
 	/// <summary>
-	/// Minimum possible value.
+	/// Gets the minimum possible value.
 	/// </summary>
 	public static DateTimeInt MinValue =>
 		new(0, 0, 0, 0, 0);
 
 	/// <summary>
-	/// Maximum possible value.
+	/// Gets the maximum possible value.
 	/// </summary>
 	public static DateTimeInt MaxValue =>
 		new(9999, 12, 31, 23, 59);

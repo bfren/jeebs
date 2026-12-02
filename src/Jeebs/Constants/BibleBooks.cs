@@ -11,469 +11,469 @@ namespace Jeebs.Constants;
 public static class BibleBooks
 {
 	/// <summary>
-	///	Genesis.
+	///	Gets Genesis.
 	/// </summary>
 	public static string Genesis =>
 		"Genesis";
 
 	/// <summary>
-	///	Exodus.
+	///	Gets Exodus.
 	/// </summary>
 	public static string Exodus =>
 		"Exodus";
 
 	/// <summary>
-	///	Leviticus.
+	///	Gets Leviticus.
 	/// </summary>
 	public static string Leviticus =>
 		"Leviticus";
 
 	/// <summary>
-	///	Numbers.
+	///	Gets Numbers.
 	/// </summary>
 	public static string Numbers =>
 		"Numbers";
 
 	/// <summary>
-	///	Deuteronomy.
+	///	Gets Deuteronomy.
 	/// </summary>
 	public static string Deuteronomy =>
 		"Deuteronomy";
 
 	/// <summary>
-	///	Joshua.
+	///	Gets Joshua.
 	/// </summary>
 	public static string Joshua =>
 		"Joshua";
 
 	/// <summary>
-	///	Judges.
+	///	Gets Judges.
 	/// </summary>
 	public static string Judges =>
 		"Judges";
 
 	/// <summary>
-	///	Ruth.
+	///	Gets Ruth.
 	/// </summary>
 	public static string Ruth =>
 		"Ruth";
 
 	/// <summary>
-	///	1 Samuel.
+	///	Gets 1 Samuel.
 	/// </summary>
 	public static string FirstSamuel =>
 		"1 Samuel";
 
 	/// <summary>
-	///	2 Samuel.
+	///	Gets 2 Samuel.
 	/// </summary>
 	public static string SecondSamuel =>
 		"2 Samuel";
 
 	/// <summary>
-	///	1 Kings.
+	///	Gets 1 Kings.
 	/// </summary>
 	public static string FirstKings =>
 		"1 Kings";
 
 	/// <summary>
-	///	2 Kings.
+	///	Gets 2 Kings.
 	/// </summary>
 	public static string SecondKings =>
 		"2 Kings";
 
 	/// <summary>
-	///	1 Chronicles.
+	///	Gets 1 Chronicles.
 	/// </summary>
 	public static string FirstChronicles =>
 		"1 Chronicles";
 
 	/// <summary>
-	///	2 Chronicles.
+	///	Gets 2 Chronicles.
 	/// </summary>
 	public static string SecondChronicles =>
 		"2 Chronicles";
 
 	/// <summary>
-	///	Ezra.
+	///	Gets Ezra.
 	/// </summary>
 	public static string Ezra =>
 		"Ezra";
 
 	/// <summary>
-	///	Nehemiah.
+	///	Gets Nehemiah.
 	/// </summary>
 	public static string Nehemiah =>
 		"Nehemiah";
 
 	/// <summary>
-	///	Esther.
+	///	Gets Esther.
 	/// </summary>
 	public static string Esther =>
 		"Esther";
 
 	/// <summary>
-	///	Job.
+	///	Gets Job.
 	/// </summary>
 	public static string Job =>
 		"Job";
 
 	/// <summary>
-	///	Psalms.
+	///	Gets Psalms.
 	/// </summary>
 	public static string Psalms =>
 		"Psalms";
 
 	/// <summary>
-	///	Proverbs.
+	///	Gets Proverbs.
 	/// </summary>
 	public static string Proverbs =>
 		"Proverbs";
 
 	/// <summary>
-	///	Ecclesiastes.
+	///	Gets Ecclesiastes.
 	/// </summary>
 	public static string Ecclesiastes =>
 		"Ecclesiastes";
 
 	/// <summary>
-	///	Song of Songs.
+	///	Gets Song of Songs.
 	/// </summary>
 	public static string SongOfSongs =>
 		"Song of Songs";
 
 	/// <summary>
-	///	Isaiah.
+	///	Gets Isaiah.
 	/// </summary>
 	public static string Isaiah =>
 		"Isaiah";
 
 	/// <summary>
-	///	Jeremiah.
+	///	Gets Jeremiah.
 	/// </summary>
 	public static string Jeremiah =>
 		"Jeremiah";
 
 	/// <summary>
-	///	Lamentations.
+	///	Gets Lamentations.
 	/// </summary>
 	public static string Lamentations =>
 		"Lamentations";
 
 	/// <summary>
-	///	Ezekiel.
+	///	Gets Ezekiel.
 	/// </summary>
 	public static string Ezekiel =>
 		"Ezekiel";
 
 	/// <summary>
-	///	Daniel.
+	///	Gets Daniel.
 	/// </summary>
 	public static string Daniel =>
 		"Daniel";
 
 	/// <summary>
-	///	Hosea.
+	///	Gets Hosea.
 	/// </summary>
 	public static string Hosea =>
 		"Hosea";
 
 	/// <summary>
-	///	Joel.
+	///	Gets Joel.
 	/// </summary>
 	public static string Joel =>
 		"Joel";
 
 	/// <summary>
-	///	Amos.
+	///	Gets Amos.
 	/// </summary>
 	public static string Amos =>
 		"Amos";
 
 	/// <summary>
-	///	Obadiah.
+	///	Gets Obadiah.
 	/// </summary>
 	public static string Obadiah =>
 		"Obadiah";
 
 	/// <summary>
-	///	Jonah.
+	///	Gets Jonah.
 	/// </summary>
 	public static string Jonah =>
 		"Jonah";
 
 	/// <summary>
-	///	Micah.
+	///	Gets Micah.
 	/// </summary>
 	public static string Micah =>
 		"Micah";
 
 	/// <summary>
-	///	Nahum.
+	///	Gets Nahum.
 	/// </summary>
 	public static string Nahum =>
 		"Nahum";
 
 	/// <summary>
-	///	Habakkuk.
+	///	Gets Habakkuk.
 	/// </summary>
 	public static string Habakkuk =>
 		"Habakkuk";
 
 	/// <summary>
-	///	Zephaniah.
+	///	Gets Zephaniah.
 	/// </summary>
 	public static string Zephaniah =>
 		"Zephaniah";
 
 	/// <summary>
-	///	Haggai.
+	///	Gets Haggai.
 	/// </summary>
 	public static string Haggai =>
 		"Haggai";
 
 	/// <summary>
-	///	Zechariah.
+	///	Gets Zechariah.
 	/// </summary>
 	public static string Zechariah =>
 		"Zechariah";
 
 	/// <summary>
-	///	Malachi.
+	///	Gets Malachi.
 	/// </summary>
 	public static string Malachi =>
 		"Malachi";
 
 	/// <summary>
-	///	Matthew.
+	///	Gets Matthew.
 	/// </summary>
 	public static string Matthew =>
 		"Matthew";
 
 	/// <summary>
-	///	Mark.
+	///	Gets Mark.
 	/// </summary>
 	public static string Mark =>
 		"Mark";
 
 	/// <summary>
-	///	Luke.
+	///	Gets Luke.
 	/// </summary>
 	public static string Luke =>
 		"Luke";
 
 	/// <summary>
-	///	John.
+	///	Gets John.
 	/// </summary>
 	public static string John =>
 		"John";
 
 	/// <summary>
-	///	Acts.
+	///	Gets Acts.
 	/// </summary>
 	public static string Acts =>
 		"Acts";
 
 	/// <summary>
-	///	Romans.
+	///	Gets Romans.
 	/// </summary>
 	public static string Romans =>
 		"Romans";
 
 	/// <summary>
-	///	1 Corinthians.
+	///	Gets 1 Corinthians.
 	/// </summary>
 	public static string FirstCorinthians =>
 		"1 Corinthians";
 
 	/// <summary>
-	///	2 Corinthians.
+	///	Gets 2 Corinthians.
 	/// </summary>
 	public static string SecondCorinthians =>
 		"2 Corinthians";
 
 	/// <summary>
-	///	Galatians.
+	///	Gets Galatians.
 	/// </summary>
 	public static string Galatians =>
 		"Galatians";
 
 	/// <summary>
-	///	Ephesians.
+	///	Gets Ephesians.
 	/// </summary>
 	public static string Ephesians =>
 		"Ephesians";
 
 	/// <summary>
-	///	Philippians.
+	///	Gets Philippians.
 	/// </summary>
 	public static string Philippians =>
 		"Philippians";
 
 	/// <summary>
-	///	Colossians.
+	///	Gets Colossians.
 	/// </summary>
 	public static string Colossians =>
 		"Colossians";
 
 	/// <summary>
-	///	1 Thessalonians.
+	///	Gets 1 Thessalonians.
 	/// </summary>
 	public static string FirstThessalonians =>
 		"1 Thessalonians";
 
 	/// <summary>
-	///	2 Thessalonians.
+	///	Gets 2 Thessalonians.
 	/// </summary>
 	public static string SecondThessalonians =>
 		"2 Thessalonians";
 
 	/// <summary>
-	///	1 Timothy.
+	///	Gets 1 Timothy.
 	/// </summary>
 	public static string FirstTimothy =>
 		"1 Timothy";
 
 	/// <summary>
-	///	2 Timothy.
+	///	Gets 2 Timothy.
 	/// </summary>
 	public static string SecondTimothy =>
 		"2 Timothy";
 
 	/// <summary>
-	///	Titus.
+	///	Gets Titus.
 	/// </summary>
 	public static string Titus =>
 		"Titus";
 
 	/// <summary>
-	///	Philemon.
+	///	Gets Philemon.
 	/// </summary>
 	public static string Philemon =>
 		"Philemon";
 
 	/// <summary>
-	///	Hebrews.
+	///	Gets Hebrews.
 	/// </summary>
 	public static string Hebrews =>
 		"Hebrews";
 
 	/// <summary>
-	///	James.
+	///	Gets James.
 	/// </summary>
 	public static string James =>
 		"James";
 
 	/// <summary>
-	///	1 Peter.
+	///	Gets 1 Peter.
 	/// </summary>
 	public static string FirstPeter =>
 		"1 Peter";
 
 	/// <summary>
-	///	2 Peter.
+	///	Gets 2 Peter.
 	/// </summary>
 	public static string SecondPeter =>
 		"2 Peter";
 
 	/// <summary>
-	///	1 John.
+	///	Gets 1 John.
 	/// </summary>
 	public static string FirstJohn =>
 		"1 John";
 
 	/// <summary>
-	///	2 John.
+	///	Gets 2 John.
 	/// </summary>
 	public static string SecondJohn =>
 		"2 John";
 
 	/// <summary>
-	///	3 John.
+	///	Gets 3 John.
 	/// </summary>
 	public static string ThirdJohn =>
 		"3 John";
 
 	/// <summary>
-	///	Jude.
+	///	Gets Jude.
 	/// </summary>
 	public static string Jude =>
 		"Jude";
 
 	/// <summary>
-	///	Revelation.
+	///	Gets Revelation.
 	/// </summary>
 	public static string Revelation =>
 		"Revelation";
 
 	/// <summary>
-	/// Books of the Law.
+	/// Gets the Books of the Law.
 	/// </summary>
 	public static List<string> Law =>
 		[with([Genesis, Exodus, Leviticus, Numbers, Deuteronomy])];
 
 	/// <summary>
-	/// History Books.
+	/// Gets the History Books.
 	/// </summary>
 	public static List<string> History =>
 		[with([Joshua, Judges, Ruth, FirstSamuel, SecondSamuel, FirstKings, SecondKings, FirstChronicles, SecondChronicles, Ezra, Nehemiah, Esther])];
 
 	/// <summary>
-	/// Wisdom Literature.
+	/// Gets the Wisdom Literature.
 	/// </summary>
 	public static List<string> Wisdom =>
 		[with([Job, Psalms, Proverbs, Ecclesiastes, SongOfSongs])];
 
 	/// <summary>
-	/// Major Prophets.
+	/// Gets the Major Prophets.
 	/// </summary>
 	public static List<string> MajorProphets =>
 		[with([Isaiah, Jeremiah, Lamentations, Ezekiel, Daniel])];
 
 	/// <summary>
-	/// Minor Prophets.
+	/// Gets the Minor Prophets.
 	/// </summary>
 	public static List<string> MinorProphets =>
 		[with([Hosea, Joel, Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi])];
 
 	/// <summary>
-	/// Old Testament.
+	/// Gets the Old Testament.
 	/// </summary>
 	public static List<string> OldTestament =>
 		[.. Law, .. History, .. Wisdom, .. MajorProphets, .. MinorProphets];
 
 	/// <summary>
-	/// Gospels.
+	/// Gets the Gospels.
 	/// </summary>
 	public static List<string> Gospels =>
 		[with([Matthew, Mark, Luke, John])];
 
 	/// <summary>
-	/// Gospels and Acts.
+	/// Gets the Gospels and Acts.
 	/// </summary>
 	public static List<string> GospelsAndActs =>
 		[with([.. Gospels, Acts])];
 
 	/// <summary>
-	/// Pauline Letters.
+	/// Gets the Pauline Letters.
 	/// </summary>
 	public static List<string> PaulineLetters =>
 		[with([Romans, FirstCorinthians, SecondCorinthians, Galatians, Ephesians, Philippians, Colossians, FirstThessalonians, SecondThessalonians, FirstTimothy, SecondTimothy, Titus, Philemon])];
 
 	/// <summary>
-	/// Epistles and Revelation.
+	/// Gets the Epistles and Revelation.
 	/// </summary>
 	public static List<string> Epistles =>
 		[with([.. PaulineLetters, Hebrews, James, FirstPeter, SecondPeter, FirstJohn, SecondJohn, ThirdJohn, Jude, Revelation])];
 
 	/// <summary>
-	/// New Testament.
+	/// Gets the New Testament.
 	/// </summary>
 	public static List<string> NewTestament =>
 		[.. GospelsAndActs, .. Epistles];
 
 	/// <summary>
-	/// All Books.
+	/// Gets all books.
 	/// </summary>
 	public static List<string> All =>
 		[.. OldTestament, .. NewTestament];

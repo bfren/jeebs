@@ -14,18 +14,18 @@ namespace Jeebs.Cryptography;
 public abstract class Locked
 {
 	/// <summary>
-	/// Encrypted contents.
+	/// Gets the encrypted contents.
 	/// </summary>
 	public Maybe<byte[]> EncryptedContents { get; init; } =
 		M.None;
 
 	/// <summary>
-	/// Encryption salt (16 bytes, as required by Argon2).
+	/// Gets the encryption salt (16 bytes, as required by Argon2).
 	/// </summary>
 	public byte[] Salt { get; init; }
 
 	/// <summary>
-	/// Encryption nonce.
+	/// Gets the encryption nonce.
 	/// </summary>
 	public byte[] Nonce { get; init; }
 

@@ -12,7 +12,7 @@ namespace Jeebs.Data.Exceptions;
 public sealed class InvalidTableMapException : Exception
 {
 	/// <summary>
-	/// List of errors showing why table map is invalid.
+	/// Gets the list of errors showing why table map is invalid.
 	/// </summary>
 	public List<Failure> Errors { get; init; }
 

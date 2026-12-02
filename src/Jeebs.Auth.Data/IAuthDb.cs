@@ -12,22 +12,22 @@ namespace Jeebs.Auth.Data;
 public interface IAuthDb : IDb
 {
 	/// <summary>
-	/// Auth Database Client.
+	/// Gets the auth database client.
 	/// </summary>
 	new IAuthDbClient Client { get; }
 
 	/// <summary>
-	/// Role Table.
+	/// Gets the role table.
 	/// </summary>
 	AuthRoleTable Role { get; }
 
 	/// <summary>
-	/// User Table.
+	/// Gets the user table.
 	/// </summary>
 	AuthUserTable User { get; }
 
 	/// <summary>
-	/// User Role Table.
+	/// Gets the user role table.
 	/// </summary>
 	AuthUserRoleTable UserRole { get; }
 

@@ -18,17 +18,17 @@ public abstract class DriverArgs<TConfig> : IDriverArgs<TConfig>
 	where TConfig : IServiceConfig
 {
 	/// <summary>
-	/// ILog.
+	/// Gets the ILog.
 	/// </summary>
 	public ILog Log { get; }
 
 	/// <summary>
-	/// JeebsConfig.
+	/// Gets the JeebsConfig.
 	/// </summary>
 	public IOptions<JeebsConfig> JeebsConfig { get; }
 
 	/// <summary>
-	/// Function to return all service configurations for this type.
+	/// Gets the function to return all service configurations for this type.
 	/// </summary>
 	public Func<ServicesConfig, Dictionary<string, TConfig>> ServiceConfigs { get; }
 
