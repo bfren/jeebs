@@ -113,8 +113,5 @@ dotnet_naming_rule.parameters_camel.symbols = parameters
 dotnet_naming_rule.parameters_camel.style = camel_case
 dotnet_naming_rule.parameters_camel.severity = warning
 
-# CA1822: Mark members as static - making a public member static breaks callers
+# CA1822: Mark members as static - making a public member static breaks callers, and BenchmarkDotNet needs instance methods
 dotnet_diagnostic.CA1822.severity = none
-
-# CS8625: Cannot convert null literal to non-nullable reference type
-dotnet_diagnostic.CS8625.severity = error
