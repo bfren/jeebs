@@ -1,35 +1,20 @@
 # Jeebs v10
 
-.NET 10 libraries (`src/`), their tests (`tests/`) and sample apps (`apps/`), all in `Jeebs (v10).slnx`.
+.NET 11 libraries (`src/`), their tests (`tests/`) and sample apps (`apps/`), all in `Jeebs (v10).slnx`.
 Packages are versioned centrally in `Directory.Packages.props`; the release version is in `Version`.
 The config schema comes from the `schemas` submodule (bfren/schemas), embedded by `Jeebs.Config`, so
 clone with `--recursive` or run `git submodule update --init` first - the build fails without it.
 
-## Before handing back C# changes
+## Shared rules
 
-Run both and fix anything they report:
+The shared bfren .NET rules (build and test, EditorConfig and LF line endings, style checking, issues, branches and stacked PRs, commit messages) come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Jeebs:
 
-```bash
-dotnet build "Jeebs (v10).slnx" --configuration Test -warnaserror
-dotnet test --solution "Jeebs (v10).slnx" --configuration Test
-```
+- Build and test with `--configuration Test`, not `Debug`:
 
-The build is the only style gate. CI sets `CI=true`, which turns on `TreatWarningsAsErrors`, so
-`-warnaserror` matches it locally. Only a few rules are warnings (`.editorconfig`: unnecessary
-`using` IDE0005, formatting IDE0055, unused parameter IDE0060, naming IDE1006, file header IDE0073,
-plus the `AnalysisLevel` recommended CA rules); every other style rule is a suggestion.
-
-## Line endings
-
-Every text file is LF with a final newline (`.gitattributes` `* text=auto eol=lf`, `.editorconfig`),
-on every OS - write LF and don't convert. C# is indented with tabs. Check with
-`git ls-files --eol | grep -E "w/(crlf|mixed)"`.
-
-## Branches and commits
-
-- Each piece of work has a GitHub issue; its branch is `<issue>-<short-slug>`, cut from `origin/main`.
-- Commit messages say what changed, starting with an -ing verb, and end with ` - #<issue>`,
-  e.g. `Fixing SQL Server paging without a sort - #606`.
+  ```bash
+  dotnet build "Jeebs (v10).slnx" --configuration Test -warnaserror
+  dotnet test --solution "Jeebs (v10).slnx" --configuration Test
+  ```
 
 ## Tests
 
