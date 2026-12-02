@@ -35,7 +35,7 @@
     <PackageVersion Include="Npgsql" Version="11.0.0" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="NSubstitute.Analyzers.CSharp" Version="1.0.17" />
-    <PackageVersion Include="Rnd" Version="11.0.0" />
+    <PackageVersion Include="Rnd" Version="11.0.1" />
     <PackageVersion Include="Rqlite" Version="2.0.0-beta.3" />
     <PackageVersion Include="Serilog" Version="4.4.1" />
     <PackageVersion Include="Serilog.Extensions.Hosting" Version="11.0.0" />

@@ -36,8 +36,6 @@ dotnet_diagnostic.IDE0055.severity = warning
 dotnet_diagnostic.IDE0060.severity = warning
 # naming
 dotnet_diagnostic.IDE1006.severity = warning
-# file header (templates per folder at the end)
-dotnet_diagnostic.IDE0073.severity = warning
 dotnet_code_quality_unused_parameters = all
 
 # House style (differs from the defaults)
@@ -120,12 +118,3 @@ dotnet_diagnostic.CA1822.severity = none
 
 # CS8625: Cannot convert null literal to non-nullable reference type
 dotnet_diagnostic.CS8625.severity = error
-
-[src/**/*.cs]
-file_header_template = Jeebs Rapid Application Development\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2013
-
-[tests/**/*.cs]
-file_header_template = Jeebs Unit Tests\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2013
-
-[apps/**/*.cs]
-file_header_template = Jeebs Test Applications\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2013

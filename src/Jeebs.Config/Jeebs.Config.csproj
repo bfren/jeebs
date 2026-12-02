@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- the resources in Properties/Resources.resx are the neutral (English) ones, CA1824 -->
     <NeutralLanguage>en</NeutralLanguage>

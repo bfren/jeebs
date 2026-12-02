@@ -1,19 +1,14 @@
 {
-	"folders": [
-		{
-			"path": "."
-		}
-	],
-	"settings": {
-		"editor.insertSpaces": false,
-		"editor.renderWhitespace": "all",
-		"files.eol": "\r\n",
-		"files.trimTrailingWhitespace": true,
-		"files.exclude": {
-			"**/.DS_Store": true,
-			"**/bin/**": true,
-			"**/obj/**": true,
-			".vs/**": true,
-		},
-	}
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "dotnet.defaultSolution": "Jeebs (v10).slnx",
+        "editor.formatOnSave": true,
+        "[csharp]": {
+            "editor.defaultFormatter": "ms-dotnettools.csharp"
+        }
+    }
 }

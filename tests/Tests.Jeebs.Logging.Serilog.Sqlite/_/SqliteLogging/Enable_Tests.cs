@@ -49,7 +49,7 @@ public class Enable_Tests
 		// Assert
 		Assert.Contains((LogLevel.Debug, "Opened connection."), log.Entries);
 		Assert.Contains((LogLevel.Debug, $"Executing {insert}"), log.Entries);
-		Assert.DoesNotContain(log.Entries, x => x.Message.StartsWith("Closed"));
+		Assert.DoesNotContain(log.Entries, x => x.Message.StartsWith("Closed", StringComparison.Ordinal));
 	}
 
 	[Fact]
@@ -106,7 +106,7 @@ public class Enable_Tests
 		SQLiteLog.LogMessage(code, message);
 
 		// Assert
-		Assert.Contains(log.Entries, x => x.Level == expected && x.Message.StartsWith(message));
+		Assert.Contains(log.Entries, x => x.Level == expected && x.Message.StartsWith(message, StringComparison.Ordinal));
 	}
 
 	[Fact]
