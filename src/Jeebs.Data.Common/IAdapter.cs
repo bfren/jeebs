@@ -13,7 +13,7 @@ namespace Jeebs.Data.Common;
 public interface IAdapter
 {
 	/// <summary>
-	/// ITypeMapper.
+	/// Gets the ITypeMapper.
 	/// </summary>
 	ITypeMapper Mapper { get; }
 

@@ -14,12 +14,12 @@ public abstract record class WpTermMetaEntity : WpTermMetaEntityWithId
 	public Ids.WpTermId TermId { get; init; } = new();
 
 	/// <summary>
-	/// Key.
+	/// Gets the key.
 	/// </summary>
 	public string? Key { get; init; }
 
 	/// <summary>
-	/// Value.
+	/// Gets the value.
 	/// </summary>
 	public string? Value { get; init; }
 }

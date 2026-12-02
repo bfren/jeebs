@@ -13,7 +13,7 @@ namespace Jeebs.WordPress;
 public sealed class TermList : List<TermList.Term>
 {
 	/// <summary>
-	/// Taxonomy of this Term List.
+	/// Gets the taxonomy of this term list.
 	/// </summary>
 	public Taxonomy Taxonomy { get; }
 
@@ -30,17 +30,17 @@ public sealed class TermList : List<TermList.Term>
 	public abstract record class Term : WpTermEntityWithId
 	{
 		/// <summary>
-		/// Title.
+		/// Gets the title.
 		/// </summary>
 		public string Title { get; init; } = string.Empty;
 
 		/// <summary>
-		/// Slug.
+		/// Gets the slug.
 		/// </summary>
 		public string Slug { get; init; } = string.Empty;
 
 		/// <summary>
-		/// Count.
+		/// Gets the count.
 		/// </summary>
 		public long Count { get; init; }
 	}

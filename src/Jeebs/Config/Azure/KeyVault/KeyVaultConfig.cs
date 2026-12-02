@@ -20,27 +20,27 @@ public sealed record class KeyVaultConfig : IOptions<KeyVaultConfig>
 	public static readonly string Key = AzureConfig.Key + ":keyVault";
 
 	/// <summary>
-	/// Azure Key Vault Name.
+	/// Gets the Azure Key Vault name.
 	/// </summary>
 	public string Name { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Tenant (or Directory) ID.
+	/// Gets the tenant (or Directory) ID.
 	/// </summary>
 	public string TenantId { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Client ID.
+	/// Gets the client ID.
 	/// </summary>
 	public string ClientId { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Client Secret.
+	/// Gets the client secret.
 	/// </summary>
 	public string ClientSecret { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Only returns True if <see cref="Name"/>, <see cref="TenantId"/>,
+	/// Gets whether <see cref="Name"/>, <see cref="TenantId"/>,
 	/// <see cref="ClientId"/> and <see cref="ClientSecret"/> are all not null, empty or whitespace.
 	/// </summary>
 	public bool IsValid =>

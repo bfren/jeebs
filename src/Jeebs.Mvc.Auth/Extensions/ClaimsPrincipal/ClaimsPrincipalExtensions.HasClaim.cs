@@ -8,7 +8,7 @@ namespace Jeebs.Mvc.Auth;
 public static partial class ClaimsPrincipalExtensions
 {
 	/// <summary>
-	/// Returns whether or not the current user has the specified Claim.
+	/// Return whether or not the current user has the specified Claim.
 	/// </summary>
 	/// <param name="this">ClaimsPrincipal.</param>
 	/// <param name="claimType">Claim type.</param>

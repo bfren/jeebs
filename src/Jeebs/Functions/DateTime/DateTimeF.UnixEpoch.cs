@@ -8,7 +8,7 @@ namespace Jeebs.Functions;
 public static partial class DateTimeF
 {
 	/// <summary>
-	/// Returns a DateTime object representing the start of the Unix Epoch.
+	/// Return a DateTime object representing the start of the Unix Epoch.
 	/// </summary>
 	/// <returns>DateTime object representing the start of the Unix Epoch.</returns>
 	public static DateTime UnixEpoch() =>

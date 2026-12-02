@@ -12,7 +12,7 @@ namespace Jeebs.WordPress.CustomFields;
 public interface ICustomField
 {
 	/// <summary>
-	/// Custom Field key.
+	/// Gets the custom field key.
 	/// </summary>
 	string Key { get; }
 
@@ -31,7 +31,7 @@ public interface ICustomField
 public interface ICustomField<out T> : ICustomField
 {
 	/// <summary>
-	/// Custom Field Value.
+	/// Gets the custom field value.
 	/// </summary>
 	T ValueObj { get; }
 }

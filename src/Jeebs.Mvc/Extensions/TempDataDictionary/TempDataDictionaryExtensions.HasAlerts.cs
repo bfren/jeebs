@@ -8,7 +8,7 @@ namespace Jeebs.Mvc;
 public static partial class TempDataDictionaryExtensions
 {
 	/// <summary>
-	/// Returns whether or not the TempDataDictionary has any pending alerts.
+	/// Return whether or not the TempDataDictionary has any pending alerts.
 	/// </summary>
 	/// <param name="this">ITempDataDictionary.</param>
 	public static bool HasAlerts(this ITempDataDictionary @this) =>

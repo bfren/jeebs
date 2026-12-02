@@ -16,7 +16,7 @@ namespace Jeebs.Mvc.Auth.Controllers;
 public abstract class AuthController : AuthControllerBase
 {
 	/// <summary>
-	/// AuthDataProvider.
+	/// Gets the AuthDataProvider.
 	/// </summary>
 	protected new AuthDataProvider Auth { get; private init; }
 
@@ -35,22 +35,22 @@ public abstract class AuthController : AuthControllerBase
 public abstract class AuthControllerBase : Mvc.Controllers.MvcController
 {
 	/// <summary>
-	/// IAuthDataProvider.
+	/// Gets the IAuthDataProvider.
 	/// </summary>
 	protected IAuthDataProvider Auth { get; private init; }
 
 	/// <summary>
-	/// Get application-specific claims for an authenticated user.
+	/// Gets application-specific claims for an authenticated user.
 	/// </summary>
 	protected virtual GetClaims? GetClaims { get; }
 
 	/// <summary>
-	/// Redirect here after a successful sign in.
+	/// Gets where to redirect after a successful sign in.
 	/// </summary>
 	protected virtual Func<string?> SignInRedirect { get; init; }
 
 	/// <summary>
-	/// Redirect here after a successful sign out.
+	/// Gets where to redirect after a successful sign out.
 	/// </summary>
 	protected virtual Func<string?> SignOutRedirect { get; init; }
 

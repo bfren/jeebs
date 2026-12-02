@@ -17,7 +17,7 @@ namespace Jeebs.Mvc.Auth.TagHelpers;
 public sealed class JwtTagHelper : TagHelper
 {
 	/// <summary>
-	/// ViewContext.
+	/// Gets the ViewContext.
 	/// </summary>
 	[ViewContext]
 	public ViewContext? ViewContext { get; set; }

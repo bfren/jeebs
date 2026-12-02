@@ -11,12 +11,12 @@ namespace Jeebs.Mvc;
 public interface IOp : IActionResult
 {
 	/// <summary>
-	/// Whether or not the operation was successful.
+	/// Gets whether the operation was successful.
 	/// </summary>
 	bool Success { get; }
 
 	/// <summary>
-	/// HTTP status code - by default returns 200 on success or 500 on failure.
+	/// Gets the HTTP status code - by default returns 200 on success or 500 on failure.
 	/// </summary>
 	int StatusCode { get; }
 }
@@ -26,7 +26,7 @@ public interface IOp : IActionResult
 public interface IOp<out T> : IOp
 {
 	/// <summary>
-	/// Returns the value if the operation succeeded, or default if not.
+	/// Gets the value if the operation succeeded, or default if not.
 	/// </summary>
 	T? Value { get; }
 }

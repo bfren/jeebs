@@ -95,7 +95,7 @@ public sealed partial class UnitOfWork : IUnitOfWork
 	}
 
 	/// <summary>
-	/// Rolls back anything not committed, then disposes the transaction (if one was begun) and the connection.
+	/// Roll back anything not committed, then dispose the transaction (if one was begun) and the connection.
 	/// </summary>
 	public async ValueTask DisposeAsync()
 	{

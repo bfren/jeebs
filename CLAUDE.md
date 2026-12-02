@@ -9,25 +9,15 @@ clone with `--recursive` or run `git submodule update --init` first - the build 
 
 The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Jeebs.
 
-- The solution is `Jeebs (v10).slnx`.
-- File header: `// Jeebs: Rapid Application Development for .NET` / `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2013`.
-
 ## Tests
 
-- One test project per `src` project, named `Tests.<Project>` (each `src` project exposes its
-  internals to that name). Register it in the `.slnx` under `/tests/` with
-  `<Build Solution="Release|*" Project="false" />`.
+- Register each test project in the `.slnx` under `/tests/` with `<Build Solution="Release|*" Project="false" />`.
 - Test files mirror the source: types under `_/<Type>/`, extension methods under
   `Extensions/<TypeExtensions>/`. One class per method, `<Method>_Tests`, in namespace
   `<SourceNamespace>.<Type>_Tests`.
-- xUnit v3, NSubstitute, `Rnd` for random values, `Wrap.Testing` (`AssertOk`, `AssertFailure`).
-  Use `// Arrange`, `// Act`, `// Assert`. Pass `TestContext.Current.CancellationToken` (or
-  `Arg.Any<CancellationToken>()` in NSubstitute checks) where a method takes a token (xUnit1051).
 
 ## Code
 
-- File headers: `// Jeebs: Rapid Application Development for .NET` (`src`), `// Jeebs: Unit Tests` (`tests`)
-  or `// Jeebs: Test Apps` (`apps`), then `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2013`.
 - Code returns `Result<T>` / `Maybe<T>` from the Wrap package. A failure with a fixed message is a
   generated `[Failure]` method, declared at the end of its type (the type is `partial`):
   `[Failure("Message {Value}.")] private static partial Failure MessageFailed(string value);`, returned as

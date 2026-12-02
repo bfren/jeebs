@@ -14,7 +14,7 @@ public abstract class Repository<TEntity, TId> : Base.Repository<TEntity, TId>, 
 	where TId : class, IMonad, new()
 {
 	/// <summary>
-	/// IDb.
+	/// Gets the IDb.
 	/// </summary>
 	protected new IDb Db { get; private init; }
 

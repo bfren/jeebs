@@ -14,12 +14,12 @@ namespace Jeebs.Reflection;
 public class PropertyInfo<TObject, TProperty>
 {
 	/// <summary>
-	/// PropertyInfo object.
+	/// Gets the PropertyInfo object.
 	/// </summary>
 	public PropertyInfo Info { get; private init; }
 
 	/// <summary>
-	/// Return the property name.
+	/// Gets the property name.
 	/// </summary>
 	public string Name =>
 		Info.Name;

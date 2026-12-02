@@ -16,12 +16,12 @@ public abstract class CalendarBase
 	public static readonly string DefaultTimezone = "Europe/London";
 
 	/// <summary>
-	/// The calendar.
+	/// Gets the calendar.
 	/// </summary>
 	internal CalendarModel Calendar { get; private init; }
 
 	/// <summary>
-	/// The calendar's timezone (default: see <see cref="DefaultTimezone"/>).
+	/// Gets the calendar's timezone (default: see <see cref="DefaultTimezone"/>).
 	/// </summary>
 	internal string TzId { get; private init; }
 

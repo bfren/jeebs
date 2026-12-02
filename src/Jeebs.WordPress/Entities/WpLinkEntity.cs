@@ -11,22 +11,22 @@ namespace Jeebs.WordPress.Entities;
 public abstract record class WpLinkEntity : WpLinkEntityWithId
 {
 	/// <summary>
-	/// Url.
+	/// Gets the URL.
 	/// </summary>
 	public string Url { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Title.
+	/// Gets the title.
 	/// </summary>
 	public string Title { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Image.
+	/// Gets the image.
 	/// </summary>
 	public string Image { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Target.
+	/// Gets the target.
 	/// </summary>
 	public string Target { get; init; } = string.Empty;
 
@@ -36,12 +36,12 @@ public abstract record class WpLinkEntity : WpLinkEntityWithId
 	public Ids.WpTermId CategoryId { get; init; } = new();
 
 	/// <summary>
-	/// Description.
+	/// Gets the description.
 	/// </summary>
 	public string Description { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Visible.
+	/// Gets whether the link is visible.
 	/// </summary>
 	public bool Visible { get; init; }
 
@@ -51,27 +51,27 @@ public abstract record class WpLinkEntity : WpLinkEntityWithId
 	public Ids.WpUserId OwnerId { get; init; } = new();
 
 	/// <summary>
-	/// Rating.
+	/// Gets the rating.
 	/// </summary>
 	public ulong Rating { get; init; }
 
 	/// <summary>
-	/// LastUpdatedOn.
+	/// Gets the LastUpdatedOn.
 	/// </summary>
 	public DateTime LastUpdatedOn { get; init; }
 
 	/// <summary>
-	/// Rel.
+	/// Gets the rel.
 	/// </summary>
 	public string Rel { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Notes.
+	/// Gets the notes.
 	/// </summary>
 	public string Notes { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Rss.
+	/// Gets the Rss.
 	/// </summary>
 	public string Rss { get; init; } = string.Empty;
 }

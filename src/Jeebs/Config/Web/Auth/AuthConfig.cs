@@ -16,22 +16,22 @@ public sealed record class AuthConfig : IOptions<AuthConfig>
 	public static readonly string Key = WebConfig.Key + ":auth";
 
 	/// <summary>
-	/// Whether or not auth is enabled.
+	/// Gets whether auth is enabled.
 	/// </summary>
 	public bool Enabled { get; init; }
 
 	/// <summary>
-	/// Authentication scheme.
+	/// Gets the authentication scheme.
 	/// </summary>
 	public AuthScheme? Scheme { get; init; }
 
 	/// <summary>
-	/// Path to the login page.
+	/// Gets the path to the login page.
 	/// </summary>
 	public string? LoginPath { get; init; }
 
 	/// <summary>
-	/// Path to the access denied page.
+	/// Gets the path to the access denied page.
 	/// </summary>
 	public string? AccessDeniedPath { get; init; }
 

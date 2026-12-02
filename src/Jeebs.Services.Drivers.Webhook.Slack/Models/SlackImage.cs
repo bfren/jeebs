@@ -11,13 +11,13 @@ namespace Jeebs.Services.Drivers.Webhook.Slack.Models;
 public sealed record class SlackImage : SlackAccessory
 {
 	/// <summary>
-	/// Image URL.
+	/// Gets the image URL.
 	/// </summary>
 	[JsonPropertyName("image_url")]
 	public string Url { get; private init; }
 
 	/// <summary>
-	/// Image alt text.
+	/// Gets the image alt text.
 	/// </summary>
 	[JsonPropertyName("alt_text")]
 	public string Alt { get; private init; }

@@ -106,7 +106,7 @@ public sealed record class PostType : Enumerated
 	#endregion Default Post Types
 
 	/// <summary>
-	/// List of all post types
+	/// Gets the list of all post types
 	/// Must be static so it is thread safe
 	/// </summary>
 	private static HashSet<PostType> All { get; }

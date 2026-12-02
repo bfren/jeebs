@@ -39,7 +39,7 @@ public abstract partial class QueryPartsBuilder<TId>(IExtract extract) : QueryPa
 	where TId : class, IMonad, new()
 {
 	/// <summary>
-	/// IExtract.
+	/// Gets the IExtract.
 	/// </summary>
 	protected IExtract Extract { get; private init; } = extract;
 

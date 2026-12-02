@@ -14,23 +14,23 @@ namespace Jeebs.Data.Map;
 public sealed record class Column : IColumn
 {
 	/// <summary>
-	/// Table name.
+	/// Gets the table name.
 	/// </summary>
 	public ITableName TblName { get; init; }
 
 	/// <summary>
-	/// Column name.
+	/// Gets the column name.
 	/// </summary>
 	public string ColName { get; init; }
 
 	/// <summary>
-	/// Column alias.
+	/// Gets the column alias.
 	/// </summary>
 	public string ColAlias =>
 		PropertyInfo.Name;
 
 	/// <summary>
-	/// Table property PropertyInfo.
+	/// Gets the table property PropertyInfo.
 	/// </summary>
 	public PropertyInfo PropertyInfo { get; init; }
 
@@ -81,7 +81,7 @@ public sealed record class Column : IColumn
 	public sealed class AliasComparer : IEqualityComparer<IColumn>, IEqualityComparer
 	{
 		/// <summary>
-		/// Returns true if the two aliases are identical.
+		/// Return true if the two aliases are identical.
 		/// </summary>
 		/// <param name="x">IColumn 1.</param>
 		/// <param name="y">IColumn 2.</param>

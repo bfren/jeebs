@@ -18,17 +18,17 @@ public sealed partial record class ServicesConfig : IOptions<ServicesConfig>
 	public static readonly string Key = JeebsConfig.Key + ":services";
 
 	/// <summary>
-	/// Console configurations.
+	/// Gets the console configurations.
 	/// </summary>
 	public Dictionary<string, Console.ConsoleConfig> Console { get; init; } = [];
 
 	/// <summary>
-	/// Seq configurations.
+	/// Gets the Seq configurations.
 	/// </summary>
 	public Dictionary<string, Seq.SeqConfig> Seq { get; init; } = [];
 
 	/// <summary>
-	/// Slack configurations.
+	/// Gets the Slack configurations.
 	/// </summary>
 	public Dictionary<string, Slack.SlackConfig> Slack { get; init; } = [];
 

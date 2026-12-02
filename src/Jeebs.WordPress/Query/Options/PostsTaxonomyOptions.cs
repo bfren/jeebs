@@ -11,7 +11,7 @@ namespace Jeebs.WordPress.Query.Options;
 public abstract record class PostsTaxonomyOptions : Options<WpTermId>, IQueryPostsTaxonomyOptions
 {
 	/// <summary>
-	/// IQueryPostsTaxonomyPartsBuilder.
+	/// Gets the IQueryPostsTaxonomyPartsBuilder.
 	/// </summary>
 	protected new IQueryPostsTaxonomyPartsBuilder Builder =>
 		(IQueryPostsTaxonomyPartsBuilder)base.Builder;

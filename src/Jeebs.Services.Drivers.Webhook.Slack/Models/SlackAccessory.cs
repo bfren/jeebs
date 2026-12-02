@@ -12,7 +12,7 @@ namespace Jeebs.Services.Drivers.Webhook.Slack.Models;
 public abstract record class SlackAccessory
 {
 	/// <summary>
-	/// Accessory type (e.g. 'image').
+	/// Gets the accessory type (e.g. 'image').
 	/// </summary>
 	[JsonPropertyName("type")]
 	public string Type { get; private init; }

@@ -11,7 +11,7 @@ namespace Jeebs.Logging.Serilog;
 public static partial class LoggerConfigurationExtensions
 {
 	/// <summary>
-	/// Returns <paramref name="testMinimum"/> if it is not null and greater than <paramref name="overallMinimum"/> -
+	/// Return <paramref name="testMinimum"/> if it is not null and greater than <paramref name="overallMinimum"/> -
 	/// otherwise returns <paramref name="overallMinimum"/>
 	/// </summary>
 	/// <param name="testMinimum">Potential minimum log level.</param>

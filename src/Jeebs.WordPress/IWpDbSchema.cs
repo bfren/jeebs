@@ -11,62 +11,62 @@ namespace Jeebs.WordPress;
 public interface IWpDbSchema
 {
 	/// <summary>
-	/// Comment Table.
+	/// Gets the comment table.
 	/// </summary>
 	CommentsTable Comments { get; }
 
 	/// <summary>
-	/// Comment Meta Table.
+	/// Gets the comment meta table.
 	/// </summary>
 	CommentsMetaTable CommentsMeta { get; }
 
 	/// <summary>
-	/// Link Table.
+	/// Gets the link table.
 	/// </summary>
 	LinksTable Links { get; }
 
 	/// <summary>
-	/// Option Table.
+	/// Gets the option table.
 	/// </summary>
 	OptionsTable Options { get; }
 
 	/// <summary>
-	/// Post Table.
+	/// Gets the post table.
 	/// </summary>
 	PostsTable Posts { get; }
 
 	/// <summary>
-	/// Post Meta Table.
+	/// Gets the post meta table.
 	/// </summary>
 	PostsMetaTable PostsMeta { get; }
 
 	/// <summary>
-	/// Term Table.
+	/// Gets the term table.
 	/// </summary>
 	TermsTable Terms { get; }
 
 	/// <summary>
-	/// Term Meta Table.
+	/// Gets the term meta table.
 	/// </summary>
 	TermsMetaTable TermsMeta { get; }
 
 	/// <summary>
-	/// Term Relationship Table.
+	/// Gets the term relationship table.
 	/// </summary>
 	TermRelationshipsTable TermRelationships { get; }
 
 	/// <summary>
-	/// Term Taxonomy Table.
+	/// Gets the term taxonomy table.
 	/// </summary>
 	TermTaxonomiesTable TermTaxonomies { get; }
 
 	/// <summary>
-	/// User Table.
+	/// Gets the user table.
 	/// </summary>
 	UsersTable Users { get; }
 
 	/// <summary>
-	/// User Meta Table.
+	/// Gets the user meta table.
 	/// </summary>
 	UsersMetaTable UsersMeta { get; }
 }

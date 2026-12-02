@@ -17,57 +17,57 @@ public abstract record class WpCommentEntity : WpCommentEntityWithId
 	public Ids.WpPostId PostId { get; init; } = new();
 
 	/// <summary>
-	/// AuthorName.
+	/// Gets the AuthorName.
 	/// </summary>
 	public string AuthorName { get; init; } = string.Empty;
 
 	/// <summary>
-	/// AuthorEmail.
+	/// Gets the AuthorEmail.
 	/// </summary>
 	public string AuthorEmail { get; init; } = string.Empty;
 
 	/// <summary>
-	/// AuthorUrl.
+	/// Gets the AuthorUrl.
 	/// </summary>
 	public string AuthorUrl { get; init; } = string.Empty;
 
 	/// <summary>
-	/// AuthorIp.
+	/// Gets the AuthorIp.
 	/// </summary>
 	public string AuthorIp { get; init; } = string.Empty;
 
 	/// <summary>
-	/// PublishedOn.
+	/// Gets the PublishedOn.
 	/// </summary>
 	public DateTime PublishedOn { get; init; }
 
 	/// <summary>
-	/// PublishedOnGmt.
+	/// Gets the PublishedOnGmt.
 	/// </summary>
 	public DateTime PublishedOnGmt { get; init; }
 
 	/// <summary>
-	/// Content.
+	/// Gets the content.
 	/// </summary>
 	public string Content { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Karma.
+	/// Gets the karma.
 	/// </summary>
 	public long Karma { get; init; }
 
 	/// <summary>
-	/// IsApproved.
+	/// Gets whether the comment is approved.
 	/// </summary>
 	public bool IsApproved { get; init; }
 
 	/// <summary>
-	/// AuthorUserAgent.
+	/// Gets the AuthorUserAgent.
 	/// </summary>
 	public string AuthorUserAgent { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Type.
+	/// Gets the type.
 	/// </summary>
 	public CommentType Type { get; init; } = CommentType.Blank;
 

@@ -12,26 +12,26 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class PostsMetaTable : Table
 {
 	/// <summary>
-	/// PostMetaId.
+	/// Gets the PostMetaId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"meta_id";
 
 	/// <summary>
-	/// PostId.
+	/// Gets the PostId.
 	/// </summary>
 	public string PostId =>
 		"post_id";
 
 	/// <summary>
-	/// Key.
+	/// Gets the key.
 	/// </summary>
 	public string Key =>
 		"meta_key";
 
 	/// <summary>
-	/// Value.
+	/// Gets the value.
 	/// </summary>
 	public string Value =>
 		"meta_value";

@@ -14,7 +14,7 @@ public abstract record class Options<TId> : QueryOptions<TId>
 	where TId : ULongId<TId>, new()
 {
 	/// <summary>
-	/// IWpDbSchema shorthand.
+	/// Gets the IWpDbSchema shorthand.
 	/// </summary>
 	protected IWpDbSchema T { get; private init; }
 

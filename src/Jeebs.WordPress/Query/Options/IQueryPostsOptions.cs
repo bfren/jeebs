@@ -17,42 +17,42 @@ namespace Jeebs.WordPress.Query.Options;
 public interface IQueryPostsOptions : IQueryOptions<WpPostId>
 {
 	/// <summary>
-	/// Search Post type - default is <see cref="PostType.Post"/>.
+	/// Gets the search post type - default is <see cref="PostType.Post"/>.
 	/// </summary>
 	PostType Type { get; init; }
 
 	/// <summary>
-	/// Search Post status - default is <see cref="PostStatus.Publish"/>.
+	/// Gets the search post status - default is <see cref="PostStatus.Publish"/>.
 	/// </summary>
 	PostStatus Status { get; init; }
 
 	/// <summary>
-	/// Search Post Text.
+	/// Gets the search post text.
 	/// </summary>
 	string? SearchText { get; init; }
 
 	/// <summary>
-	/// Search text fields.
+	/// Gets the search text fields.
 	/// </summary>
 	SearchPostField SearchFields { get; init; }
 
 	/// <summary>
-	/// Search text comparison (should normally be <see cref="Compare.Equal"/> or <see cref="Compare.Like"/>).
+	/// Gets the search text comparison (should normally be <see cref="Compare.Equal"/> or <see cref="Compare.Like"/>).
 	/// </summary>
 	Compare SearchComparison { get; init; }
 
 	/// <summary>
-	/// Search Post published from.
+	/// Gets the search post published from.
 	/// </summary>
 	DateTime? FromDate { get; init; }
 
 	/// <summary>
-	/// Search Post published to.
+	/// Gets the search post published to.
 	/// </summary>
 	DateTime? ToDate { get; init; }
 
 	/// <summary>
-	/// Parent ID.
+	/// Gets the parent ID.
 	/// </summary>
 	WpPostId? ParentId { get; init; }
 

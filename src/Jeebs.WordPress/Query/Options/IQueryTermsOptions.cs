@@ -12,17 +12,17 @@ namespace Jeebs.WordPress.Query.Options;
 public interface IQueryTermsOptions : IQueryOptions<WpTermId>
 {
 	/// <summary>
-	/// Search taxonomy type.
+	/// Gets the search taxonomy type.
 	/// </summary>
 	Enums.Taxonomy? Taxonomy { get; init; }
 
 	/// <summary>
-	/// Search taxonomy term.
+	/// Gets the search taxonomy term.
 	/// </summary>
 	string? Slug { get; init; }
 
 	/// <summary>
-	/// Search taxonomy count (default: 1)
+	/// Gets the search taxonomy count (default: 1)
 	/// (to override and show everything, set to zero)
 	/// </summary>
 	long CountAtLeast { get; init; }

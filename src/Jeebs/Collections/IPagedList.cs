@@ -10,7 +10,7 @@ namespace Jeebs.Collections;
 public interface IPagedList<T> : IImmutableList<T>
 {
 	/// <summary>
-	/// IPagingValues used to create this list.
+	/// Gets the IPagingValues used to create this list.
 	/// </summary>
 	IPagingValues Values { get; }
 }

@@ -12,7 +12,7 @@ namespace Jeebs.WordPress.Query.Options;
 public interface IQueryAttachmentsOptions
 {
 	/// <summary>
-	/// Attachment IDs.
+	/// Gets the attachment IDs.
 	/// </summary>
 	IImmutableList<WpPostId> Ids { get; init; }
 }

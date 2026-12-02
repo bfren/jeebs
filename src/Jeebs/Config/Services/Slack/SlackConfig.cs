@@ -15,7 +15,7 @@ public sealed record class SlackConfig : IOptions<SlackConfig>, IWebhookServiceC
 	public string Webhook { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Whether or not to add attachments to a message (error type and timestamp).
+	/// Gets whether to add attachments to a message (error type and timestamp).
 	/// </summary>
 	public bool ShowAttachments { get; init; }
 

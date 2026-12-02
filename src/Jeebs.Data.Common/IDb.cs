@@ -16,7 +16,7 @@ namespace Jeebs.Data.Common;
 public interface IDb : Data.IDb
 {
 	/// <summary>
-	/// Database Client.
+	/// Gets the database client.
 	/// </summary>
 	new IDbClient Client { get; }
 

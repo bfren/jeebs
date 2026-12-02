@@ -16,7 +16,7 @@ public static class StaticLogger
 	public static Lazy<ILog> Factory { private get; set; } = new(new NullLogger());
 
 	/// <summary>
-	/// The static logger (shared instance created by Factory).
+	/// Gets the static logger (shared instance created by Factory).
 	/// </summary>
 	public static ILog Log =>
 		Factory.Value;

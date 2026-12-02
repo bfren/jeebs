@@ -11,47 +11,47 @@ namespace Jeebs.WordPress.Entities;
 public abstract record class WpUserEntity : WpUserEntityWithId
 {
 	/// <summary>
-	/// Username.
+	/// Gets the username.
 	/// </summary>
 	public string Username { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Password.
+	/// Gets the password.
 	/// </summary>
 	public string Password { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Slug.
+	/// Gets the slug.
 	/// </summary>
 	public string Slug { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Email.
+	/// Gets the email.
 	/// </summary>
 	public string Email { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Url.
+	/// Gets the URL.
 	/// </summary>
 	public string Url { get; init; } = string.Empty;
 
 	/// <summary>
-	/// RegisteredOn.
+	/// Gets the RegisteredOn.
 	/// </summary>
 	public DateTime RegisteredOn { get; init; }
 
 	/// <summary>
-	/// ActivationKey.
+	/// Gets the ActivationKey.
 	/// </summary>
 	public string ActivationKey { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Status.
+	/// Gets the status.
 	/// </summary>
 	public uint Status { get; init; }
 
 	/// <summary>
-	/// DisplayName.
+	/// Gets the DisplayName.
 	/// </summary>
 	public string DisplayName { get; init; } = string.Empty;
 }

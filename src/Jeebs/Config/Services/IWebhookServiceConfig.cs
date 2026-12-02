@@ -9,7 +9,7 @@ namespace Jeebs.Config;
 public interface IWebhookServiceConfig : IServiceConfig
 {
 	/// <summary>
-	/// Webhook URI.
+	/// Gets the webhook URI.
 	/// </summary>
 	string Webhook { get; }
 }

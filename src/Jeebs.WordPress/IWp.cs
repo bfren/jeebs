@@ -11,7 +11,7 @@ namespace Jeebs.WordPress;
 public interface IWp
 {
 	/// <summary>
-	/// WordPress Database instance.
+	/// Gets the WordPress database instance.
 	/// </summary>
 	IWpDb Db { get; }
 
@@ -34,7 +34,7 @@ public interface IWp<out TConfig> : IWp
 	where TConfig : WpConfig
 {
 	/// <summary>
-	/// WordPress configuration.
+	/// Gets the WordPress configuration.
 	/// </summary>
 	TConfig Config { get; }
 }

@@ -16,12 +16,12 @@ public sealed record class SeqConfig : IOptions<SeqConfig>, IWebhookServiceConfi
 		$"{Server}/api/events/raw?clef";
 
 	/// <summary>
-	/// Seq Server URI.
+	/// Gets the Seq server URI.
 	/// </summary>
 	public string Server { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Seq Server API Key.
+	/// Gets the Seq server API key.
 	/// </summary>
 	public string ApiKey { get; init; } = string.Empty;
 

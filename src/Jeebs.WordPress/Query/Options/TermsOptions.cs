@@ -10,7 +10,7 @@ namespace Jeebs.WordPress.Query.Options;
 public abstract record class TermsOptions : Options<WpTermId>, IQueryTermsOptions
 {
 	/// <summary>
-	/// IQueryTermsPartsBuilder.
+	/// Gets the IQueryTermsPartsBuilder.
 	/// </summary>
 	protected new IQueryTermsPartsBuilder Builder =>
 		(IQueryTermsPartsBuilder)base.Builder;

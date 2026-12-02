@@ -12,62 +12,62 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class UsersTable : Table
 {
 	/// <summary>
-	/// UserId.
+	/// Gets the UserId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"ID";
 
 	/// <summary>
-	/// Username.
+	/// Gets the username.
 	/// </summary>
 	public string Username =>
 		"user_login";
 
 	/// <summary>
-	/// Password.
+	/// Gets the password.
 	/// </summary>
 	public string Password =>
 		"user_pass";
 
 	/// <summary>
-	/// Slug.
+	/// Gets the slug.
 	/// </summary>
 	public string Slug =>
 		"user_nicename";
 
 	/// <summary>
-	/// Email.
+	/// Gets the email.
 	/// </summary>
 	public string Email =>
 		"user_email";
 
 	/// <summary>
-	/// Url.
+	/// Gets the URL.
 	/// </summary>
 	public string Url =>
 		"user_url";
 
 	/// <summary>
-	/// RegisteredOn.
+	/// Gets the RegisteredOn.
 	/// </summary>
 	public string RegisteredOn =>
 		"user_registered";
 
 	/// <summary>
-	/// ActivationKey.
+	/// Gets the ActivationKey.
 	/// </summary>
 	public string ActivationKey =>
 		"user_activation_key";
 
 	/// <summary>
-	/// Status.
+	/// Gets the status.
 	/// </summary>
 	public string Status =>
 		"user_status";
 
 	/// <summary>
-	/// DisplayName.
+	/// Gets the DisplayName.
 	/// </summary>
 	public string DisplayName =>
 		"display_name";

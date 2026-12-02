@@ -15,7 +15,7 @@ internal sealed partial class EntityMapper : IEntityMapper, IDisposable
 	#region Static
 
 	/// <summary>
-	/// Default (global) instance.
+	/// Gets the default (global) instance.
 	/// </summary>
 	internal static IEntityMapper Instance =>
 		LazyInstance.Value;

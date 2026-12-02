@@ -15,5 +15,5 @@ public sealed class Basic
 		new Failure(new InvalidOperationException()) with { Message = "Exception message." };
 
 	public static string DoSomething(string input) =>
-		throw new NullReferenceException(nameof(input));
+		throw new ArgumentNullException(nameof(input));
 }

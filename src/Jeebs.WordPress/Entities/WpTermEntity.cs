@@ -9,17 +9,17 @@ namespace Jeebs.WordPress.Entities;
 public abstract record class WpTermEntity : WpTermEntityWithId
 {
 	/// <summary>
-	/// Title.
+	/// Gets the title.
 	/// </summary>
 	public string Title { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Slug.
+	/// Gets the slug.
 	/// </summary>
 	public string Slug { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Group.
+	/// Gets the group.
 	/// </summary>
 	public ulong Group { get; init; }
 }

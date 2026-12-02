@@ -11,19 +11,19 @@ namespace Jeebs.Auth.Data.Entities;
 public sealed record class AuthUserRoleEntity : IWithId<AuthUserRoleId, long>, IAuthUserRole
 {
 	/// <summary>
-	/// User Role ID.
+	/// Gets the user role ID.
 	/// </summary>
 	public AuthUserRoleId Id { get; init; } =
 		new();
 
 	/// <summary>
-	/// User ID.
+	/// Gets the user ID.
 	/// </summary>
 	public AuthUserId UserId { get; init; } =
 		new();
 
 	/// <summary>
-	/// Role ID.
+	/// Gets the role ID.
 	/// </summary>
 	public AuthRoleId RoleId { get; init; } =
 		new();

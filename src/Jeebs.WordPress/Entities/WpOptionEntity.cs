@@ -9,12 +9,12 @@ namespace Jeebs.WordPress.Entities;
 public abstract record class WpOptionEntity : WpOptionEntityWithId
 {
 	/// <summary>
-	/// Key.
+	/// Gets the key.
 	/// </summary>
 	public string? Key { get; init; }
 
 	/// <summary>
-	/// Value.
+	/// Gets the value.
 	/// </summary>
 	public string Value { get; init; } = string.Empty;
 }

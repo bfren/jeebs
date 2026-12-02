@@ -12,38 +12,38 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class TermTaxonomiesTable : Table
 {
 	/// <summary>
-	/// TermTaxonomyId.
+	/// Gets the TermTaxonomyId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"term_taxonomy_id";
 
 	/// <summary>
-	/// TermId.
+	/// Gets the TermId.
 	/// </summary>
 	public string TermId =>
 		"term_id";
 
 	/// <summary>
-	/// Taxonomy.
+	/// Gets the taxonomy.
 	/// </summary>
 	public string Taxonomy =>
 		"taxonomy";
 
 	/// <summary>
-	/// Description.
+	/// Gets the description.
 	/// </summary>
 	public string Description =>
 		"description";
 
 	/// <summary>
-	/// ParentId.
+	/// Gets the ParentId.
 	/// </summary>
 	public string ParentId =>
 		"parent";
 
 	/// <summary>
-	/// Count.
+	/// Gets the count.
 	/// </summary>
 	public string Count =>
 		"count";

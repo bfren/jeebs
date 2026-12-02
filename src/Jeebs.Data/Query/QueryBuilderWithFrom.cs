@@ -16,12 +16,12 @@ namespace Jeebs.Data.Query;
 public sealed record class QueryBuilderWithFrom : IQueryBuilderWithFrom
 {
 	/// <summary>
-	/// Query Parts.
+	/// Gets the query parts.
 	/// </summary>
 	internal QueryParts Parts { get; private init; }
 
 	/// <summary>
-	/// List of tables added to this query.
+	/// Gets the list of tables added to this query.
 	/// </summary>
 	internal List<ITable> Tables { get; private init; }
 

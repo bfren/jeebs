@@ -18,17 +18,17 @@ public sealed record class LoggingConfig : IOptions<LoggingConfig>
 	public static readonly string Key = JeebsConfig.Key + ":logging";
 
 	/// <summary>
-	/// Overall Minimum LogLevel - no log event below this will be logged.
+	/// Gets the overall minimum LogLevel - no log event below this will be logged.
 	/// </summary>
 	public LogLevel Minimum { get; init; }
 
 	/// <summary>
-	/// Override minimum levels for sources beginning with dictionary key.
+	/// Gets the override minimum levels for sources beginning with dictionary key.
 	/// </summary>
 	public Dictionary<string, LogLevel> Overrides { get; init; } = [];
 
 	/// <summary>
-	/// List of providers - dictionary key is a service name.
+	/// Gets the list of providers - dictionary key is a service name.
 	/// </summary>
 	public Dictionary<string, LoggingProviderConfig> Providers { get; init; } = [];
 

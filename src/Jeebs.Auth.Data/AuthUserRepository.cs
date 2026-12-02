@@ -15,7 +15,7 @@ namespace Jeebs.Auth.Data;
 public sealed partial class AuthUserRepository : Repository<AuthUserEntity, AuthUserId>, IAuthUserRepository
 {
 	/// <summary>
-	/// IAuthDb.
+	/// Gets the IAuthDb.
 	/// </summary>
 	private new IAuthDb Db { get; init; }
 

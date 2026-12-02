@@ -13,27 +13,27 @@ namespace Jeebs.Mvc.Models;
 public record class MenuItem
 {
 	/// <summary>
-	/// Each menu item needs a unique identifier.
+	/// Gets the menu item's unique identifier.
 	/// </summary>
 	public Guid Id { get; init; } = Rnd.Guid;
 
 	/// <summary>
-	/// The text to display in the link.
+	/// Gets the text to display in the link.
 	/// </summary>
 	public string? Text { get; init; }
 
 	/// <summary>
-	/// The link description (not currently output by NavMenuTagHelper).
+	/// Gets the link description (not currently output by NavMenuTagHelper).
 	/// </summary>
 	public string? Description { get; init; }
 
 	/// <summary>
-	/// The controller to use in the link.
+	/// Gets the controller to use in the link.
 	/// </summary>
 	public string Controller { get; init; } = string.Empty;
 
 	/// <summary>
-	/// The action to use in the link.
+	/// Gets the action to use in the link.
 	/// </summary>
 	public string Action { get; init; } = "Index";
 
@@ -43,18 +43,18 @@ public record class MenuItem
 	public object RouteValues { get; init; } = new();
 
 	/// <summary>
-	/// List of child menu items, for hierarchical menus.
+	/// Gets the list of child menu items, for hierarchical menus.
 	/// </summary>
 	public List<MenuItem> Children { get; init; } = [];
 
 	/// <summary>
-	/// Whether or not this menu item is a link (not currently used by NavMenuTagHelper, which outputs
+	/// Gets whether this menu item is a link (not currently used by NavMenuTagHelper, which outputs
 	/// every item as a link).
 	/// </summary>
 	public bool IsLink { get; protected init; } = true;
 
 	/// <summary>
-	/// Required user roles (not currently checked when the menu is output).
+	/// Gets the required user roles (not currently checked when the menu is output).
 	/// </summary>
 	public string[] Roles { get; init; } = [];
 

@@ -17,17 +17,17 @@ namespace Jeebs.Data;
 public interface IDb
 {
 	/// <summary>
-	/// Database Client.
+	/// Gets the database client.
 	/// </summary>
 	IDbClient Client { get; }
 
 	/// <summary>
-	/// Configuration for this database connection.
+	/// Gets the configuration for this database connection.
 	/// </summary>
 	DbConnectionConfig Config { get; }
 
 	/// <summary>
-	/// ILog (should be given a context of the implementing class).
+	/// Gets the ILog (should be given a context of the implementing class).
 	/// </summary>
 	ILog Log { get; }
 

@@ -12,7 +12,7 @@ namespace Jeebs.Mvc.Auth;
 public static partial class ClaimsPrincipalExtensions
 {
 	/// <summary>
-	/// Returns whether or not the current user is a Super user.
+	/// Return whether or not the current user is a Super user.
 	/// </summary>
 	/// <param name="this">ClaimsPrincipal.</param>
 	/// <returns>True if the current user has Super permissions.</returns>

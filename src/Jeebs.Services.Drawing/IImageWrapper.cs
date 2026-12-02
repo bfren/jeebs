@@ -11,12 +11,12 @@ namespace Jeebs.Services.Drawing;
 public interface IImageWrapper : IDisposable
 {
 	/// <summary>
-	/// Image width.
+	/// Gets the image width.
 	/// </summary>
 	int Width { get; }
 
 	/// <summary>
-	/// Image height.
+	/// Gets the image height.
 	/// </summary>
 	int Height { get; }
 
