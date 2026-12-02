@@ -14,7 +14,7 @@ jobs:
     with:
       solution: "Jeebs (v10).slnx"
       name: Jeebs
-      dotnet-versions: 11.0.x # Jeebs targets net11.0
+      dotnet-versions: 11.0.x # Jeebs targets net11.0 only
       submodules: "true" # the config schema is embedded from the schemas submodule
       style: false # the build enforces style (EnforceCodeStyleInBuild), and dotnet format cannot see generated code
     secrets: inherit
