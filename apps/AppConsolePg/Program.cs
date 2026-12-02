@@ -1,4 +1,4 @@
-// Jeebs Test Applications
+// Jeebs: Test Apps
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System.Data;

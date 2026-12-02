@@ -1,6 +1,6 @@
 [*.{cs,csx,cake,vb,vbx}]
 
-file_header_template = Jeebs Test Applications\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2013
+file_header_template = Jeebs: Test Apps\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 # IDE0073: Require file header
 dotnet_diagnostic.IDE0073.severity = error
