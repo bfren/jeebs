@@ -7,7 +7,10 @@ clone with `--recursive` or run `git submodule update --init` first - the build 
 
 ## Shared rules
 
-The shared bfren .NET rules (build and test, EditorConfig and LF line endings, style checking, issues, branches and stacked PRs, commit messages) come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Jeebs.
+The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Jeebs.
+
+- The solution is `Jeebs (v10).slnx`.
+- File header: `// Jeebs: Rapid Application Development for .NET` / `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2013`.
 
 ## Tests
 
