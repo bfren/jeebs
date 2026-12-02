@@ -7,14 +7,7 @@ clone with `--recursive` or run `git submodule update --init` first - the build 
 
 ## Shared rules
 
-The shared bfren .NET rules (build and test, EditorConfig and LF line endings, style checking, issues, branches and stacked PRs, commit messages) come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Jeebs:
-
-- Build and test with `--configuration Test`, not `Debug`:
-
-  ```bash
-  dotnet build "Jeebs (v10).slnx" --configuration Test -warnaserror
-  dotnet test --solution "Jeebs (v10).slnx" --configuration Test
-  ```
+The shared bfren .NET rules (build and test, EditorConfig and LF line endings, style checking, issues, branches and stacked PRs, commit messages) come from the `dotnet` plugin in [bfren/dotnet](https://github.com/bfren/dotnet), turned on in `.claude/settings.json`. This file adds only what is specific to Jeebs.
 
 ## Tests
 

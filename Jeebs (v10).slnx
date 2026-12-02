@@ -2,53 +2,42 @@
   <Configurations>
     <BuildType Name="Debug" />
     <BuildType Name="Release" />
-    <BuildType Name="Test" />
   </Configurations>
   <Folder Name="/apps/">
     <File Path="apps/.editorconfig" />
     <File Path="apps/Directory.Build.props" />
     <Project Path="apps/AppApi/AppApi.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="tests/Tests.Jeebs.Services.Drivers.Drawing.Stb/Tests.Jeebs.Services.Drivers.Drawing.Stb.csproj">
       <Build Solution="Release|*" Project="false" />
     </Project>
     <Project Path="apps/AppBasic/AppBasic.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/AppConsole/AppConsole.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/AppConsoleAuthDb/AppConsoleAuthDb.csproj" Id="ab8f57a7-2e02-4a38-8650-a98aedaa01ff">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/AppConsolePg/AppConsolePg.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/AppConsoleRq/AppConsoleRq.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/AppConsoleWp/AppConsoleWp.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/AppMvc/AppMvc.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/AppService/AppService.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
     <Project Path="apps/AppWeb/AppWeb.csproj">
       <Build Solution="Release|*" Project="false" />
-      <Build Solution="Test|*" Project="false" />
     </Project>
   </Folder>
   <Folder Name="/Solution Items/">
