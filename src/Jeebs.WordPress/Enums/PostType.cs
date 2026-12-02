@@ -135,5 +135,5 @@ public sealed record class PostType : Enumerated
 	/// </summary>
 	/// <param name="name">Value name.</param>
 	public static PostType Parse(string name) =>
-		Parse(name, Snapshot(All)).UnwrapOrElse(_ => Post);
+		Parse(name, Snapshot(All)).UnwrapOr(Post);
 }

@@ -17,7 +17,7 @@ public class JsonTypeHandler<T> : global::Dapper.SqlMapper.StringTypeHandler<T>
 	/// </summary>
 	/// <param name="xml">T value.</param>
 	protected override string Format(T xml) =>
-		JsonF.Serialise(xml).UnwrapOrElse(_ => JsonF.Empty);
+		JsonF.Serialise(xml).UnwrapOr(JsonF.Empty);
 
 	/// <summary>
 	/// Deserialise JSON string.

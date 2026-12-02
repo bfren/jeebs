@@ -86,10 +86,10 @@ public static partial class JwtF
 			if (config.GetEncryptingKey() is Some<SecurityKey>(var k))
 			{
 				descriptor.EncryptingCredentials = new EncryptingCredentials(
-					  k,
-					  JwtSecurity.KeyWrapAlgorithm,
-					  JwtSecurity.EncryptingAlgorithm
-				  );
+					k,
+					JwtSecurity.KeyWrapAlgorithm,
+					JwtSecurity.EncryptingAlgorithm
+				);
 			}
 
 			// Create handler to create and write token

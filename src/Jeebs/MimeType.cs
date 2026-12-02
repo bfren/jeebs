@@ -154,6 +154,6 @@ public sealed record class MimeType : Enumerated
 		}
 
 		// Parse and return value
-		return Parse(mimeType, Snapshot(All)).UnwrapOrElse(_ => Blank);
+		return Parse(mimeType, Snapshot(All)).UnwrapOr(Blank);
 	}
 }

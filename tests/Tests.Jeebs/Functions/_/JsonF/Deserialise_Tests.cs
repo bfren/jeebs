@@ -66,7 +66,7 @@ public class Deserialise_Tests
 		};
 
 		// Act
-		var result = JsonF.Deserialise<Test>(input).UnwrapOrElse(_ => new Test());
+		var result = JsonF.Deserialise<Test>(input).UnwrapOr(new Test());
 
 		// Assert
 		Assert.Equal(expected, result, new TestComparer());

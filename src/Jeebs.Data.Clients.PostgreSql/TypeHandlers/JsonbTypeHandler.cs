@@ -46,7 +46,7 @@ public class JsonbTypeHandler<T> : Dapper.SqlMapper.TypeHandler<T>
 		parameter.Value = value switch
 		{
 			T x =>
-				JsonF.Serialise(x).UnwrapOrElse(_ => JsonF.Empty),
+				JsonF.Serialise(x).UnwrapOr(JsonF.Empty),
 
 			_ =>
 				DBNull.Value
