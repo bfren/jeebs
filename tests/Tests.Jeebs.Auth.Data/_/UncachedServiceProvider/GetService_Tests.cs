@@ -9,7 +9,7 @@ namespace Jeebs.Auth.Data.UncachedServiceProvider_Tests;
 
 public class GetService_Tests
 {
-	private static IServiceProvider Setup(ICacheService cache) =>
+	private static ServiceProvider Setup(ICacheService cache) =>
 		new ServiceCollection()
 			.AddSingleton(cache)
 			.AddTransient<IAdapter, TestAdapter>()
