@@ -23,6 +23,7 @@ jobs:
       solution: "Jeebs (v10).slnx"
       dotnet-versions: 10.0.x
       submodules: "true" # the config schema is embedded from the schemas submodule
+      style: false # the build enforces style (EnforceCodeStyleInBuild, TreatWarningsAsErrors under CI)
   nuget:
     needs: prepare
     runs-on: ubuntu-latest

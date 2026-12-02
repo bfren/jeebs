@@ -7,21 +7,23 @@ clone with `--recursive` or run `git submodule update --init` first - the build 
 
 ## Before handing back C# changes
 
-Run both, exactly as CI does, and fix anything they report:
+Run both and fix anything they report:
 
 ```bash
-dotnet test --solution "Jeebs (10).slnx" --configuration Test
-dotnet format style "Jeebs (v10).slnx" --verify-no-changes --include <changed .cs files>
+dotnet build "Jeebs (v10).slnx" --configuration Test -warnaserror
+dotnet test --solution "Jeebs (v10).slnx" --configuration Test
 ```
 
-CI fails when `dotnet format style` has to change anything (e.g. an unused `using`, IDE0005, or a
-lambda that could be a method group, IDE0200). `dotnet build` and `dotnet test` don't report these.
+The build is the only style gate. CI sets `CI=true`, which turns on `TreatWarningsAsErrors`, so
+`-warnaserror` matches it locally. Only a few rules are warnings (`.editorconfig`: unnecessary
+`using` IDE0005, formatting IDE0055, unused parameter IDE0060, naming IDE1006, file header IDE0073,
+plus the `AnalysisLevel` recommended CA rules); every other style rule is a suggestion.
 
 ## Line endings
 
-C# and project files are CRLF with a final newline (`.gitattributes`, `.editorconfig`); C# is
-indented with tabs. Prefer editor tools over `sed` / shell appends, which have left files LF or
-mixed. Check with `git ls-files --eol | grep -E "w/(mixed|lf)"`.
+Every text file is LF with a final newline (`.gitattributes` `* text=auto eol=lf`, `.editorconfig`),
+on every OS - write LF and don't convert. C# is indented with tabs. Check with
+`git ls-files --eol | grep -E "w/(crlf|mixed)"`.
 
 ## Branches and commits
 

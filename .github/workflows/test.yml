@@ -22,4 +22,5 @@ jobs:
       configuration: Test
       dotnet-versions: 10.0.x
       submodules: "true" # the config schema is embedded from the schemas submodule
+      style: false # the build enforces style (EnforceCodeStyleInBuild, TreatWarningsAsErrors under CI)
     secrets: inherit
