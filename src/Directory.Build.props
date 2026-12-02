@@ -3,7 +3,7 @@
 
   <!-- Standard Configuration -->
   <PropertyGroup Label="Framework and Language">
-    <TargetFramework>net11.0</TargetFramework>
+    <TargetFrameworks>net11.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
