@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="..\..\src\Jeebs.Logging.Serilog.Sqlite\Jeebs.Logging.Serilog.Sqlite.csproj" />
   </ItemGroup>

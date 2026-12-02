@@ -1,15 +1,10 @@
 name: Test
 
 on:
-  push:
-    branches-ignore:
-      - 'main'
-    tags-ignore:
-      - '**'
+  pull_request: # tests the merge result, for any base branch so stacked PRs are tested too
   workflow_dispatch:
 
-# cancel a branch's running tests when a newer push starts a run (never runs on main or tags)
-concurrency:
+concurrency: # a newer push cancels the superseded run
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 

@@ -19,7 +19,7 @@ public class Filter_Tests
 		var list = ListF.Create(i0, i1, i2, i3);
 
 		// Act
-		var result = list.Where(s => s.StartsWith(prefix));
+		var result = list.Where(s => s.StartsWith(prefix, StringComparison.Ordinal));
 
 		// Assert
 		Assert.Collection(result,
