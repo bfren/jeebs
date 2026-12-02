@@ -23,8 +23,8 @@ The shared bfren .NET rules (build and test, EditorConfig and LF line endings, s
 
 ## Code
 
-- File headers: `// Jeebs Rapid Application Development` (`src`), `// Jeebs Unit Tests` (`tests`)
-  or `// Jeebs Test Applications` (`apps`), then `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2013`.
+- File headers: `// Jeebs: Rapid Application Development for .NET` (`src`), `// Jeebs: Unit Tests` (`tests`)
+  or `// Jeebs: Test Apps` (`apps`), then `// Copyright (c) bfren - licensed under https://mit.bfren.dev/2013`.
 - Code returns `Result<T>` / `Maybe<T>` from the Wrap package. A failure with a fixed message is a
   generated `[Failure]` method, declared at the end of its type (the type is `partial`):
   `[Failure("Message {Value}.")] private static partial Failure MessageFailed(string value);`, returned as

@@ -1,6 +1,6 @@
 [*.{cs,csx,cake,vb,vbx}]
 
-file_header_template = Jeebs Unit Tests\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2013
+file_header_template = Jeebs: Unit Tests\nCopyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 # Test code relaxes these on purpose: underscores in test names, simple throw/format calls, and keyword-like names under test
 
