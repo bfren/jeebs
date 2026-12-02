@@ -6,7 +6,7 @@ namespace Jeebs;
 public static partial class StringExtensions
 {
 	/// <summary>
-	/// Converts a string to Title Case (ignoring acronyms).
+	/// Convert a string to Title Case (ignoring acronyms).
 	/// </summary>
 	/// <param name="this">Input string.</param>
 	/// <returns></returns>

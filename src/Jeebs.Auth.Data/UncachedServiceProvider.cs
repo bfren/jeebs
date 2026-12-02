@@ -15,7 +15,7 @@ namespace Jeebs.Auth.Data;
 internal sealed class UncachedServiceProvider(IServiceProvider provider) : IServiceProvider
 {
 	/// <summary>
-	/// Returns <see cref="NullCacheService"/> for <see cref="ICacheService"/>, a new instance of the app's
+	/// Return <see cref="NullCacheService"/> for <see cref="ICacheService"/>, a new instance of the app's
 	/// <see cref="IAdapter"/> type built with no cache for <see cref="IAdapter"/>, and otherwise the
 	/// app's service.
 	/// </summary>

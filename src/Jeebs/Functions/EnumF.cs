@@ -9,7 +9,7 @@ namespace Jeebs.Functions;
 public static partial class EnumF
 {
 	/// <summary>
-	/// Creates a failed result indicating that a specified value is not a valid enumeration type.
+	/// Create a failed result indicating that a specified value is not a valid enumeration type.
 	/// </summary>
 	/// <typeparam name="T">Enum type.</typeparam>
 	/// <param name="class">The name of the class where the validation failed.</param>
@@ -20,7 +20,7 @@ public static partial class EnumF
 		EnumTypeNotValid(typeof(T).FullName).WithContext(@class, function);
 
 	/// <summary>
-	/// Creates a failed result indicating that a null value was encountered during parsing.
+	/// Create a failed result indicating that a null value was encountered during parsing.
 	/// </summary>
 	/// <typeparam name="T">Enum type.</typeparam>
 	/// <param name="class">The name of the class where the null value was encountered.</param>
@@ -30,7 +30,7 @@ public static partial class EnumF
 		NullValueToParse().WithContext(@class, function);
 
 	/// <summary>
-	/// Creates a failed result indicating that the specified value is not a valid value for the given type.
+	/// Create a failed result indicating that the specified value is not a valid value for the given type.
 	/// </summary>
 	/// <typeparam name="T">Enum type.</typeparam>
 	/// <param name="class">The name of the class where the validation failure occurred.</param>

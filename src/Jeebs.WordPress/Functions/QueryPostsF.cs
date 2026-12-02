@@ -22,12 +22,12 @@ public static partial class QueryPostsF
 	internal sealed record class Term : TermList.Term
 	{
 		/// <summary>
-		/// Enables query for multiple posts and multiple taxonomies.
+		/// Gets the post ID, which enables query for multiple posts and multiple taxonomies.
 		/// </summary>
 		public ulong PostId { get; init; }
 
 		/// <summary>
-		/// Enables query for multiple posts and multiple taxonomies.
+		/// Gets the taxonomy, which enables query for multiple posts and multiple taxonomies.
 		/// </summary>
 		public Taxonomy Taxonomy { get; init; } = Taxonomy.Blank;
 	}

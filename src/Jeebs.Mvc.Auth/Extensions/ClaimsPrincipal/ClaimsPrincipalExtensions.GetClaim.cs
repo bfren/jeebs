@@ -9,7 +9,7 @@ namespace Jeebs.Mvc.Auth;
 public static partial class ClaimsPrincipalExtensions
 {
 	/// <summary>
-	/// Returns a specified Claim value for the current user.
+	/// Return a specified Claim value for the current user.
 	/// </summary>
 	/// <param name="this">ClaimsPrincipal.</param>
 	/// <param name="claimType">Claim type.</param>

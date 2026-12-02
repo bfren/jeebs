@@ -29,8 +29,8 @@ public record class Op<T> : Op, IOp<T>
 	internal Result<T> Result { get; private init; }
 
 	/// <summary>
-	/// Returns true if the operation was a success - or in the special case that <typeparamref name="T"/>
-	/// is <see cref="bool"/> and <see cref="Result"/> is <see cref="Ok{T}"/>, returns that value.
+	/// Gets whether the operation was a success - or, in the special case that <typeparamref name="T"/>
+	/// is <see cref="bool"/> and <see cref="Result"/> is <see cref="Ok{T}"/>, that value.
 	/// </summary>
 	public override bool Success =>
 		Result switch

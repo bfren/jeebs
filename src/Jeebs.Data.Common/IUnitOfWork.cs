@@ -24,7 +24,7 @@ public interface IUnitOfWork : IAsyncDisposable
 	LazyAsync<DbTransaction> Transaction { get; }
 
 	/// <summary>
-	/// Commits all queries - must be called to save work, as DisposeAsync() rolls back anything not committed.
+	/// Commit all queries - must be called to save work, as DisposeAsync() rolls back anything not committed.
 	/// Calling it again after a successful commit returns true; calling it after a rollback fails.
 	/// </summary>
 	/// <returns>True if the commit succeeded, or a failure (after rolling back) if it did not.</returns>

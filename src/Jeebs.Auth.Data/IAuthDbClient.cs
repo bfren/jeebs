@@ -11,7 +11,7 @@ namespace Jeebs.Auth.Data;
 public interface IAuthDbClient : IDbClient
 {
 	/// <summary>
-	/// Returns a query that updates a user's last sign in.
+	/// Return a query that updates a user's last sign in.
 	/// </summary>
 	/// <returns>Query text.</returns>
 	string GetUpdateUserLastSignInQuery();

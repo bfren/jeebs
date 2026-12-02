@@ -75,7 +75,7 @@ public sealed record class Taxonomy : Enumerated
 		Parse(name, Snapshot(All)).Unwrap(_ => Blank);
 
 	/// <summary>
-	/// Returns whether or not the specified taxonomy has been registered.
+	/// Return whether or not the specified taxonomy has been registered.
 	/// </summary>
 	/// <param name="taxonomy">Taxonomy to check.</param>
 	public static bool IsRegistered(Taxonomy taxonomy) =>

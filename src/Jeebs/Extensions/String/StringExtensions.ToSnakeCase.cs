@@ -6,7 +6,7 @@ namespace Jeebs;
 public static partial class StringExtensions
 {
 	/// <summary>
-	/// Converts a string to snake case.
+	/// Convert a string to snake case.
 	/// </summary>
 	/// <remarks>
 	/// Snake Case = number_of_doughnuts

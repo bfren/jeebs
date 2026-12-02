@@ -22,7 +22,7 @@ public record class WpConfig : IOptions<WpConfig>
 	public string Db { get; init; } = string.Empty;
 
 	/// <summary>
-	/// Overrides the table prefix in the DB connection settings.
+	/// Gets the table prefix that overrides the one in the DB connection settings.
 	/// </summary>
 	public string TablePrefix { get; init; } = string.Empty;
 

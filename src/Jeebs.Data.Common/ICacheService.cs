@@ -15,7 +15,7 @@ public interface ICacheService
 	Task<T> GetOrCreateAsync<T>(string query, object? param, Func<Task<T>> fetch);
 
 	/// <summary>
-	/// Returns the cached value for the given query if it exists, otherwise it will
+	/// Return the cached value for the given query if it exists, otherwise
 	/// execute the fetch function to retrieve the value, cache it, and return it.
 	/// </summary>
 	/// <typeparam name="T">Query return value type.</typeparam>

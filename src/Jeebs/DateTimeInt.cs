@@ -112,7 +112,7 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 		};
 
 	/// <summary>
-	/// Outputs object values as correctly formatted string
+	/// Output object values as correctly formatted string
 	/// If the object is not valid, returns a string of zeroes
 	/// </summary>
 	public override string ToString() =>
@@ -126,7 +126,7 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 		};
 
 	/// <summary>
-	/// Outputs object values as long
+	/// Output object values as long
 	/// If the object is not valid, returns 0
 	/// </summary>
 	public long ToLong() =>

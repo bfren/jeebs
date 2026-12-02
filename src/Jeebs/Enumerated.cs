@@ -146,7 +146,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 	}
 
 	/// <summary>
-	/// Returns true if the given name matches a registered Enum value.
+	/// Return true if the given name matches a registered Enum value.
 	/// </summary>
 	/// <typeparam name="T">Enum value type.</typeparam>
 	/// <param name="name">Enum name.</param>

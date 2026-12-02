@@ -12,7 +12,7 @@ namespace Jeebs.Data.Common;
 public interface IDbClient : Data.IDbClient
 {
 	/// <summary>
-	/// Executes queries and maps to result types.
+	/// Gets the adapter that executes queries and maps to result types.
 	/// </summary>
 	IAdapter Adapter { get; }
 

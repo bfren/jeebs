@@ -17,7 +17,7 @@ public abstract partial class DbClient : Data.DbClient, IDbClient
 	protected static readonly Lock X = new();
 
 	/// <summary>
-	/// Executes queries and maps to result types.
+	/// Gets the adapter that executes queries and maps to result types.
 	/// </summary>
 	public IAdapter Adapter { get; init; }
 

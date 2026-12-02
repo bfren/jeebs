@@ -81,7 +81,7 @@ public sealed record class Column : IColumn
 	public sealed class AliasComparer : IEqualityComparer<IColumn>, IEqualityComparer
 	{
 		/// <summary>
-		/// Returns true if the two aliases are identical.
+		/// Return true if the two aliases are identical.
 		/// </summary>
 		/// <param name="x">IColumn 1.</param>
 		/// <param name="y">IColumn 2.</param>

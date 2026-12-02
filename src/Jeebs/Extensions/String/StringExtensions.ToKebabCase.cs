@@ -6,7 +6,7 @@ namespace Jeebs;
 public static partial class StringExtensions
 {
 	/// <summary>
-	/// Converts a string to kebab case.
+	/// Convert a string to kebab case.
 	/// </summary>
 	/// <remarks>
 	/// Kebab Case = number-of-doughnuts

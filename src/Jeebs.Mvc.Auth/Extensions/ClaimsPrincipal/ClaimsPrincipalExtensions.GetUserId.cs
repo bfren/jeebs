@@ -10,7 +10,7 @@ namespace Jeebs.Mvc.Auth;
 public static partial class ClaimsPrincipalExtensions
 {
 	/// <summary>
-	/// Returns the ID of the current user.
+	/// Return the ID of the current user.
 	/// </summary>
 	/// <param name="this">ClaimsPrincipal.</param>
 	/// <remarks>User ID or None if not logged in.</remarks>

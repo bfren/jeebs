@@ -20,7 +20,7 @@ public sealed record class SlackMessage
 	public string Text { get; private init; }
 
 	/// <summary>
-	/// Blocks (the formatted content of the message).
+	/// Gets the blocks (the formatted content of the message).
 	/// </summary>
 	[JsonPropertyName("blocks")]
 	public List<SlackBlock> Blocks { get; private init; }

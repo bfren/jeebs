@@ -11,7 +11,7 @@ namespace Jeebs.Internals.JsonConverters;
 internal sealed class ImmutableListJsonConverterFactory : JsonConverterFactory
 {
 	/// <summary>
-	/// Returns true if <paramref name="typeToConvert"/> is <see cref="IImmutableList{T}"/>
+	/// Return true if <paramref name="typeToConvert"/> is <see cref="IImmutableList{T}"/>
 	/// or <see cref="ImmutableList{T}"/>.
 	/// </summary>
 	/// <param name="typeToConvert">Type to convert.</param>
