@@ -11,12 +11,12 @@ namespace Jeebs.Auth.Data;
 public interface IAuthUserRole : IWithId<AuthUserRoleId, long>
 {
 	/// <summary>
-	/// User ID.
+	/// Gets the user ID.
 	/// </summary>
 	AuthUserId UserId { get; init; }
 
 	/// <summary>
-	/// Role ID.
+	/// Gets the role ID.
 	/// </summary>
 	AuthRoleId RoleId { get; init; }
 }

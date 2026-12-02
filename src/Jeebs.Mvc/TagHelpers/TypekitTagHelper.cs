@@ -12,7 +12,7 @@ namespace Jeebs.Mvc.TagHelpers;
 public sealed class TypekitTagHelper : TagHelper
 {
 	/// <summary>
-	/// Typekit Library reference.
+	/// Gets the Typekit library reference.
 	/// </summary>
 	public string Library { get; set; } = string.Empty;
 

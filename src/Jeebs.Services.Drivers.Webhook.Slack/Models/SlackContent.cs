@@ -13,7 +13,7 @@ namespace Jeebs.Services.Drivers.Webhook.Slack.Models;
 public abstract record class SlackContent
 {
 	/// <summary>
-	/// Block content type (e.g. 'mrkdwn' or 'plain_text').
+	/// Gets the block content type (e.g. 'mrkdwn' or 'plain_text').
 	/// </summary>
 	[JsonPropertyName("type")]
 	public string Type { get; init; }

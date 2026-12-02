@@ -36,7 +36,7 @@ public abstract record class WpTermRelationshipEntity : IWithId
 	public Ids.WpTermTaxonomyId TermTaxonomyId { get; init; } = new();
 
 	/// <summary>
-	/// SortOrder.
+	/// Gets the SortOrder.
 	/// </summary>
 	public ulong SortOrder { get; init; }
 }

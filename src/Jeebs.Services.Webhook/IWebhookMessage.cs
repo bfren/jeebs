@@ -11,12 +11,12 @@ namespace Jeebs.Services.Webhook;
 public interface IWebhookMessage
 {
 	/// <summary>
-	/// Message content.
+	/// Gets the message content.
 	/// </summary>
 	string Content { get; init; }
 
 	/// <summary>
-	/// Message level.
+	/// Gets the message level.
 	/// </summary>
 	NotificationLevel Level { get; init; }
 }

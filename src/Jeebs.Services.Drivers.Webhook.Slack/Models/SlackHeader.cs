@@ -11,7 +11,7 @@ namespace Jeebs.Services.Drivers.Webhook.Slack.Models;
 public sealed record class SlackHeader : SlackBlock
 {
 	/// <summary>
-	/// Header text.
+	/// Gets the header text.
 	/// </summary>
 	[JsonPropertyName("text")]
 	public SlackContent Text { get; init; }

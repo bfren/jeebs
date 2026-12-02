@@ -46,7 +46,7 @@ public sealed record class Taxonomy : Enumerated
 	#endregion Default Taxonomies
 
 	/// <summary>
-	/// List of all taxonomies
+	/// Gets the list of all taxonomies
 	/// Must be static so it is thread safe
 	/// </summary>
 	private static HashSet<Taxonomy> All { get; }

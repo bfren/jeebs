@@ -11,12 +11,12 @@ namespace Jeebs.Data.Map;
 public interface ITableName
 {
 	/// <summary>
-	/// [Optional] Object Schema.
+	/// Gets the optional object schema.
 	/// </summary>
 	string? Schema { get; }
 
 	/// <summary>
-	/// Object Name.
+	/// Gets the object name.
 	/// </summary>
 	string Name { get; }
 

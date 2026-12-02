@@ -12,20 +12,20 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class TermRelationshipsTable : Table
 {
 	/// <summary>
-	/// PostId.
+	/// Gets the PostId.
 	/// </summary>
 	[Id]
 	public string PostId =>
 		"object_id";
 
 	/// <summary>
-	/// TermTaxonomyId.
+	/// Gets the TermTaxonomyId.
 	/// </summary>
 	public string TermTaxonomyId =>
 		"term_taxonomy_id";
 
 	/// <summary>
-	/// SortOrder.
+	/// Gets the SortOrder.
 	/// </summary>
 	public string SortOrder =>
 		"term_order";

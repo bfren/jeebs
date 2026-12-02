@@ -21,7 +21,7 @@ public class DapperTypeMapper : ITypeMapper
 	#region Static
 
 	/// <summary>
-	/// Default (global) instance.
+	/// Gets the default (global) instance.
 	/// </summary>
 	public static DapperTypeMapper Instance =>
 		LazyInstance.Value;

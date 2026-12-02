@@ -14,7 +14,7 @@ namespace Jeebs.Services.Drivers.Webhook.Slack.Models;
 public abstract record class SlackBlock
 {
 	/// <summary>
-	/// Block type (e.g. 'section' or 'divider').
+	/// Gets the block type (e.g. 'section' or 'divider').
 	/// </summary>
 	[JsonPropertyName("type")]
 	public string Type { get; private init; }

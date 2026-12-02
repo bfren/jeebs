@@ -13,12 +13,12 @@ namespace Jeebs.Data.Common;
 public interface IUnitOfWork : IAsyncDisposable
 {
 	/// <summary>
-	/// Open database connection for this Unit of Work.
+	/// Gets the open database connection for this unit of work.
 	/// </summary>
 	DbConnection Connection { get; }
 
 	/// <summary>
-	/// Database transaction for this Unit of Work - it is only begun the first time it is used,
+	/// Gets the database transaction for this unit of work - it is only begun the first time it is used,
 	/// so work that never writes has no transaction to commit or roll back.
 	/// </summary>
 	LazyAsync<DbTransaction> Transaction { get; }

@@ -11,27 +11,27 @@ namespace Jeebs.Data.Map;
 public interface ITableMap
 {
 	/// <summary>
-	/// Table object.
+	/// Gets the table object.
 	/// </summary>
 	ITable Table { get; init; }
 
 	/// <summary>
-	/// Table Name.
+	/// Gets the table name.
 	/// </summary>
 	ITableName Name { get; }
 
 	/// <summary>
-	/// Mapped Columns.
+	/// Gets the mapped columns.
 	/// </summary>
 	IColumnList Columns { get; init; }
 
 	/// <summary>
-	/// Id Column.
+	/// Gets the ID column.
 	/// </summary>
 	IColumn IdColumn { get; init; }
 
 	/// <summary>
-	/// [Optional] Version Column.
+	/// Gets the optional version column.
 	/// </summary>
 	IColumn? VersionColumn { get; }
 

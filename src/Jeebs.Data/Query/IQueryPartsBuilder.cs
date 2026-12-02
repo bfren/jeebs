@@ -18,12 +18,12 @@ public interface IQueryPartsBuilder<TId>
 	where TId : class, IMonad, new()
 {
 	/// <summary>
-	/// The primary table for this query.
+	/// Gets the primary table for this query.
 	/// </summary>
 	ITable Table { get; }
 
 	/// <summary>
-	/// ID Column details.
+	/// Gets the ID column details.
 	/// </summary>
 	IColumn IdColumn { get; }
 

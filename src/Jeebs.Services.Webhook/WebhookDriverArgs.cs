@@ -19,7 +19,7 @@ public abstract class WebhookDriverArgs<TConfig> : DriverArgs<TConfig>
 	where TConfig : IServiceConfig
 {
 	/// <summary>
-	/// IHttpClientFactory.
+	/// Gets the IHttpClientFactory.
 	/// </summary>
 	public IHttpClientFactory Factory { get; }
 

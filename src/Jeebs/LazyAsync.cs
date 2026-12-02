@@ -14,13 +14,13 @@ namespace Jeebs;
 public sealed class LazyAsync<T>
 {
 	/// <summary>
-	/// Get the awaitable task for this value (it will only be run the first time).
+	/// Gets the awaitable task for this value (it will only be run the first time).
 	/// </summary>
 	public Task<T> Value =>
 		task.Value;
 
 	/// <summary>
-	/// True once <see cref="Value"/> has been requested (the task has started, but may not have finished).
+	/// Gets whether <see cref="Value"/> has been requested (the task has started, but may not have finished).
 	/// </summary>
 	public bool Initialised =>
 		task.IsValueCreated;

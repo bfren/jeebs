@@ -15,7 +15,7 @@ public abstract class WebhookDriver<TConfig, TMessage> : Driver<TConfig>, IWebho
 	where TMessage : notnull
 {
 	/// <summary>
-	/// IHttpClientFactory.
+	/// Gets the IHttpClientFactory.
 	/// </summary>
 	internal IHttpClientFactory Factory { get; }
 

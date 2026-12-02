@@ -15,12 +15,12 @@ public interface IQueryOptions<TId>
 	where TId : class, IMonad, new()
 {
 	/// <summary>
-	/// Query Id.
+	/// Gets the query ID.
 	/// </summary>
 	TId? Id { get; init; }
 
 	/// <summary>
-	/// Query IDs.
+	/// Gets the query IDs.
 	/// </summary>
 	IImmutableList<TId> Ids { get; init; }
 

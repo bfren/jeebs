@@ -11,22 +11,22 @@ namespace Jeebs.Data.Map;
 public interface IColumn
 {
 	/// <summary>
-	/// Table Name.
+	/// Gets the table name.
 	/// </summary>
 	ITableName TblName { get; }
 
 	/// <summary>
-	/// Column Name.
+	/// Gets the column name.
 	/// </summary>
 	string ColName { get; }
 
 	/// <summary>
-	/// Column Alias.
+	/// Gets the column alias.
 	/// </summary>
 	string ColAlias { get; }
 
 	/// <summary>
-	/// Entity Property.
+	/// Gets the entity property.
 	/// </summary>
 	PropertyInfo PropertyInfo { get; }
 }

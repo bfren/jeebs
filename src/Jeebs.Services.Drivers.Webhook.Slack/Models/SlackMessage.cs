@@ -14,7 +14,7 @@ namespace Jeebs.Services.Drivers.Webhook.Slack.Models;
 public sealed record class SlackMessage
 {
 	/// <summary>
-	/// Plain text value of the message.
+	/// Gets the plain text value of the message.
 	/// </summary>
 	[JsonPropertyName("text")]
 	public string Text { get; private init; }

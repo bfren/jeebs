@@ -22,7 +22,7 @@ public abstract class QueryPartsBuilderWithEntity<TEntity, TId>(IEntityMapper ma
 	private readonly IEntityMapper mapper = mapper;
 
 	/// <summary>
-	/// Get table map for <typeparamref name="TEntity"/>.
+	/// Gets the table map for <typeparamref name="TEntity"/>.
 	/// </summary>
 	public virtual Lazy<ITableMap> Map =>
 		new(() => mapper.GetTableMapFor<TEntity>().Unsafe().Unwrap());

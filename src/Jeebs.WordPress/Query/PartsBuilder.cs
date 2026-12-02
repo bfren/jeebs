@@ -21,7 +21,7 @@ public abstract class PartsBuilder<TId> : QueryPartsBuilder<TId>
 	where TId : ULongId<TId>, new()
 {
 	/// <summary>
-	/// IDbClient.
+	/// Gets the IDbClient.
 	/// </summary>
 	protected IDbClient Client { get; private init; }
 
@@ -29,7 +29,7 @@ public abstract class PartsBuilder<TId> : QueryPartsBuilder<TId>
 		Client;
 
 	/// <summary>
-	/// IWpDbSchema.
+	/// Gets the IWpDbSchema.
 	/// </summary>
 	protected IWpDbSchema T { get; private init; }
 

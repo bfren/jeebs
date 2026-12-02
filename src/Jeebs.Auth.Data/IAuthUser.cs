@@ -13,32 +13,32 @@ public interface IAuthUser<TRole> : IWithId<AuthUserId, long>
 	where TRole : IAuthRole
 {
 	/// <summary>
-	/// Email address
+	/// Gets the email address
 	/// </summary>
 	string EmailAddress { get; init; }
 
 	/// <summary>
-	/// Friendly name - option for user interface interaction
+	/// Gets the friendly name - option for user interface interaction
 	/// </summary>
 	string? FriendlyName { get; init; }
 
 	/// <summary>
-	/// Given (Christian / first) name
+	/// Gets the given (Christian / first) name
 	/// </summary>
 	string? GivenName { get; init; }
 
 	/// <summary>
-	/// Family name (surname)
+	/// Gets the family name (surname)
 	/// </summary>
 	string? FamilyName { get; init; }
 
 	/// <summary>
-	/// Whether or not the user account has super permissions
+	/// Gets whether the user account has super permissions
 	/// </summary>
 	bool IsSuper { get; init; }
 
 	/// <summary>
-	/// The roles this user is assigned to
+	/// Gets the roles this user is assigned to
 	/// </summary>
 	List<TRole> Roles { get; init; }
 }

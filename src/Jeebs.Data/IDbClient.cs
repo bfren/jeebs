@@ -14,7 +14,7 @@ namespace Jeebs.Data;
 public interface IDbClient
 {
 	/// <summary>
-	/// Entity / table mapper.
+	/// Gets the entity / table mapper.
 	/// </summary>
 	IEntityMapper EntityMapper { get; }
 

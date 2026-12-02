@@ -10,7 +10,7 @@ namespace Jeebs.WordPress.Query.Options;
 public abstract record class PostsMetaOptions : Options<WpPostMetaId>, IQueryPostsMetaOptions
 {
 	/// <summary>
-	/// IQueryPostsMetaPartsBuilder.
+	/// Gets the IQueryPostsMetaPartsBuilder.
 	/// </summary>
 	protected new IQueryPostsMetaPartsBuilder Builder =>
 		(IQueryPostsMetaPartsBuilder)base.Builder;

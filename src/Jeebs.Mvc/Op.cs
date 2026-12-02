@@ -24,7 +24,7 @@ public record class Op<T> : Op, IOp<T>
 		Result = value;
 
 	/// <summary>
-	/// Result object.
+	/// Gets the result object.
 	/// </summary>
 	internal Result<T> Result { get; private init; }
 

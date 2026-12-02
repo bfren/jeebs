@@ -14,12 +14,12 @@ public abstract record class WpCommentMetaEntity : WpCommentMetaEntityWithId
 	public Ids.WpCommentId CommentId { get; init; } = new();
 
 	/// <summary>
-	/// Key.
+	/// Gets the key.
 	/// </summary>
 	public string? Key { get; init; }
 
 	/// <summary>
-	/// Value.
+	/// Gets the value.
 	/// </summary>
 	public string? Value { get; init; }
 }

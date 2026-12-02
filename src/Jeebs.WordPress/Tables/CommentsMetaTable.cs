@@ -12,26 +12,26 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class CommentsMetaTable : Table
 {
 	/// <summary>
-	/// CommentMetaId.
+	/// Gets the CommentMetaId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"meta_id";
 
 	/// <summary>
-	/// CommentId.
+	/// Gets the CommentId.
 	/// </summary>
 	public string CommentId =>
 		"comment_id";
 
 	/// <summary>
-	/// Key.
+	/// Gets the key.
 	/// </summary>
 	public string Key =>
 		"meta_key";
 
 	/// <summary>
-	/// Value.
+	/// Gets the value.
 	/// </summary>
 	public string Value =>
 		"meta_value";

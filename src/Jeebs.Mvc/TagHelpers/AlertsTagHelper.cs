@@ -17,7 +17,7 @@ namespace Jeebs.Mvc.TagHelpers;
 public sealed class AlertsTagHelper : TagHelper
 {
 	/// <summary>
-	/// ViewContext object.
+	/// Gets the ViewContext object.
 	/// </summary>
 	[ViewContext]
 	public ViewContext? ViewContext { get; set; }

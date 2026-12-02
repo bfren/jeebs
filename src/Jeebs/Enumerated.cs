@@ -59,7 +59,7 @@ public abstract record class Enumerated : IEquatable<Enumerated>, IEquatable<str
 	#region Static Members
 
 	/// <summary>
-	/// Thread-safe parser cache.
+	/// Gets the thread-safe parser cache.
 	/// </summary>
 	private static ConcurrentDictionary<string, object> Cache { get; }
 

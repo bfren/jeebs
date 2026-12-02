@@ -21,7 +21,7 @@ public sealed partial class ImageWrapper : Services.Drawing.ImageWrapper
 	public override int Height { get; }
 
 	/// <summary>
-	/// Decoded pixels: four bytes (red, green, blue, alpha) per pixel, row by row from the top.
+	/// Gets the decoded pixels: four bytes (red, green, blue, alpha) per pixel, row by row from the top.
 	/// </summary>
 	internal byte[] Pixels { get; }
 

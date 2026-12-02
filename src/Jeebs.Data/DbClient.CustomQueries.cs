@@ -13,12 +13,12 @@ namespace Jeebs.Data;
 public abstract partial class DbClient : IDbClient
 {
 	/// <summary>
-	/// SQL expression used to sort results randomly, e.g. 'RAND()'.
+	/// Gets the SQL expression used to sort results randomly, e.g. 'RAND()'.
 	/// </summary>
 	protected abstract string RandomSort { get; }
 
 	/// <summary>
-	/// Appended to the end of every custom query.
+	/// Gets the text appended to the end of every custom query.
 	/// </summary>
 	protected virtual string QueryTerminator =>
 		";";

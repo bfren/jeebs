@@ -17,17 +17,17 @@ public sealed record class AppConfig : IOptions<AppConfig>
 	public static readonly string Key = JeebsConfig.Key + ":app";
 
 	/// <summary>
-	/// Application Name.
+	/// Gets the application name.
 	/// </summary>
 	public string Name { get; init; } = string.Empty;
 
 	/// <summary>
-	/// The Application Suite property to add to log messages.
+	/// Gets the application Suite property to add to log messages.
 	/// </summary>
 	public string? Suite { get; init; }
 
 	/// <summary>
-	/// The full name - if <see cref="Suite"/> is set, returns <see cref="Suite"/>/<see cref="Name"/>,
+	/// Gets the full name - if <see cref="Suite"/> is set, returns <see cref="Suite"/>/<see cref="Name"/>,
 	/// otherwise simply <see cref="Name"/>.
 	/// </summary>
 	public string FullName =>

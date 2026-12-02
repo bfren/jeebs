@@ -11,7 +11,7 @@ namespace Jeebs.Services.Drivers.Webhook.Slack.Models;
 public abstract record class SlackText : SlackContent
 {
 	/// <summary>
-	/// Text content.
+	/// Gets the text content.
 	/// </summary>
 	[JsonPropertyName("text")]
 	public string Text { get; init; }

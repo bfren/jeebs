@@ -14,7 +14,7 @@ namespace Jeebs.WordPress.Query.Options;
 public abstract record class PostsOptions : Options<WpPostId>, IQueryPostsOptions
 {
 	/// <summary>
-	/// IQueryPostsPartsBuilder.
+	/// Gets the IQueryPostsPartsBuilder.
 	/// </summary>
 	protected new IQueryPostsPartsBuilder Builder =>
 		(IQueryPostsPartsBuilder)base.Builder;

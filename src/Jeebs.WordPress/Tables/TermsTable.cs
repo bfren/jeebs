@@ -12,26 +12,26 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class TermsTable : Table
 {
 	/// <summary>
-	/// TermId.
+	/// Gets the TermId.
 	/// </summary>
 	[Id]
 	public string Id =>
 		"term_id";
 
 	/// <summary>
-	/// Title.
+	/// Gets the title.
 	/// </summary>
 	public string Title =>
 		"name";
 
 	/// <summary>
-	/// Slug.
+	/// Gets the slug.
 	/// </summary>
 	public string Slug =>
 		"slug";
 
 	/// <summary>
-	/// Group.
+	/// Gets the group.
 	/// </summary>
 	public string Group =>
 		"term_group";

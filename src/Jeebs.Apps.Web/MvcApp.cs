@@ -68,17 +68,17 @@ public class MvcApp(bool useHsts) : WebApp(useHsts)
 	#endregion Create
 
 	/// <summary>
-	/// If true, routing will be set to append a trailing slash.
+	/// Gets whether routing appends a trailing slash.
 	/// </summary>
 	protected bool AppendTrailingSlash { get; init; } = true;
 
 	/// <summary>
-	/// If true, routing will force URLs to be lowercase.
+	/// Gets whether routing forces URLs to be lowercase.
 	/// </summary>
 	protected bool LowercaseUrls { get; init; } = true;
 
 	/// <summary>
-	/// If true, session support will be enabled (default: disabled).
+	/// Gets whether session support is enabled (default: disabled).
 	/// </summary>
 	protected bool EnableSession { get; init; }
 
@@ -88,12 +88,12 @@ public class MvcApp(bool useHsts) : WebApp(useHsts)
 	protected CookiePolicyOptions CookiePolicyOptions { get; init; } = new();
 
 	/// <summary>
-	/// [Optional] JsonSerializerOptions.
+	/// Gets the optional JsonSerializerOptions.
 	/// </summary>
 	protected JsonSerializerOptions? JsonSerialiserOptions { get; init; }
 
 	/// <summary>
-	/// Whether or not static files have been enabled.
+	/// Gets whether static files have been enabled.
 	/// </summary>
 	protected bool StaticFilesAreEnabled { get; private set; }
 

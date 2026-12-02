@@ -12,7 +12,7 @@ namespace Jeebs.WordPress.Tables;
 public sealed record class LinksTable : Table
 {
 	/// <summary>
-	/// LinkId.
+	/// Gets the LinkId.
 	/// </summary>
 	[Id]
 	public string Id =>
@@ -20,81 +20,81 @@ public sealed record class LinksTable : Table
 		"link_id";
 
 	/// <summary>
-	/// Url.
+	/// Gets the URL.
 	/// </summary>
 	public string Url =>
 
 		"link_url";
 
 	/// <summary>
-	/// Title.
+	/// Gets the title.
 	/// </summary>
 	public string Title =>
 
 		"link_name";
 
 	/// <summary>
-	/// Image.
+	/// Gets the image.
 	/// </summary>
 	public string Image =>
 		"link_image";
 
 	/// <summary>
-	/// Target.
+	/// Gets the target.
 	/// </summary>
 	public string Target =>
 		"link_target";
 
 	/// <summary>
-	/// CategoryId.
+	/// Gets the CategoryId.
 	/// </summary>
 	public string CategoryId =>
 		"link_category";
 
 	/// <summary>
-	/// Description.
+	/// Gets the description.
 	/// </summary>
 	public string Description =>
 		"link_description";
 
 	/// <summary>
-	/// Visible.
+	/// Gets the Visible.
 	/// </summary>
 	public string Visible =>
 		"link_visible";
 
 	/// <summary>
-	/// OwnerId.
+	/// Gets the OwnerId.
 	/// </summary>
 	public string OwnerId =>
 		"link_owner";
 
 	/// <summary>
-	/// Rating.
+	/// Gets the rating.
 	/// </summary>
 	public string Rating =>
 		"link_rating";
 
 	/// <summary>
-	/// LastUpdatedOn.
+	/// Gets the LastUpdatedOn.
 	/// </summary>
 	public string LastUpdatedOn =>
 		"link_updated";
 
 	/// <summary>
-	/// Rel.
+	/// Gets the rel.
 	/// </summary>
 	public string Rel =>
 		"link_rel";
 
 	/// <summary>
-	/// Notes.
+	/// Gets the notes.
 	/// </summary>
 	public string Notes =>
 		"link_notes";
 
 	/// <summary>
-	/// Rss.
+	/// Gets the Rss.
 	/// </summary>
 	public string Rss =>
 		"link_rss";

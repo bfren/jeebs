@@ -15,7 +15,7 @@ namespace Jeebs.Calendar;
 public class JsonCalendar : CalendarBase
 {
 	/// <summary>
-	/// Calendar events, keyed by generated event UID.
+	/// Gets the calendar events, keyed by generated event UID.
 	/// </summary>
 	public Dictionary<string, EventModel> Events { get; internal init; }
 
