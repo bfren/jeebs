@@ -27,9 +27,10 @@ public static partial class DataF
 			.Map(
 				x => (name: x.GetValue(table)?.ToString()!, prop: x)
 			)
-			.If(
-				x => string.IsNullOrEmpty(x.name),
-				x => ColumnAliasEmptyName(alias, table.GetType().Name)
+			.Bind(
+				x => string.IsNullOrEmpty(x.name)
+					? ColumnAliasEmptyName(alias, table.GetType().Name)
+					: R.Wrap(x)
 			)
 			.Map(
 				x => (IColumn)new Column(table.GetName(), x.name, x.prop)

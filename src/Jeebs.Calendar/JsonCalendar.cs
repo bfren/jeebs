@@ -53,5 +53,5 @@ public class JsonCalendar : CalendarBase
 
 	/// <inheritdoc/>
 	public override string ToString() =>
-		JsonF.Serialise(new { calendar = this }).Unwrap(f => /*lang=json,strict*/ $"{{\"calendar\":{{\"error\":\"{f}\"}}}}");
+		JsonF.Serialise(new { calendar = this }).UnwrapOrElse(f => /*lang=json,strict*/ $"{{\"calendar\":{{\"error\":\"{f}\"}}}}");
 }

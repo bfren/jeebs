@@ -26,7 +26,7 @@ public class GetQuery_Tests
 		var parts = new QueryParts(table) { SortRandom = true };
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal($"SELECT * FROM {name} ORDER BY random()", query);
@@ -41,7 +41,7 @@ public class GetQuery_Tests
 		var parts = new QueryParts(table) { Maximum = max, Skip = skip };
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal($"SELECT * FROM {name} LIMIT {skip}, {max}", query);
@@ -56,7 +56,7 @@ public class GetQuery_Tests
 		var parts = new QueryParts(table) { Maximum = max };
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal($"SELECT * FROM {name} LIMIT {max}", query);
@@ -71,7 +71,7 @@ public class GetQuery_Tests
 		var parts = new QueryParts(table) { Skip = skip };
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal($"SELECT * FROM {name} LIMIT {skip}, -1", query);
@@ -92,7 +92,7 @@ public class GetQuery_Tests
 		};
 
 		// Act
-		var (query, _) = client.GetCountQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetCountQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal($"SELECT COUNT(*) FROM {name}", query);

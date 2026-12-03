@@ -72,7 +72,7 @@ public sealed record class Taxonomy : Enumerated
 	/// </summary>
 	/// <param name="name">Value name.</param>
 	public static Taxonomy Parse(string name) =>
-		Parse(name, Snapshot(All)).Unwrap(_ => Blank);
+		Parse(name, Snapshot(All)).UnwrapOr(Blank);
 
 	/// <summary>
 	/// Return whether or not the specified taxonomy has been registered.

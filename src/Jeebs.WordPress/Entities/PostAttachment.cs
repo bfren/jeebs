@@ -38,12 +38,7 @@ public abstract record class PostAttachment : WpPostEntity, IPostAttachment
 		init =>
 			field = value.TrimStart() is ['{' or '[', ..]
 				? value
-				: JsonF.Serialise(
-					PhpF.Deserialise(value)
-				)
-				.Unwrap(
-					_ => JsonF.Empty
-				);
+				: JsonF.Serialise(PhpF.Deserialise(value)).UnwrapOr(JsonF.Empty);
 	} = JsonF.Empty;
 
 	/// <inheritdoc/>

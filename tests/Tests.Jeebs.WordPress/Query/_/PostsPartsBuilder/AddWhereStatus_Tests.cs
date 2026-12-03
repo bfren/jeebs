@@ -23,7 +23,7 @@ public class AddWhereStatus_Tests : QueryPartsBuilder_Tests<PostsPartsBuilder, W
 		var status = new PostStatus(Rnd.Str);
 
 		// Act
-		var result = builder.AddWhereStatus(v.Parts, status).Unsafe().Unwrap();
+		var result = builder.AddWhereStatus(v.Parts, status).Unwrap();
 
 		// Assert
 		AssertWhere(v.Parts, result, Post.Status, Compare.Equal, status);

@@ -63,5 +63,5 @@ public sealed record class PostStatus : Enumerated
 	/// </summary>
 	/// <param name="name">Value name.</param>
 	public static PostStatus Parse(string name) =>
-		Parse(name, values: [Publish, Inherit, Pending, Draft, AutoDraft, Private, Future, Trash]).Unwrap(_ => Draft);
+		Parse(name, values: [Publish, Inherit, Pending, Draft, AutoDraft, Private, Future, Trash]).UnwrapOr(Draft);
 }

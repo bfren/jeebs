@@ -36,7 +36,7 @@ public class AddWhereKey_Tests : QueryPartsBuilder_Tests<PostsMetaPartsBuilder, 
 		var key = Rnd.Str;
 
 		// Act
-		var result = builder.AddWhereKey(v.Parts, key).Unsafe().Unwrap();
+		var result = builder.AddWhereKey(v.Parts, key).Unwrap();
 
 		// Assert
 		AssertWhere(v.Parts, result, PostsMeta.Key, Compare.Equal, key);

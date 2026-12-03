@@ -32,17 +32,20 @@ public sealed record class PostsTaxonomyOptions : Options.PostsTaxonomyOptions
 		.Bind(
 			x => Builder.AddInnerJoin(x, T.TermTaxonomies, tx => tx.Id, T.TermRelationships, tr => tr.TermTaxonomyId)
 		)
-		.If(
-			_ => Id?.Value > 0 || Ids.Count > 0,
-			x => Builder.AddWhereId(x, Id, Ids)
+		.Bind(
+			x => Id?.Value > 0 || Ids.Count > 0
+				? Builder.AddWhereId(x, Id, Ids)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => Taxonomies.Count > 0,
-			x => Builder.AddWhereTaxonomies(x, Taxonomies)
+		.Bind(
+			x => Taxonomies.Count > 0
+				? Builder.AddWhereTaxonomies(x, Taxonomies)
+				: R.Wrap(x)
 		)
-		.If(
-			_ => PostIds.Count > 0,
-			x => Builder.AddWherePostIds(x, PostIds)
+		.Bind(
+			x => PostIds.Count > 0
+				? Builder.AddWherePostIds(x, PostIds)
+				: R.Wrap(x)
 		)
 		.Bind(
 			x => Builder.AddSort(x, SortRandom, Sort, SortBy)

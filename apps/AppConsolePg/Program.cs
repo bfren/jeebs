@@ -58,7 +58,7 @@ await db
 	.ExecuteAsync(
 		$"INSERT INTO {table} (foo, bar) VALUES (@foo, @bar);", new { foo, bar }, CommandType.Text
 	)
-	.IfFailedAsync(
+	.InspectFailureAsync(
 		log.Failure
 	);
 Console.WriteLine();
@@ -83,7 +83,7 @@ await db
 	.ExecuteAsync(
 		$"UPDATE {table} SET foo = @newFoo WHERE id = @id;", new { newFoo, id }, CommandType.Text
 	)
-	.IfFailedAsync(
+	.InspectFailureAsync(
 		log.Failure
 	);
 
@@ -107,7 +107,7 @@ var queryMatch = await db
 		fOk: x => log.Dbg("Found {Count} entities:", x.Count()),
 		fFail: log.Failure
 	)
-	.IfOkAsync(
+	.InspectAsync(
 		x =>
 		{
 			foreach (var y in x)
@@ -167,7 +167,7 @@ await db.DoWorkAsync(async unitOfWork =>
 			.ExecuteAsync(
 				$"INSERT INTO {jsonTable} (json_value) VALUES (@value);", new { value = Jsonb.Create(v) }, CommandType.Text, unitOfWork
 			)
-			.IfFailedAsync(
+			.InspectFailureAsync(
 				log.Failure
 			);
 

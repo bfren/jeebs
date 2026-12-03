@@ -86,7 +86,7 @@ public class Unlock_Tests
 	{
 		// Arrange
 		var value = Rnd.Str;
-		var json = JsonF.Serialise(value).Unsafe().Unwrap();
+		var json = JsonF.Serialise(value).Unwrap();
 		var key = Rnd.ByteF.Get(32);
 		var box = new Locked<string>(json, key);
 
@@ -103,7 +103,7 @@ public class Unlock_Tests
 	{
 		// Arrange
 		var value = Rnd.Str;
-		var json = JsonF.Serialise(value).Unsafe().Unwrap();
+		var json = JsonF.Serialise(value).Unwrap();
 		var key = Rnd.Str;
 		var box = new Locked<string>(json, key);
 

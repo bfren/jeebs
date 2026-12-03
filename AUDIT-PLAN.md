@@ -19,7 +19,7 @@ Mark items `[x]` as they land.
 | 16–17 | Fourth audit, 2026-11-11 (v10.0.0-beta.2) | D1–D14 | #647, #648 | yes (D10 won't do) |
 | 18–20 | Fifth audit, 2026-11-21 (v10.0.0-beta.2) | E1–E13 | #654, #655, #656 | yes |
 | 21–22 | Sixth audit, 2026-11-29 (v10.0.0-beta.8) | F1–F9 | #677 | yes |
-| 23–24 | Seventh audit, 2026-12-01 (v10.0.0-beta.8) | G1–G6 | #679 | no |
+| 23–24 | Seventh audit, 2026-12-01 (v10.0.0-beta.8) | G1–G6 | #679, #688 | no |
 
 Released in **v10.0.0-beta.2** (2026-11-10, #645 / #646), the first published v10 pre-release
 (beta.1 was never released), then beta.7 (2026-11-27) and beta.8 (2026-11-29). Beta.2's release
@@ -192,7 +192,7 @@ on every request (sample only, size already capped in D14). `ChangeUserPasswordA
 `Ok(false)` for an old version is documented ("whether or not the password was changed"), so it
 is not an item.
 
-## Phase 23 — auth (G1, G2, G4) — #679
+## Phase 23 — auth (G1, G2, G4) — #688
 
 - [ ] **G1 Sessions are never checked against the database** — `src/Jeebs.Mvc.Auth/AuthBuilder.cs:80`,
   `src/Jeebs.Mvc.Auth/Functions/AuthF/AuthF.CreateCookieAsync.cs:27`, `AuthF.GetPrincipalAsync.cs`

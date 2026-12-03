@@ -35,8 +35,9 @@ public static partial class QueryPostsF
 		.BindAsync(
 			x => AddTaxonomiesAsync<TList, TModel>(db, unitOfWork, x)
 		)
-		.IfAsync(
-			_ => filters.Length > 0,
-			x => ApplyContentFilters<TList, TModel>(x, filters)
+		.BindAsync(
+			x => filters.Length > 0
+				? ApplyContentFilters<TList, TModel>(x, filters)
+				: R.Wrap(x)
 		);
 }
