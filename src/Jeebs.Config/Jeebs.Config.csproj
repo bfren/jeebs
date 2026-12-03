@@ -1,28 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <!-- the resources in Properties/Resources.resx are the neutral (English) ones, CA1824 -->
-    <NeutralLanguage>en</NeutralLanguage>
-  </PropertyGroup>
   <ItemGroup>
     <None Remove="config-test.json" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="config-test.json" />
+    <EmbeddedResource Include="../../schemas/jeebs/application/config/2026-11.json" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="NJsonSchema" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Update="Properties\Resources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
   </ItemGroup>
 </Project>

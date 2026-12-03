@@ -1,6 +1,7 @@
 // Jeebs: Rapid Application Development for .NET
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
+using System;
 using System.IO;
 using System.Text;
 using NJsonSchema;
@@ -12,6 +13,12 @@ namespace Jeebs.Config;
 /// </summary>
 public static class ConfigValidator
 {
+	/// <summary>
+	/// Name of the embedded schema resource.
+	/// </summary>
+	internal const string SchemaResource =
+		"2026-11.json";
+
 	/// <summary>
 	/// Validate a Jeebs config file against the schema.
 	/// </summary>
@@ -31,8 +38,7 @@ public static class ConfigValidator
 		var config = File.ReadAllText(path);
 
 		// Read schema file - NJsonSchema only loads schemas asynchronously, and this runs once at startup
-		using var schemaFile = new StreamReader(new MemoryStream(Properties.Resources.schema));
-		var schema = JsonSchema.FromJsonAsync(schemaFile.ReadToEnd()).GetAwaiter().GetResult();
+		var schema = JsonSchema.FromJsonAsync(ReadSchema(SchemaResource)).GetAwaiter().GetResult();
 
 		// Validate file using schema
 		var errors = schema.Validate(config);
@@ -49,5 +55,19 @@ public static class ConfigValidator
 		}
 
 		return true;
+	}
+
+	/// <summary>
+	/// Read an embedded schema resource.
+	/// </summary>
+	/// <param name="name">Name of the embedded resource.</param>
+	/// <returns>The schema text.</returns>
+	/// <exception cref="InvalidOperationException"/>
+	internal static string ReadSchema(string name)
+	{
+		using var stream = typeof(ConfigValidator).Assembly.GetManifestResourceStream(name)
+			?? throw new InvalidOperationException(string.Create(F.DefaultCulture, $"Embedded resource '{name}' not found."));
+		using var reader = new StreamReader(stream);
+		return reader.ReadToEnd();
 	}
 }
