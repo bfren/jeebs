@@ -3,22 +3,35 @@
 
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Jeebs.Config.ConfigValidator_Tests;
+namespace Jeebs.Config.ConfigValidator_Tests;
 
-namespace Jeebs.Config.Resources;
-
-public partial class Schema_Tests
+public partial class ReadSchema_Tests
 {
 	[Fact]
-	public void Returns_Byte_Array()
+	public void Returns_Schema()
 	{
 		// Arrange
 
 		// Act
-		var result = Properties.Resources.schema;
+		var result = ConfigValidator.ReadSchema(ConfigValidator.SchemaResource);
 
 		// Assert
-		Assert.IsType<byte[]>(result);
+		using var schema = JsonDocument.Parse(result);
+		Assert.Equal(JsonValueKind.Object, schema.RootElement.ValueKind);
+	}
+
+	[Fact]
+	public void Missing_Resource__Throws_InvalidOperationException()
+	{
+		// Arrange
+		var name = Rnd.Str;
+
+		// Act
+		var result = Record.Exception(() => ConfigValidator.ReadSchema(name));
+
+		// Assert
+		var ex = Assert.IsType<InvalidOperationException>(result);
+		Assert.Contains(name, ex.Message, StringComparison.Ordinal);
 	}
 
 	[GeneratedRegex("jeebsconfig_1json__JsonSchema=\"([^\"]+)\"")]
@@ -29,7 +42,7 @@ public partial class Schema_Tests
 	public void Sample_App_Points_To_Schema_Id(string path)
 	{
 		// Arrange
-		using var schema = JsonDocument.Parse(Properties.Resources.schema);
+		using var schema = JsonDocument.Parse(ConfigValidator.ReadSchema(ConfigValidator.SchemaResource));
 		var id = schema.RootElement.GetProperty("$id").GetString();
 		var options = new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
 		using var config = JsonDocument.Parse(File.ReadAllBytes(path), options);
