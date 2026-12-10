@@ -68,6 +68,12 @@ public sealed partial class AuthDataProvider : IAuthDataProvider
 		// Get user for authentication
 		return await User.RetrieveAsync<AuthUserEntity>(model.Id).BindAsync(async x =>
 		{
+			// Check whether or not the user is enabled
+			if (!x.IsEnabled)
+			{
+				return UserNotEnabled(x.EmailAddress);
+			}
+
 			// Verify the entered password
 			if (!x.PasswordHash.VerifyPassword(model.CurrentPassword))
 			{
