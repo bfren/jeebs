@@ -3,6 +3,8 @@
 
 using Jeebs.Auth;
 using Jeebs.Auth.Data;
+using Jeebs.Auth.Data.Entities;
+using Jeebs.Auth.Data.Ids;
 using Jeebs.Config.Web.Auth;
 using Jeebs.Config.Web.Auth.Jwt;
 using Jeebs.Data.Common;
@@ -79,8 +81,35 @@ public sealed class AuthBuilder
 	{
 		_ = builder.AddCookie(opt =>
 		{
+			// Set paths
 			opt.LoginPath = new PathString(config.LoginPath ?? "/auth/signin");
 			opt.AccessDeniedPath = new PathString(config.AccessDeniedPath ?? "/auth/denied");
+
+			// Reject previously valid and logged in users who are now deleted or disabled
+			opt.Events.OnValidatePrincipal = async ctx =>
+			{
+				// Get current user ID (if set)
+				var maybeId = ctx.Principal?.GetUserId();
+				if (maybeId is not Some<AuthUserId>(var id))
+				{
+					return;
+				}
+
+				// Get auth data provider (if registered)
+				var dp = ctx.HttpContext.RequestServices.GetService<IAuthDataProvider>();
+				if (dp is null)
+				{
+					return;
+				}
+
+				// Get user and reject if they do not exist or have been disabled
+				var user = await dp.User.RetrieveAsync<AuthUserEntity>(id);
+				if (!user.IsOkAnd(x => x.IsEnabled))
+				{
+					ctx.RejectPrincipal();
+					await ctx.HttpContext.SignOutAsync(ctx.Scheme.Name);
+				}
+			};
 		});
 
 		return this;
