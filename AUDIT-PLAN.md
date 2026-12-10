@@ -205,7 +205,7 @@ is not an item.
 Cut down on 2026-12-10: auth stays in v10 but is to be replaced by OAuth / OIDC, so only the
 `IsEnabled` checks are done. Ending sessions on a password change, G2 and G4 are in Won't do.
 
-- [ ] **G1 A disabled user keeps their session** — `src/Jeebs.Mvc.Auth/AuthBuilder.cs:80`,
+- [x] **G1 A disabled user keeps their session** — `src/Jeebs.Mvc.Auth/AuthBuilder.cs:80`,
   `src/Jeebs.Auth.Data/AuthDataProvider.cs` (`ChangeUserPasswordAsync`)
   `WithCookie()` sets only the login and denied paths, so the cookie is trusted until it expires: 28
   days idle, and for ever while the user is active (sliding expiration renews it). Disabling a user
