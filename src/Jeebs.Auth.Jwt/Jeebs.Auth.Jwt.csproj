@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Rnd" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
   </ItemGroup>
