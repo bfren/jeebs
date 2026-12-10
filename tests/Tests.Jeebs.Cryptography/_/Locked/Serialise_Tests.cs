@@ -14,7 +14,7 @@ public class Serialise_Tests
 		var key = Rnd.ByteF.Get(32);
 		var box = new Locked<string>(value, key);
 		var json = string.Format("{{\"encryptedContents\":\"{0}\",\"salt\":\"{1}\",\"nonce\":\"{2}\"}}",
-			Convert.ToBase64String(box.EncryptedContents.Unsafe().Unwrap()),
+			Convert.ToBase64String(box.EncryptedContents.Unwrap()),
 			Convert.ToBase64String(box.Salt),
 			Convert.ToBase64String(box.Nonce)
 		);

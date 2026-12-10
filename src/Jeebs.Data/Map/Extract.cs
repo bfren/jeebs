@@ -43,9 +43,10 @@ public static partial class Extract<TModel>
 					  select column,
 				ErrorGettingColumns
 			)
-			.IfNot(
-				x => x.Any(),
-				_ => NoColumnsExtracted()
+			.Bind(
+				x => x.Any()
+					? R.Wrap(x)
+					: NoColumnsExtracted()
 			)
 			.Map(
 				x => x.Distinct(new Column.AliasComparer()),

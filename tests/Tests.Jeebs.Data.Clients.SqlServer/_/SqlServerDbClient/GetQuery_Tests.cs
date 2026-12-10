@@ -20,7 +20,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var parts = new QueryParts(v.Table);
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Contains($"[{v.Schema}].[{v.Name}]", query);
@@ -36,7 +36,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT COUNT(*) FROM [{v.Schema}].[{v.Name}]";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -52,7 +52,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT * FROM [{v.Schema}].[{v.Name}]";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -80,7 +80,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 			$" FROM [{v.Schema}].[{v.Name}]";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -114,7 +114,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 			$" ON [{to0Table.Schema}].[{to0Table.Name}].[{to0Name}] = [{to1Table.Schema}].[{to1Table.Name}].[{to1Name}]";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -166,7 +166,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 			$" AND [{c1Table.Schema}].[{c1Table.Name}].[{c1Name}] >= @P1";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -205,7 +205,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT * FROM [{v.Schema}].[{v.Name}] WHERE ({w0}) AND ({w1})";
 
 		// Act
-		var (query, param) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, param) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -253,7 +253,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var parts = new QueryParts(v.Table) { Where = where };
 
 		// Act
-		var (_, param) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (_, param) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Collection(param,
@@ -284,7 +284,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT * FROM [{v.Schema}].[{v.Name}] ORDER BY NEWID()";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -319,7 +319,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 			$" [{sort1Table.Schema}].[{sort1Table.Name}].[{sort1Name}] DESC";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -336,7 +336,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT * FROM [{v.Schema}].[{v.Name}] ORDER BY (SELECT NULL) OFFSET 0 ROWS FETCH NEXT {max} ROWS ONLY";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -354,7 +354,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT * FROM [{v.Schema}].[{v.Name}] ORDER BY (SELECT NULL) OFFSET {skip} ROWS FETCH NEXT {max} ROWS ONLY";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -371,7 +371,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT * FROM [{v.Schema}].[{v.Name}] ORDER BY (SELECT NULL) OFFSET {skip} ROWS";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -388,7 +388,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT * FROM [{v.Schema}].[{v.Name}] ORDER BY NEWID() OFFSET 0 ROWS FETCH NEXT {max} ROWS ONLY";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -412,7 +412,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 		var expected = $"SELECT COUNT(*) FROM [{v.Schema}].[{v.Name}]";
 
 		// Act
-		var (query, _) = client.GetCountQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetCountQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -438,7 +438,7 @@ public class GetQuery_Tests : SqlServerDbClient_Setup
 			$" OFFSET 0 ROWS FETCH NEXT {max} ROWS ONLY";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);

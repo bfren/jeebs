@@ -59,7 +59,7 @@ public static partial class LoggerConfigurationExtensions
 				atLeastOneEnabled = atLeastOneEnabled || configure.IsTrue();
 
 				// Output any errors to the console
-				_ = configure.IfFailed(
+				_ = configure.InspectFailure(
 					f => Console.WriteLine(f.Message.FormatWith(f.Args))
 				);
 			}

@@ -17,7 +17,7 @@ public static partial class FluentQueryHelper
 	) =>
 		AssertWhereNotIn<TEntity, TValue>(
 			call,
-			expectedProperty.GetPropertyInfo().Unsafe().Unwrap().Name,
+			expectedProperty.GetPropertyInfo().Unwrap().Name,
 			expectedValues
 		);
 

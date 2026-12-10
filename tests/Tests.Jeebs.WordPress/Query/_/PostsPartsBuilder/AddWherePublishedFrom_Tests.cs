@@ -38,7 +38,7 @@ public class AddWherePublishedFrom_Tests : QueryPartsBuilder_Tests<PostsPartsBui
 		var expectedFrom = from.StartOfDay().ToMySqlString();
 
 		// Act
-		var result = builder.AddWherePublishedFrom(v.Parts, from).Unsafe().Unwrap();
+		var result = builder.AddWherePublishedFrom(v.Parts, from).Unwrap();
 
 		// Assert
 		AssertWhere(v.Parts, result, Post.PublishedOn, Compare.MoreThanOrEqual, expectedFrom);

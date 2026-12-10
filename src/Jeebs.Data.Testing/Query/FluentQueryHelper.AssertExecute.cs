@@ -11,7 +11,7 @@ public static partial class FluentQueryHelper
 {
 	/// <inheritdoc cref="AssertExecute{TEntity, TValue}(ICall, string)"/>
 	public static void AssertExecute<TEntity, TValue>(ICall call, Expression<Func<TEntity, TValue>> expected) =>
-		AssertExecute<TEntity, TValue>(call, expected.GetPropertyInfo().Unsafe().Unwrap().Name);
+		AssertExecute<TEntity, TValue>(call, expected.GetPropertyInfo().Unwrap().Name);
 
 	/// <summary>
 	/// Validate a call to <see cref="Repository.IFluentQuery{TEntity, TId}.ExecuteAsync{TValue}(Expression{Func{TEntity, TValue}})"/>.

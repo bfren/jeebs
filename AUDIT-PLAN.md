@@ -19,7 +19,7 @@ Mark items `[x]` as they land.
 | 16–17 | Fourth audit, 2026-11-11 (v10.0.0-beta.2) | D1–D14 | #647, #648 | yes (D10 won't do) |
 | 18–20 | Fifth audit, 2026-11-21 (v10.0.0-beta.2) | E1–E13 | #654, #655, #656 | yes |
 | 21–22 | Sixth audit, 2026-11-29 (v10.0.0-beta.8) | F1–F9 | #677 | yes |
-| 23–24 | Seventh audit, 2026-12-01 (v10.0.0-beta.8) | G1–G6 | #679 | no |
+| 23–24 | Seventh audit, 2026-12-01 (v10.0.0-beta.8) | G1–G6 | #679, #688 | no |
 
 Released in **v10.0.0-beta.2** (2026-11-10, #645 / #646), the first published v10 pre-release
 (beta.1 was never released), then beta.7 (2026-11-27) and beta.8 (2026-11-29). Beta.2's release
@@ -35,6 +35,13 @@ beta.2's and add only what lands after it.
 ### Won't do
 
 - **Rate limiting on the sign-in route.**
+- **Ending sessions when the password changes** (the seventh audit's G1 fix: a `Version` claim checked
+  in `OnValidatePrincipal`). `Version` changes on every update, so a rehash at sign in or a user
+  editing their own name would sign them out; doing it properly needs a new security stamp column.
+  Not worth it with auth to be replaced by OAuth / OIDC (2026-12-10, #688).
+- **G2 a test per branch of the password change** and **G4 sign in reads the user twice** (breaking,
+  and the second read is what returns the version after a rehash). Dropped for the same reason
+  (2026-12-10, #688).
 - **D7 greedy shortcode regexes in `GenerateExcerpt`.** WordPress shortcodes don't nest or sit
   side by side in our content, so losing the text between two of them is acceptable.
 - **ImageSharp as an image driver.** Six Labors Split License: Apache 2.0 only for open-source use,
@@ -181,7 +188,8 @@ an app or queried a real database, so the other findings come from reading the c
 
 Items G1–G6 (F1–F6 in its report), phases 23–24. Checked against the earlier audits, git history and the code
 on 2026-12-01: nothing in it was fixed by #673, #675 or #677. Must fix: G1. Should fix: G2, G3.
-Nice to have: G4, G5, G6.
+Nice to have: G4, G5, G6. On 2026-12-10 G1 was cut down to the `IsEnabled` checks, and G2 and G4
+were dropped (Won't do above).
 
 Checked and dropped from the report: sign-in rate limiting (Won't do above); the "unused"
 `System.Threading.RateLimiting` reference in `Jeebs.Data.Clients.SqlServer.csproj` (it pins the
@@ -192,40 +200,26 @@ on every request (sample only, size already capped in D14). `ChangeUserPasswordA
 `Ok(false)` for an old version is documented ("whether or not the password was changed"), so it
 is not an item.
 
-## Phase 23 — auth (G1, G2, G4) — #679
+## Phase 23 — auth (G1) — #688
 
-- [ ] **G1 Sessions are never checked against the database** — `src/Jeebs.Mvc.Auth/AuthBuilder.cs:80`,
-  `src/Jeebs.Mvc.Auth/Functions/AuthF/AuthF.CreateCookieAsync.cs:27`, `AuthF.GetPrincipalAsync.cs`
+Cut down on 2026-12-10: auth stays in v10 but is to be replaced by OAuth / OIDC, so only the
+`IsEnabled` checks are done. Ending sessions on a password change, G2 and G4 are in Won't do.
+
+- [x] **G1 A disabled user keeps their session** — `src/Jeebs.Mvc.Auth/AuthBuilder.cs:80`,
+  `src/Jeebs.Auth.Data/AuthDataProvider.cs` (`ChangeUserPasswordAsync`)
   `WithCookie()` sets only the login and denied paths, so the cookie is trusted until it expires: 28
   days idle, and for ever while the user is active (sliding expiration renews it). Disabling a user
-  or changing their password doesn't end their sessions - E2 / E11 fixed this at sign-in only.
-  `ChangeUserPasswordAsync` also skips the `IsEnabled` check `ValidateUserAsync` makes, so a disabled
-  user who is still signed in can change their password.
-  Fix: add the user's `Version` as a claim in `GetPrincipalAsync` (any update - password, enabled -
-  bumps it), and in `WithCookie()` set `opt.Events.OnValidatePrincipal` to re-read the user's version
-  and `IsEnabled` (`IAuthDataProvider` from `context.HttpContext.RequestServices`), calling
-  `RejectPrincipal()` and signing out when either changed or the claim is missing. Add
-  `if (!x.IsEnabled) return UserNotEnabled(...)` to `ChangeUserPasswordAsync`.
-  `GetPrincipalAsync` takes an `AuthUserModel`, which has no `Version` (only `AuthUserEntity` does):
-  add it to the model or read it there. Every versioned update bumps it, including a user editing
-  their own name and the password rehash at sign in (`ValidateUserAsync`), so after a user's own
-  update the cookie must be issued again or they are signed out. `UpdateLastSignInAsync` runs its
-  own SQL and doesn't bump it.
-  **Investigate first:** a query per request may be too much - if so, check only when the ticket is
-  older than a few minutes. JWTs keep relying on `ValidForHours` (1 hour by default) - `JwtHandler`
-  has no database access and the tokens are short-lived.
-  **Breaking:** existing cookies have no version claim, so everyone signs in once more.
-  Test: a principal whose version no longer matches, whose user is disabled, or with no version
-  claim, is rejected; a matching one is kept.
-- [ ] **G2 Password change has one test** — `tests/Tests.Jeebs.Auth.Data/_/AuthDataProvider/ChangeUserPasswordAsync_Tests.cs`
-  Only the empty-password case is tested. Fix: a test per branch - passwords don't match, same as
-  old, wrong current password, old version (`Ok(false)`), disabled user (G1) and success.
-- [ ] **G4 Sign in reads the user twice** — `src/Jeebs.Mvc.Auth/Functions/AuthF/AuthF.ValidateUserAsync.cs:27-29`
-  `auth.ValidateUserAsync` reads the user, then `RetrieveUserAsync` reads it again plus its roles:
-  three reads and a write per sign in where two reads would do. Fix: have validation return the
-  user and load only the roles after it. The user it returns must carry the version after any
-  rehash, or G1 signs them out on their next request. May change `IAuthDataProvider.ValidateUserAsync`'s
-  return type - **breaking** if so. Do after G1.
+  doesn't end their sessions - E2 / E11 fixed this at sign-in only. `ChangeUserPasswordAsync` also
+  skips the `IsEnabled` check `ValidateUserAsync` makes, so a disabled user who is still signed in
+  can change their password.
+  Fix: in `WithCookie()` set `opt.Events.OnValidatePrincipal` to read the user by the ID already in
+  the cookie (`IAuthDataProvider` from `context.HttpContext.RequestServices`), calling
+  `RejectPrincipal()` and signing out when the user is disabled or no longer exists. Add
+  `if (!x.IsEnabled) return UserNotEnabled(...)` to `ChangeUserPasswordAsync`. Not breaking.
+  A read per request may be too much - if so, check only when the ticket is older than a few
+  minutes. JWTs keep relying on `ValidForHours` (1 hour by default).
+  Test: a principal whose user is disabled or missing is rejected, an enabled one is kept;
+  `ChangeUserPasswordAsync` fails for a disabled user.
 
 ## Phase 24 — data clients and small fixes (G3, G5, G6)
 

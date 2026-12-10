@@ -39,7 +39,7 @@ public abstract partial class Db : IDb
 	/// <param name="log">ILog (should be given a context of the implementing class).</param>
 	/// <param name="name">Connection name.</param>
 	protected Db(IDbClient client, IOptions<DbConfig> config, ILog log, string name) :
-		this(client, config.Value.GetConnection(name).Unsafe().Unwrap(), log)
+		this(client, config.Value.GetConnection(name).Unwrap(), log)
 	{ }
 
 	/// <summary>
@@ -74,7 +74,7 @@ public abstract partial class Db : IDb
 		.Map(
 			x => Client.Escape(x, true)
 		)
-		.Unwrap(
+		.UnwrapOrElse(
 			f => throw new InvalidOperationException($"Could not get column from expression: {column}: {f}")
 		);
 

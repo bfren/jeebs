@@ -21,7 +21,7 @@ public sealed class SeqLoggingProvider : ILoggingProvider
 		jeebs.Services.GetServiceConfig(
 			c => c.Seq, name
 		)
-		.IfOk(
+		.Inspect(
 			c => _ = logger.WriteTo.Async(a =>
 				a.Seq(
 					serverUrl: c.Server,

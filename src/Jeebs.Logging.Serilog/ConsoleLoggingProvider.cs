@@ -23,7 +23,7 @@ public sealed class ConsoleLoggingProvider : ILoggingProvider
 		jeebs.Services.GetServiceConfig(
 			c => c.Console, name
 		)
-		.IfOk(
+		.Inspect(
 			c => AddConsoleConfig(logger, c, jeebs.App.Name)
 		)
 		.Map(

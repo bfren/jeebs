@@ -20,7 +20,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var parts = new QueryParts(v.Table);
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Contains($"`{v.Schema}.{v.Name}`", query);
@@ -36,7 +36,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var expected = $"SELECT COUNT(*) FROM `{v.Schema}.{v.Name}`;";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -52,7 +52,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var expected = $"SELECT * FROM `{v.Schema}.{v.Name}`;";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -80,7 +80,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 			$" FROM `{v.Schema}.{v.Name}`;";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -114,7 +114,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 			$" ON `{to0Table.Schema}.{to0Table.Name}`.`{to0Name}` = `{to1Table.Schema}.{to1Table.Name}`.`{to1Name}`;";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -166,7 +166,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 			$" AND `{c1Table.Schema}.{c1Table.Name}`.`{c1Name}` >= @P1;";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -205,7 +205,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var expected = $"SELECT * FROM `{v.Schema}.{v.Name}` WHERE ({w0}) AND ({w1});";
 
 		// Act
-		var (query, param) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, param) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -253,7 +253,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var parts = new QueryParts(v.Table) { Where = where };
 
 		// Act
-		var (_, param) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (_, param) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Collection(param,
@@ -284,7 +284,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var expected = $"SELECT * FROM `{v.Schema}.{v.Name}` ORDER BY RAND();";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -319,7 +319,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 			$" `{sort1Table.Schema}.{sort1Table.Name}`.`{sort1Name}` DESC;";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -336,7 +336,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var expected = $"SELECT * FROM `{v.Schema}.{v.Name}` LIMIT {max};";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -354,7 +354,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var expected = $"SELECT * FROM `{v.Schema}.{v.Name}` LIMIT {skip}, {max};";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -371,7 +371,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var expected = $"SELECT * FROM `{v.Schema}.{v.Name}` LIMIT {skip}, 18446744073709551615;";
 
 		// Act
-		var (query, _) = client.GetQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);
@@ -395,7 +395,7 @@ public class GetQuery_Tests : MySqlDbClient_Setup
 		var expected = $"SELECT COUNT(*) FROM `{v.Schema}.{v.Name}`;";
 
 		// Act
-		var (query, _) = client.GetCountQuery(parts).Unsafe().Unwrap();
+		var (query, _) = client.GetCountQuery(parts).Unwrap();
 
 		// Assert
 		Assert.Equal(expected, query);

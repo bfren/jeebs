@@ -38,7 +38,7 @@ public static partial class StringExtensions
 	/// <param name="key">Encryption Key (must be 32 bytes).</param>
 	/// <returns>Decrypted string, or an empty string if decryption fails.</returns>
 	public static string Decrypt(this string @this, byte[] key) =>
-		Decrypt<string>(@this, key).Unwrap(_ => string.Empty);
+		Decrypt<string>(@this, key).UnwrapOr(string.Empty);
 
 	/// <summary>
 	/// Decrypt a string using the specified key.
@@ -47,5 +47,5 @@ public static partial class StringExtensions
 	/// <param name="key">Encryption Key.</param>
 	/// <returns>Decrypted string, or an empty string if decryption fails.</returns>
 	public static string Decrypt(this string @this, string key) =>
-		Decrypt<string>(@this, key).Unwrap(_ => string.Empty);
+		Decrypt<string>(@this, key).UnwrapOr(string.Empty);
 }

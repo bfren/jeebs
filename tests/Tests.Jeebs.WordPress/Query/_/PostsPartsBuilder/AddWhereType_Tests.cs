@@ -23,7 +23,7 @@ public class AddWhereType_Tests : QueryPartsBuilder_Tests<PostsPartsBuilder, WpP
 		var type = new PostType(Rnd.Str);
 
 		// Act
-		var result = builder.AddWhereType(v.Parts, type).Unsafe().Unwrap();
+		var result = builder.AddWhereType(v.Parts, type).Unwrap();
 
 		// Assert
 		AssertWhere(v.Parts, result, Post.Type, Compare.Equal, type);

@@ -39,7 +39,7 @@ public class AddWhereParentId_Tests : QueryPartsBuilder_Tests<PostsPartsBuilder,
 		var parentId = IdGen.ULongId<WpPostId>();
 
 		// Act
-		var result = builder.AddWhereParentId(v.Parts, parentId).Unsafe().Unwrap();
+		var result = builder.AddWhereParentId(v.Parts, parentId).Unwrap();
 
 		// Assert
 		AssertWhere(v.Parts, result, Post.ParentId, Compare.Equal, parentId.Value);

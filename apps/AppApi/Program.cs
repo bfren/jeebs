@@ -24,8 +24,8 @@ static async Task<IResult> HandleSayHello(
 		.SendAsync(
 			new SayHelloQuery(name)
 		)
-		.UnwrapAsync(
-			fFail: _ => "Nothing to say."
+		.UnwrapOrAsync(
+			"Nothing to say."
 		);
 
 	return Results.Text(text);

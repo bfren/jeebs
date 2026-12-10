@@ -36,7 +36,7 @@ internal static partial class YouTube
 		{
 			// Info is encoded as JSON so deserialise it first
 			var info = match.Groups[2].Value;
-			_ = JsonF.Deserialise<YouTubeParsed>(info).IfOk(youTube =>
+			_ = JsonF.Deserialise<YouTubeParsed>(info).Inspect(youTube =>
 			{
 				// Leave the block alone if the URL is missing or not absolute
 				if (!Uri.TryCreate(youTube.Url, UriKind.Absolute, out var uri))

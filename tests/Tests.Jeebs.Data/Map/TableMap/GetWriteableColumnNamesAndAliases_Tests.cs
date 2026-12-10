@@ -12,7 +12,7 @@ public class GetWriteableColumnNamesAndAliases_Tests
 	{
 		// Arrange
 		var table = new FooUnwriteableTable();
-		var columns = DataF.GetColumns<FooUnwriteableTable, FooUnwriteable>(table).Unsafe().Unwrap();
+		var columns = DataF.GetColumns<FooUnwriteableTable, FooUnwriteable>(table).Unwrap();
 		var map = new TableMap(table, columns, GetColumnNames_Tests.Get().column);
 
 		// Act
@@ -27,7 +27,7 @@ public class GetWriteableColumnNamesAndAliases_Tests
 	{
 		// Arrange
 		var table = new FooTable();
-		var columns = DataF.GetColumns<FooTable, Foo>(table).Unsafe().Unwrap();
+		var columns = DataF.GetColumns<FooTable, Foo>(table).Unwrap();
 		var map = new TableMap(table, columns, GetColumnNames_Tests.Get().column);
 
 		// Act

@@ -21,8 +21,8 @@ public static partial class FluentQueryHelper
 		try
 		{
 			Assert.Equal(
-				expected: JsonF.Serialise(expected).Unsafe().Unwrap(),
-				actual: JsonF.Serialise(actual).Unsafe().Unwrap()
+				expected: JsonF.Serialise(expected).Unwrap(),
+				actual: JsonF.Serialise(actual).Unwrap()
 			);
 		}
 		catch (EqualException ex)

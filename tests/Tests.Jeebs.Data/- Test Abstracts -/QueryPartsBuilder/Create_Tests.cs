@@ -17,7 +17,7 @@ public abstract class Create_Tests<TBuilder, TId, TModel> : QueryPartsBuilder_Te
 		var (builder, v) = Setup();
 
 		// Act
-		var result = builder.Create<TModel>(null, Rnd.UInt64).Unsafe().Unwrap();
+		var result = builder.Create<TModel>(null, Rnd.UInt64).Unwrap();
 
 		// Assert
 		Assert.NotSame(v.Parts, result);
@@ -48,7 +48,7 @@ public abstract class Create_Tests<TBuilder, TId, TModel> : QueryPartsBuilder_Te
 		var (builder, v) = Setup();
 
 		// Act
-		var result = builder.Create<TModel>(maximum, Rnd.UInt64).Unsafe().Unwrap();
+		var result = builder.Create<TModel>(maximum, Rnd.UInt64).Unwrap();
 
 		// Assert
 		Assert.NotSame(v.Parts, result);
@@ -64,7 +64,7 @@ public abstract class Create_Tests<TBuilder, TId, TModel> : QueryPartsBuilder_Te
 		var (builder, v) = Setup();
 
 		// Act
-		var result = builder.Create<TModel>(null, skip).Unsafe().Unwrap();
+		var result = builder.Create<TModel>(null, skip).Unwrap();
 
 		// Assert
 		Assert.NotSame(v.Parts, result);

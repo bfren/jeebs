@@ -23,7 +23,7 @@ public abstract partial class Db
 		R.Wrap(
 			(query, parameters: param ?? new object(), type)
 		)
-		.IfOk(
+		.Inspect(
 			LogQuery<T>
 		)
 		.BindAsync(

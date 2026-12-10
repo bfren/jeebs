@@ -16,7 +16,7 @@ public static partial class FluentQueryHelper
 		Expression<Func<TEntity, TValue>> expectedProperty,
 		SortOrder expectedOrder
 	) =>
-		AssertSort<TEntity, TValue>(call, expectedProperty.GetPropertyInfo().Unsafe().Unwrap().Name, expectedOrder);
+		AssertSort<TEntity, TValue>(call, expectedProperty.GetPropertyInfo().Unwrap().Name, expectedOrder);
 
 	/// <summary>
 	/// Validate a call to <see cref="Repository.IFluentQuery{TEntity, TId}.Sort{TValue}(Expression{Func{TEntity, TValue}}, SortOrder)"/>.
