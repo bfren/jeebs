@@ -27,7 +27,7 @@ public sealed class SlackLoggingProvider : ILoggingProvider
 				a => a.Slack(
 					webhookUrl: c.Webhook,
 					restrictedToMinimumLevel: minimum,
-					formatProvider: F.DefaultCulture
+					formatProvider: F.DisplayCulture
 				)
 			)
 		)

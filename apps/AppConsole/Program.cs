@@ -41,7 +41,7 @@ async Task<Result<int>> one(int input) =>
 	await Task.FromResult(input + 1);
 
 async Task<Result<string>> two(int input) =>
-	await Task.FromResult(input.ToString(F.DefaultCulture));
+	await Task.FromResult(input.ToString(F.DisplayCulture));
 
 async Task<Result<bool>> three(string input) =>
 	await Task.FromResult(input == "3");

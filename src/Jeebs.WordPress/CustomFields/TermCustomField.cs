@@ -83,7 +83,7 @@ public abstract partial class TermCustomField : CustomField<TermCustomField.Term
 	/// <param name="type">Term Custom Field type.</param>
 	/// <param name="value">Term ID value.</param>
 	internal static Result<WpTermId> ParseTermId(Type type, string value) =>
-		M.ParseUInt64(value).Match(
+		M.Parse<ulong>(value).Match(
 			fSome: x => R.Wrap(new WpTermId { Value = x }),
 			fNone: () => InvalidTermId(value)
 				.WithContext(type.Name, nameof(ParseTermId))

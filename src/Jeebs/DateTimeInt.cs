@@ -77,7 +77,7 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 	/// </summary>
 	/// <param name="value">DateTime string value - format yyyymmddHHMM.</param>
 	public DateTimeInt(string? value) =>
-		(Year, Month, Day, Hour, Minute) = Parse(value ?? string.Empty, F.DefaultCulture);
+		(Year, Month, Day, Hour, Minute) = Parse(value ?? string.Empty, F.DisplayCulture);
 
 	/// <summary>
 	/// Construct object from long - will be converted to a 12-digit string with leading zeroes.
@@ -95,7 +95,7 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 			throw new ArgumentException("Too large - cannot be later than the year 9999", nameof(value));
 		}
 
-		(Year, Month, Day, Hour, Minute) = Parse(value.ToString(FormatString, F.DefaultCulture), F.DefaultCulture);
+		(Year, Month, Day, Hour, Minute) = Parse(value.ToString(FormatString, F.DisplayCulture), F.DisplayCulture);
 	}
 
 	/// <summary>
@@ -119,7 +119,7 @@ public readonly partial struct DateTimeInt : IEquatable<DateTimeInt>, IParsable<
 		IsValidDateTime().Valid switch
 		{
 			true =>
-				string.Format(F.DefaultCulture, "{0:0000}{1:00}{2:00}{3:00}{4:00}", Year, Month, Day, Hour, Minute),
+				string.Format(F.DisplayCulture, "{0:0000}{1:00}{2:00}{3:00}{4:00}", Year, Month, Day, Hour, Minute),
 
 			false =>
 				FormatString

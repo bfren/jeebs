@@ -27,7 +27,7 @@ public sealed class SeqLoggingProvider : ILoggingProvider
 					serverUrl: c.Server,
 					apiKey: c.ApiKey,
 					restrictedToMinimumLevel: minimum,
-					formatProvider: F.DefaultCulture
+					formatProvider: F.DisplayCulture
 				)
 			)
 		)

@@ -24,7 +24,7 @@ public sealed record class VerificationConfig : IOptions<VerificationConfig>
 			google switch
 			{
 				string =>
-					string.Format(F.DefaultCulture, "google{0}.html", google),
+					string.Format(F.DisplayCulture, "google{0}.html", google),
 
 				_ =>
 					null

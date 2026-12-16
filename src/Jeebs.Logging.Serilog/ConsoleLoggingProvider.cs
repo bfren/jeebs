@@ -36,7 +36,7 @@ public sealed class ConsoleLoggingProvider : ILoggingProvider
 	internal static void AddConsoleConfig(LoggerConfiguration logger, ConsoleConfig config, string? name = null) =>
 		_ = logger.WriteTo.Console(
 			outputTemplate: GetTemplate(config, name),
-			formatProvider: F.DefaultCulture
+			formatProvider: F.DisplayCulture
 		);
 
 	/// <summary>
