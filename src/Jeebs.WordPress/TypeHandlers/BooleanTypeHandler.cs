@@ -30,13 +30,13 @@ public sealed class BooleanTypeHandler : Dapper.SqlMapper.TypeHandler<bool>
 				b,
 
 			string s =>
-				YesValues.Contains(s.ToLower(F.DefaultCulture)),
+				YesValues.Contains(s.ToLower(F.DisplayCulture)),
 
 			DBNull =>
 				false,
 
 			IConvertible c =>
-				c.ToBoolean(F.DefaultCulture),
+				c.ToBoolean(F.DisplayCulture),
 
 			_ =>
 				false

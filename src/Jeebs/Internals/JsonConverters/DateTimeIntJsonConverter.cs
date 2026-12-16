@@ -24,7 +24,7 @@ internal sealed class DateTimeIntJsonConverter : JsonConverter<DateTimeInt>
 	/// <returns>Parsed DateTimeInt or <see cref="DateTimeInt.MinValue"/>.</returns>
 	public override DateTimeInt Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
 		// parse the yyyymmddHHMM string itself - parsing it as a number drops the leading zero of years before 1000
-		DateTimeInt.TryParse(reader.GetString(), F.DefaultCulture, out var value) switch
+		DateTimeInt.TryParse(reader.GetString(), F.DisplayCulture, out var value) switch
 		{
 			true =>
 				value,

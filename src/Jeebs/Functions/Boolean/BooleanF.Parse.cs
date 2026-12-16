@@ -16,7 +16,7 @@ public static partial class BooleanF
 	public static Maybe<bool> Parse<T>(T value)
 	{
 		// Convert to string
-		var val = value?.ToString()?.ToLower(F.DefaultCulture);
+		var val = value?.ToString()?.ToLower(F.DisplayCulture);
 		if (val is null)
 		{
 			return M.None;
@@ -37,6 +37,6 @@ public static partial class BooleanF
 		}
 
 		// Parse default values
-		return M.ParseBool(val);
+		return M.Parse<bool>(val);
 	}
 }

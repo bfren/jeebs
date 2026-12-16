@@ -45,7 +45,7 @@ public static class ConfigValidator
 		if (errors.Count > 0)
 		{
 			var sb = new StringBuilder();
-			_ = sb.AppendLine(F.DefaultCulture, $"Invalid Jeebs configuration file: {path}.");
+			_ = sb.AppendLine(F.DisplayCulture, $"Invalid Jeebs configuration file: {path}.");
 			foreach (var item in errors)
 			{
 				_ = sb.AppendLine(item.ToString());
@@ -66,7 +66,7 @@ public static class ConfigValidator
 	internal static string ReadSchema(string name)
 	{
 		using var stream = typeof(ConfigValidator).Assembly.GetManifestResourceStream(name)
-			?? throw new InvalidOperationException(string.Create(F.DefaultCulture, $"Embedded resource '{name}' not found."));
+			?? throw new InvalidOperationException(string.Create(F.DisplayCulture, $"Embedded resource '{name}' not found."));
 		using var reader = new StreamReader(stream);
 		return reader.ReadToEnd();
 	}

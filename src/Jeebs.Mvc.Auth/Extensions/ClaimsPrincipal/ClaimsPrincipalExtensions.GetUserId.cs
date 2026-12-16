@@ -16,6 +16,6 @@ public static partial class ClaimsPrincipalExtensions
 	/// <remarks>User ID or None if not logged in.</remarks>
 	public static Maybe<AuthUserId> GetUserId(this ClaimsPrincipal @this) =>
 		@this.GetClaim(CT.UserId)
-			.Bind(M.ParseInt64)
+			.Bind(M.Parse<long>)
 			.Map(AuthUserId.Wrap);
 }

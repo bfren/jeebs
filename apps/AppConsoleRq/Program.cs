@@ -83,7 +83,7 @@ await db.QueryAsync<TestObj>(
 	null
 )
 .AuditAsync(
-	fOk: x => x.Wrap().ToMaybe().Iterate(y => log.Dbg("{Item}", y)),
+	fOk: x => { foreach (var y in x) { log.Dbg("{Item}", y); } },
 	fFail: log.Failure
 );
 

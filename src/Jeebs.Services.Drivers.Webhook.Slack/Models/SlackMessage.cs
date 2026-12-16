@@ -54,7 +54,7 @@ public sealed record class SlackMessage
 		{
 			// Build notification image URL
 			var url = string.Format(
-				F.DefaultCulture,
+				F.DisplayCulture,
 				"https://bfren.dev/img/notifications/{0}",
 				level.ToString().ToLowerInvariant()
 			);

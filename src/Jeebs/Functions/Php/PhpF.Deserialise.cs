@@ -92,7 +92,7 @@ public static partial class PhpF
 			// Get the stored length, which PHP counts in UTF-8 bytes
 			var colon0 = str.IndexOf(':', pointer) + 1;
 			var colon1 = str.IndexOf(':', colon0);
-			var bytes = int.Parse(str[colon0..colon1], F.DefaultCulture);
+			var bytes = int.Parse(str[colon0..colon1], F.DisplayCulture);
 
 			// Walk forward from the opening quote until that many bytes have been read
 			var from = colon1 + 2;
@@ -117,7 +117,7 @@ public static partial class PhpF
 			var colon0 = str.IndexOf(':', pointer) + 1;
 			var colon1 = str.IndexOf(':', colon0);
 			var num = str[colon0..colon1]; // the number of items in the array
-			var len = int.Parse(num, F.DefaultCulture);
+			var len = int.Parse(num, F.DisplayCulture);
 			pointer += 4 + num.Length;
 
 			// Get each key and value, and add them to a hashtable
@@ -125,7 +125,7 @@ public static partial class PhpF
 			for (var i = 0; i < len; i++)
 			{
 				var (key, value) = (PrivateDeserialise(str, ref pointer), PrivateDeserialise(str, ref pointer));
-				M.ParseInt32(key.ToString()).Match(
+				M.Parse<int>(key.ToString()).Match(
 					fNone: () => table.Add(key, value),
 					fSome: x => table.Add(x, value)
 				);

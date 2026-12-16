@@ -37,7 +37,7 @@ internal static partial class Gallery
 			_ = JsonF.Deserialise<GalleryParsed>(info).Inspect(gallery =>
 				content = content.Replace(
 					match.Value,
-					string.Format(F.DefaultCulture, format, Rnd.StringF.Get(10), string.Join(",", gallery.Ids), gallery.Columns)
+					string.Format(F.DisplayCulture, format, Rnd.StringF.Get(10), string.Join(",", gallery.Ids), gallery.Columns)
 				)
 			);
 		}

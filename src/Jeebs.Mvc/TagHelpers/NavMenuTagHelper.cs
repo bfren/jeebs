@@ -86,8 +86,8 @@ public sealed class NavMenuTagHelper(
 		}
 
 		// Setup objects
-		var currentController = ViewContext.ControllerName().ToLower(F.DefaultCulture);
-		var currentAction = ViewContext.ActionName().ToLower(F.DefaultCulture);
+		var currentController = ViewContext.ControllerName().ToLower(F.DisplayCulture);
+		var currentAction = ViewContext.ActionName().ToLower(F.DisplayCulture);
 		var urlHelper = UrlHelperFactory.GetUrlHelper(ViewContext);
 
 		// Build the menu

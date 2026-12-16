@@ -12,5 +12,5 @@ public static partial class DateTimeExtensions
 	/// </summary>
 	/// <param name="this">DateTime object.</param>
 	public static string ToMySqlString(this DateTime @this) =>
-		@this.ToString("yyyy-MM-dd HH:mm:ss", F.DefaultCulture);
+		@this.ToString("yyyy-MM-dd HH:mm:ss", F.DisplayCulture);
 }

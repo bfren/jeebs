@@ -101,7 +101,7 @@ public abstract partial class AttachmentCustomField : CustomField<AttachmentCust
 	/// <param name="type">AttachmentCustomField type.</param>
 	/// <param name="value">Post ID value.</param>
 	internal static Result<WpPostId> ParseAttachmentPostId(Type type, string value) =>
-		M.ParseUInt64(value).Match(
+		M.Parse<ulong>(value).Match(
 			fSome: x => R.Wrap(new WpPostId { Value = x }),
 			fNone: () => InvalidPostId(value)
 				.WithContext(type.Name, nameof(ParseAttachmentPostId))

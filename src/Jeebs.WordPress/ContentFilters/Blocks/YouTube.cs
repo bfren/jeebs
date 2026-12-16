@@ -49,7 +49,7 @@ internal static partial class YouTube
 				{
 					content = content.Replace(
 						match.Value,
-						string.Format(F.DefaultCulture, format, Rnd.StringF.Get(10), WebUtility.HtmlEncode(videoId), WebUtility.HtmlEncode(uri.AbsoluteUri))
+						string.Format(F.DisplayCulture, format, Rnd.StringF.Get(10), WebUtility.HtmlEncode(videoId), WebUtility.HtmlEncode(uri.AbsoluteUri))
 					);
 				}
 			});

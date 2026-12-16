@@ -2,6 +2,7 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -20,7 +21,7 @@ internal sealed class DateTimeJsonConverter : JsonConverter<DateTime>
 	/// <param name="options">JsonSerializerOptions.</param>
 	/// <returns>Parsed DateTime or <see cref="DateTime.MinValue"/>.</returns>
 	public override DateTime Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-		M.ParseDateTime(reader.GetString()).Match(
+		M.ParseDateTime(reader.GetString(), CultureInfo.InvariantCulture).Match(
 			fNone: DateTime.MinValue.ToUniversalTime,
 			fSome: x => new DateTime(x.Ticks, DateTimeKind.Utc)
 		);

@@ -18,6 +18,6 @@ internal static class Vimeo
 		Embed.Parse(content, Embed.EmbedType.Video, Embed.Provider.Vimeo, (id, embed) =>
 		{
 			var url = WebUtility.HtmlEncode(embed.Url);
-			return string.Format(F.DefaultCulture, "<div id=\"{0}\" class=\"hide video-vimeo\" data-url=\"{1}\">{2}</div>", id, url, url);
+			return string.Format(F.DisplayCulture, "<div id=\"{0}\" class=\"hide video-vimeo\" data-url=\"{1}\">{2}</div>", id, url, url);
 		});
 }
