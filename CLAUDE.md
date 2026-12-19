@@ -1,6 +1,8 @@
 # Jeebs v10
 
-.NET 11 libraries (`src/`), their tests (`tests/`) and sample apps (`apps/`), all in `Jeebs (v10).slnx`.
+.NET 11 libraries (`src/`), their tests (`tests/`) and test apps (`apps/`), all in `Jeebs (v10).slnx`.
+The apps are only for testing things out, not samples to copy, and are never deployed: don't report their security as
+a finding (#722).
 Packages are versioned centrally in `Directory.Packages.props`; the release version is in `Version`.
 The config schema comes from the `schemas` submodule (bfren/schemas), embedded by `Jeebs.Config`, so
 clone with `--recursive` or run `git submodule update --init` first - the build fails without it.
