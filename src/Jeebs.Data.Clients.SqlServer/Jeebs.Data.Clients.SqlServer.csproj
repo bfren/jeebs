@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <!-- the packages other than Microsoft.Data.SqlClient are not used directly: it brings in older versions of them,
+         some of them vulnerable, so they are referenced here to get the fixed ones - #590 -->
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Microsoft.Data.SqlClient" />
     <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />

@@ -32,7 +32,9 @@ public static partial class QueryPostsF
 		where TList : IEnumerable<TModel>
 		where TModel : IWithId<WpPostId, ulong>
 	{
-		// Hydrate all custom fields for all posts
+		// Hydrate all custom fields for all posts - one at a time, so an attachment or term field runs its own
+		// queries for every post. Batching them means changing ICustomField to hydrate many posts at once, which
+		// isn't worth it while the query cache is on: revisit if it is turned off or a page is slow - #677
 		foreach (var post in posts)
 		{
 			// Get meta

@@ -24,6 +24,10 @@ public static partial class AuthF
 	)
 	{
 		log.Vrb("Validating credentials for {User}.", model.Email);
+
+		// This reads the user twice, because IAuthDataProvider.ValidateUserAsync only returns whether the password
+		// is correct. Returning the user instead would be a breaking change, and isn't worth it as auth is to be
+		// replaced by OAuth / OIDC - #688
 		return from v in auth.ValidateUserAsync(model.Email, model.Password)
 			   where v
 			   from u in auth.RetrieveUserAsync<AuthUserModel, AuthRoleModel>(model.Email)
