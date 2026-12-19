@@ -11,6 +11,8 @@ public abstract partial class DbClient : IDbClient
 	/// Gets the query (without a terminator) that returns the ID of the row just inserted, e.g. 'SELECT LASTVAL()',
 	/// or an empty string if the database returns it without a query.
 	/// </summary>
+	// abstract, not virtual with an empty default, so a client that forgets it fails to build instead of inserting
+	// rows without returning their IDs - #721
 	protected abstract string InsertedIdQuery { get; }
 
 	/// <inheritdoc/>
