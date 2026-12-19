@@ -85,7 +85,10 @@ public sealed class AuthBuilder
 			opt.LoginPath = new PathString(config.LoginPath ?? "/auth/signin");
 			opt.AccessDeniedPath = new PathString(config.AccessDeniedPath ?? "/auth/denied");
 
-			// Reject previously valid and logged in users who are now deleted or disabled
+			// Reject previously valid and logged in users who are now deleted or disabled.
+			// A password change doesn't end the user's other sessions: Version can't be used to detect one, as it
+			// changes on every update (e.g. a rehash or a new name), so it would need a security stamp column.
+			// That isn't worth adding, as auth is to be replaced by OAuth / OIDC - #688
 			opt.Events.OnValidatePrincipal = async ctx =>
 			{
 				// Get current user ID (if set)

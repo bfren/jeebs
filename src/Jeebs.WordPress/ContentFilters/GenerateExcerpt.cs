@@ -69,6 +69,8 @@ public sealed partial class GenerateExcerpt : ContentFilter
 			return content;
 		});
 
+	// The shortcode patterns are greedy, so any text between two shortcodes is lost too. That is acceptable
+	// because shortcodes don't nest or sit side by side in the content this is used for - #647
 	[GeneratedRegex("\\[(\\w+) *(.*)\\](.*)(\\[\\/(\\1)\\])", RegexOptions.Singleline)]
 	private static partial Regex SquareBrackets1Regex();
 

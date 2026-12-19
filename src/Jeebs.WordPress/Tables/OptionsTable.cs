@@ -30,6 +30,9 @@ public sealed record class OptionsTable : Table
 	public string Value =>
 		"option_value";
 
+	// autoload is not mapped: nothing here needs it, and since WordPress 6.6 it has five values, so it can't
+	// be read as a boolean - #677
+
 	/// <summary>
 	/// Create object.
 	/// </summary>

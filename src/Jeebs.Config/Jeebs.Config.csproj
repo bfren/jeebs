@@ -8,6 +8,8 @@
     <EmbeddedResource Include="../../schemas/jeebs/application/config/2026-11.json" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
+    <!-- NJsonSchema is MIT: Newtonsoft.Json.Schema is AGPL, and JsonSchema.Net 9 has a maintenance fee. It can't
+         resolve refs into nested definitions, so keep the schema's definitions at the top level - #641 -->
     <PackageReference Include="NJsonSchema" />
   </ItemGroup>
 </Project>

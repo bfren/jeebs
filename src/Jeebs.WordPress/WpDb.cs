@@ -88,7 +88,8 @@ public sealed class WpDb<TC, TCm, TL, TO, TP, TPm, TT, TTm, TTr, TTt, TU, TUm> :
 		_ = Map<TU>.To(Schema.Users);
 		_ = Map<TUm>.To(Schema.UsersMeta);
 
-		// Add type handlers
+		// Add type handlers - without resetting them first, because Dapper's handlers are global and that would
+		// delete the ones other databases in the app have added - #647
 		client.TypeMap(m =>
 		{
 			if (!m.HasTypeHandler<WpPostId>())
