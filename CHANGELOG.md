@@ -2,7 +2,7 @@
 
 All notable changes to Jeebs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfren/jeebs/releases).
+For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfren/jeebs/releases). For the breaking changes since v9, see [Upgrading from v9](#upgrading-from-v9).
 
 ## [Unreleased]
 
@@ -17,6 +17,79 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 - Disabling or deleting a user now ends their cookie sessions. `WithCookie()` reads the user on each signed-in request, and signs them out if they are disabled or can't be read, which includes a failed database query. Before, the cookie was trusted until it expired. Nothing is checked if the cookie has no user ID, or no `IAuthDataProvider` is registered (#688).
 - `ChangeUserPasswordAsync` fails for a disabled user, as `ValidateUserAsync` does. Before, a disabled user who was still signed in could change their password (#688).
+
+## Upgrading from v9
+
+The breaking changes between v9 and v10 so far, whichever prerelease they arrived in.
+
+### Platform and dependencies
+
+- Jeebs targets .NET 11, so install the .NET 11 SDK and retarget your apps to `net11.0` (#653).
+- Wrap is updated from 1.4.2 to 3.0.0-rc.2, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713).
+- Constructors on the abstract types `AuthRoleModel`, `AuthUserModel<TRole>` and `RqliteDb` are now `protected`. Derived classes are unaffected (#667).
+
+### Data
+
+- Units of work are async only: `StartWork()`, `Commit()`, `Rollback()` and `IDisposable` are gone, and `StartWorkAsync()` is no longer on `IDb`. Use `db.DoWorkAsync(unitOfWork => ...)`, which commits if the work returns Ok and rolls back if it fails or throws, where v9 committed even after a failure (#604, #634).
+- `CommitAsync` returns `Result<bool>`: Ok again on a repeat commit, and a failure after a rollback (#604, #634).
+- Queries in a unit of work take the `IUnitOfWork` instead of an `IDbTransaction`, e.g. `repo.CreateAsync(entity, unitOfWork)`, and `IAdapter` methods take the connection as well as the transaction. Only a write begins the transaction, so reads before one run without it (#634).
+- Custom `DbClient` subclasses must implement `RandomSort` and `GetLimitAndOffset(ulong? maximum, ulong skip, bool sorted)` (#606).
+- `SortOrderExtensions.ToOperator` has moved to the `Jeebs.Data` namespace (#606).
+- Fluent queries with an empty `WhereId` or `WhereIn` list match no rows, instead of ignoring the list. `CountAsync` fails, as `QueryAsync` does, on query errors or with no WHERE (#634).
+- CRUD queries bind the ID as `@Id` instead of writing it into the SQL, so Dapper apps that update or delete need the ID type handlers (`AddIdTypeHandlers`), as reading already did. `IDbClient.GetRetrieveQuery`, `GetUpdateQuery` and `GetDeleteQuery` no longer take an `id` (#634).
+- `IDbClient.GetQuery<TEntity, TModel>((string, Compare, dynamic)[])`, `DataF.ConvertPredicatesToColumns` and `Jeebs.Data.Db.LogQuery` are removed. `Data.Common` databases keep their own `LogQuery` (#634, #656).
+- SQLite and Rqlite count queries use `COUNT(*)`, and SQL Server paging without a sort adds `ORDER BY (SELECT NULL)` (#606).
+- `RqliteDb.StartWork()` is renamed `Connect()`, as it only creates a client (#636). Its `ExecuteAsync` returns `false` when no rows change, which includes DDL such as `CREATE TABLE` (#610).
+- `MySqlDbClient` constructors (data and auth) take an `ILoggerFactory`, which DI supplies in Jeebs apps. The `Jeebs.Logging.Serilog.MySql` package is gone: MySqlConnector logs through the app's `ILoggerFactory`, at warnings only unless `jeebs:logging:overrides` sets `"MySqlConnector"` to another level (#613).
+- `DapperAdapter` has four constructors: `()`, `(ICacheService)`, `(ITypeMapper)` and `(ITypeMapper, ICacheService?)`. DI uses the Dapper type mapper and no cache for whichever is not registered (#654, #667).
+
+### Query cache
+
+- `QueryCacheSeconds` set to a whole number of minutes now caches, where it was silently off. Cache keys include a hash of the connection string and the result type, so existing distributed cache entries are not reused (#654, #662).
+- `AddDataQueryCache()` now caches PostgreSQL queries, and no longer caches anything from the Auth database client, even when it is also the main `IDbClient` (#655).
+
+### Auth and security
+
+- Auth emails are stored and looked up trimmed and lower case. On PostgreSQL and SQLite, lowercase existing emails before upgrading, or those users can't sign in: the [beta.7 release notes](https://github.com/bfren/jeebs/releases/tag/v10.0.0-beta.7) have the SQL and what to check (#655).
+- String-key `Locked` boxes made with v9 can't be opened, because the key is derived with Argon2. Byte-key boxes are unaffected (#608).
+- New password hashes use Argon2 Interactive. Old ones still verify, and are rehashed at the next sign-in (#608).
+- `AuthController.SignOut` is POST-only with an anti-forgery token, so sign-out links must become forms. A failed sign-in shows the form again with an error alert, keeping the email (#637).
+- Failed sign-ins log the reason at Warning and the attempt at Information, where both were Error (#655).
+
+### Web
+
+- `MvcApp`, `ApiApp` and `RazorApp` now get request logging, site verification, the exception handler, status-code pages and HSTS, which they silently lacked. Production errors in MVC and Razor apps go to `/Error` (the `ErrorController`), and error views are sent with their real status code instead of 200 (#624).
+- `MvcController.Process` is removed, as it blocked a thread on failure. Use `ProcessAsync`, which has a new `(Result<T>, Func<T, IActionResult>)` overload (#632).
+- `Menu.LoadUri` returns `ValueTask<string>` and has no `StringBuilder` parameter (#610).
+
+### Config and logging
+
+- `azure:dataProtection` is removed from the config schema, as nothing used it, and `azure` allows no unknown keys, so delete that section from `jeebsconfig.json`. `DataProtectionConfig` and `AzureConfig.Verification` are gone (#656).
+- `AzureConfig.Redirections` is renamed `KeyVault`, and binds from `azure:keyVault` (#673).
+- `jeebsconfig.json` is validated with NJsonSchema (MIT) instead of Newtonsoft.Json.Schema (AGPL). It accepts the same files, but the text of `ConfigSchemaValidationFailedException` is worded differently (#641).
+- `SerilogLogger.ConsoleMessagePrefix` is gone. With `addPrefix`, the app name appears in console output only, not in the message stored by Seq, files or database sinks (#628).
+- Query parameter values are no longer logged, either in adapter errors or in the Verbose query log (#655, #656).
+
+### Images and webhooks
+
+- `ImageFormat.Bmp`, `Gif` and `Ico` are removed, as Skia can't write them. The rest are renumbered `Unsupported = 0` (new), `Jpeg = 1` and `Png = 2` (were 3 and 4), so convert any format stored or sent as a number (#648, #653).
+- `IImageDriver.FromStream` returns `Result<IImageWrapper>`. It and `FromFile` fail with "Not a valid image." instead of throwing (#648).
+- `IImageWrapper` is `IDisposable`, so dispose each wrapper, including the one `ApplyMask` returns (#648).
+- The Skia driver now brings the Linux native library. Publish with a runtime identifier (e.g. `-r linux-x64`), as a publish without one copies SkiaSharp's native libraries for every platform, about 470 MB (#648).
+- `IWebhookMessage.Fields` and `UnknownMessageLevelException` are removed, as nothing used them (#656).
+
+### WordPress
+
+- `AddWordPressInstance(...).Using<TWp, TWpConfig>()` no longer registers `IDbClient`, `IAdapter`, `ITypeMapper` or `ICacheService` for the whole app: each instance gets its own cached MySQL client. Apps that relied on those must register them with `AddData<TDb, TDbClient, TAdapter>()` (#654).
+- `WpDb` registers `BooleanTypeHandler`, so `IsApproved` and `Visible` read correctly: text is true only for `1`, `y`, `yes` or `true`. Dapper's handlers are global, so it applies to every database in the app, where real booleans and numbers read as before (#677).
+- `AuthorIsSubscribed` (a plugin's column) and `IsAutoloaded` are removed from the comment and option entities and tables (#677).
+
+### Functions
+
+- `ThreadF.FireAndForget(Action)` is removed. Use `FireAndForget(Func<Task>)`, or the overload with `onError` (#610).
+- `string.ToASCII()` is renamed `ToHtmlEntities()`, and encodes every character instead of turning non-ASCII into `?` (#626).
+- `ReplaceNonLetter()` with no argument also removes digits and underscores, which changes `ToPascalCase` and `ToCamelCase` for input that has them (#673).
+- `JsonF` reads a `DateTime` with the invariant culture, so a date written with slashes is read month first. ISO 8601 dates are read as before (#713).
 
 [Unreleased]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.10...HEAD
 [10.0.0-beta.10]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.9...v10.0.0-beta.10
