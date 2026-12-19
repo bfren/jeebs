@@ -24,6 +24,9 @@ public interface IDb : Data.IDb
 	/// Run <paramref name="work"/> in a new Unit of Work, and commit it if <paramref name="work"/> succeeds.
 	/// If it fails or throws, nothing is committed: the Unit of Work rolls back when it is disposed.
 	/// </summary>
+	/// <remarks>
+	/// The transaction is only begun by the first write, so read-only work runs without one.
+	/// </remarks>
 	/// <typeparam name="T">Return value type.</typeparam>
 	/// <param name="work">Queries to run - pass the Unit of Work to each one.</param>
 	/// <returns>The result of <paramref name="work"/>, or a failure if the commit fails.</returns>

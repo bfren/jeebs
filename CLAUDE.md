@@ -30,11 +30,9 @@ The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](http
   message (`R.Fail(e)`) and messages built at run time.
 - Data clients share one query builder in `src/Jeebs.Data/DbClient.CustomQueries.cs`; each client
   overrides only what differs (`RandomSort`, `GetLimitAndOffset`, `QueryTerminator`).
-- `Data.Common` databases are async only, and go through `db.DoWorkAsync(unitOfWork => ...)` (the
-  overloads without a unit of work use it too; Rqlite has its own client and is not affected). It commits when the work returns Ok and rolls back when it
-  fails or throws; queries inside it take `unitOfWork`, not a transaction. The transaction is lazy:
-  only a write begins it, and a read joins it only once begun, so read-only work has no transaction.
-  Committing again after a successful commit returns Ok; committing after a rollback fails.
+- `Data.Common` databases are async only, and go through `db.DoWorkAsync(unitOfWork => ...)`. Queries inside
+  it take `unitOfWork`, not a transaction. Rqlite has its own client and is not affected. The XML docs on
+  `IDb.DoWorkAsync` and `IUnitOfWork` say when the transaction begins, commits and rolls back.
 - Logging for a database driver lives in its own `src/Jeebs.Logging.Serilog.<Driver>` project as an
   `ILoggingConnector`, switched on by referencing that package (see `.PostgreSql`, `.Sqlite`).
   The exception is MySQL, whose logger has to be set on its `MySqlDataSource` in `MySqlDbClient`.

@@ -21,6 +21,10 @@ public interface IUnitOfWork : IAsyncDisposable
 	/// Gets the database transaction for this unit of work - it is only begun the first time it is used,
 	/// so work that never writes has no transaction to commit or roll back.
 	/// </summary>
+	/// <remarks>
+	/// The first write begins the transaction. A read joins it only once a write has begun it, and otherwise
+	/// runs without one.
+	/// </remarks>
 	LazyAsync<DbTransaction> Transaction { get; }
 
 	/// <summary>
