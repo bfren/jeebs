@@ -9,6 +9,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 ### Changed
 
 - **Breaking:** custom `DbClient` subclasses must implement `InsertedIdQuery`, the query that returns the ID of the row just inserted. The create, retrieve, update and delete queries now have shared defaults, so a subclass only needs to override the ones that differ (#721).
+- **Breaking:** `VersionF.GetJeebsVersionAsync()` is replaced by the property `VersionF.JeebsVersion`, which reads the version from the assembly. The method returned it with a newline on the end (#717).
 
 ## [10.0.0-beta.10] - 2026-12-16
 
@@ -90,6 +91,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 
 ### Functions
 
+- `VersionF.GetJeebsVersionAsync()` is replaced by the property `VersionF.JeebsVersion`, which reads the version from the assembly (#717).
 - `ThreadF.FireAndForget(Action)` is removed. Use `FireAndForget(Func<Task>)`, or the overload with `onError` (#610).
 - `string.ToASCII()` is renamed `ToHtmlEntities()`, and encodes every character instead of turning non-ASCII into `?` (#626).
 - `ReplaceNonLetter()` with no argument also removes digits and underscores, which changes `ToPascalCase` and `ToCamelCase` for input that has them (#673).
