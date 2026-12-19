@@ -6,6 +6,10 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** custom `DbClient` subclasses must implement `InsertedIdQuery`, the query that returns the ID of the row just inserted. The create, retrieve, update and delete queries now have shared defaults, so a subclass only needs to override the ones that differ (#721).
+
 ## [10.0.0-beta.10] - 2026-12-16
 
 ### Changed
@@ -33,7 +37,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - Units of work are async only: `StartWork()`, `Commit()`, `Rollback()` and `IDisposable` are gone, and `StartWorkAsync()` is no longer on `IDb`. Use `db.DoWorkAsync(unitOfWork => ...)`, which commits if the work returns Ok and rolls back if it fails or throws, where v9 committed even after a failure (#604, #634).
 - `CommitAsync` returns `Result<bool>`: Ok again on a repeat commit, and a failure after a rollback (#604, #634).
 - Queries in a unit of work take the `IUnitOfWork` instead of an `IDbTransaction`, e.g. `repo.CreateAsync(entity, unitOfWork)`, and `IAdapter` methods take the connection as well as the transaction. Only a write begins the transaction, so reads before one run without it (#634).
-- Custom `DbClient` subclasses must implement `RandomSort` and `GetLimitAndOffset(ulong? maximum, ulong skip, bool sorted)` (#606).
+- Custom `DbClient` subclasses must implement `RandomSort`, `GetLimitAndOffset(ulong? maximum, ulong skip, bool sorted)` and `InsertedIdQuery` (#606, #721).
 - `SortOrderExtensions.ToOperator` has moved to the `Jeebs.Data` namespace (#606).
 - Fluent queries with an empty `WhereId` or `WhereIn` list match no rows, instead of ignoring the list. `CountAsync` fails, as `QueryAsync` does, on query errors or with no WHERE (#634).
 - CRUD queries bind the ID as `@Id` instead of writing it into the SQL, so Dapper apps that update or delete need the ID type handlers (`AddIdTypeHandlers`), as reading already did. `IDbClient.GetRetrieveQuery`, `GetUpdateQuery` and `GetDeleteQuery` no longer take an `id` (#634).

@@ -30,8 +30,9 @@ The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](http
   `return MessageFailed(e);`. The level is Error whenever an exception is passed, so the attribute needs no level.
   `R.Fail` is only for an exception with no fixed
   message (`R.Fail(e)`) and messages built at run time.
-- Data clients share one query builder in `src/Jeebs.Data/DbClient.CustomQueries.cs`; each client
-  overrides only what differs (`RandomSort`, `GetLimitAndOffset`, `QueryTerminator`).
+- Data clients share one query builder in `src/Jeebs.Data/DbClient.CustomQueries.cs`, and one set of create,
+  retrieve, update and delete queries in `DbClient.StandardQueries.cs`. Each client overrides only what differs
+  (`RandomSort`, `GetLimitAndOffset`, `QueryTerminator`, `InsertedIdQuery`).
 - `Data.Common` databases are async only, and go through `db.DoWorkAsync(unitOfWork => ...)`. Queries inside
   it take `unitOfWork`, not a transaction. Rqlite has its own client and is not affected. The XML docs on
   `IDb.DoWorkAsync` and `IUnitOfWork` say when the transaction begins, commits and rolls back.
