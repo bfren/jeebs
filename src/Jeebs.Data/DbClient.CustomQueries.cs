@@ -18,7 +18,7 @@ public abstract partial class DbClient : IDbClient
 	protected abstract string RandomSort { get; }
 
 	/// <summary>
-	/// Gets the text appended to the end of every custom query.
+	/// Gets the text appended to the end of every query, except a create query that also returns the ID.
 	/// </summary>
 	protected virtual string QueryTerminator =>
 		";";
