@@ -1,6 +1,8 @@
 # Jeebs v10
 
-.NET 11 libraries (`src/`), their tests (`tests/`) and sample apps (`apps/`), all in `Jeebs (v10).slnx`.
+.NET 11 libraries (`src/`), their tests (`tests/`) and test apps (`apps/`), all in `Jeebs (v10).slnx`.
+The apps are only for testing things out, not samples to copy, and are never deployed: don't report their security as
+a finding (#722).
 Packages are versioned centrally in `Directory.Packages.props`; the release version is in `Version`.
 The config schema comes from the `schemas` submodule (bfren/schemas), embedded by `Jeebs.Config`, so
 clone with `--recursive` or run `git submodule update --init` first - the build fails without it.
@@ -28,8 +30,9 @@ The shared bfren .NET rules come from the `dotnet` plugin in [bfren/dotnet](http
   `return MessageFailed(e);`. The level is Error whenever an exception is passed, so the attribute needs no level.
   `R.Fail` is only for an exception with no fixed
   message (`R.Fail(e)`) and messages built at run time.
-- Data clients share one query builder in `src/Jeebs.Data/DbClient.CustomQueries.cs`; each client
-  overrides only what differs (`RandomSort`, `GetLimitAndOffset`, `QueryTerminator`).
+- Data clients share one query builder in `src/Jeebs.Data/DbClient.CustomQueries.cs`, and one set of create,
+  retrieve, update and delete queries in `DbClient.StandardQueries.cs`. Each client overrides only what differs
+  (`RandomSort`, `GetLimitAndOffset`, `QueryTerminator`, `InsertedIdQuery`).
 - `Data.Common` databases are async only, and go through `db.DoWorkAsync(unitOfWork => ...)`. Queries inside
   it take `unitOfWork`, not a transaction. Rqlite has its own client and is not affected. The XML docs on
   `IDb.DoWorkAsync` and `IUnitOfWork` say when the transaction begins, commits and rolls back.
