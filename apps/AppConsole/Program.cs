@@ -22,7 +22,7 @@ var jeebs = app.Services.GetRequiredService<IOptions<JeebsConfig>>().Value;
 log.Dbg("Services loaded");
 log.Dbg("Project {Name}", jeebs.App.Name);
 
-log.Dbg("Version: {0}", await VersionF.GetJeebsVersionAsync());
+log.Dbg("Version: {0}", VersionF.JeebsVersion);
 
 log.Err("Test error");
 log.Err(new InvalidOperationException("Test"), "Something went badly wrong {here}", "just now");

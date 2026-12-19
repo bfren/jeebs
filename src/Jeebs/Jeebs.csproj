@@ -6,7 +6,4 @@
   <ItemGroup>
     <PackageReference Include="Rnd" PrivateAssets="All" />
   </ItemGroup>
-  <ItemGroup Label="Embed Version">
-    <EmbeddedResource Include="$(VersionPath)" />
-  </ItemGroup>
 </Project>
