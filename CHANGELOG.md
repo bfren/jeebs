@@ -6,10 +6,14 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ## [Unreleased]
 
+## [10.0.0-beta.11] - 2026-12-23
+
 ### Changed
 
 - **Breaking:** custom `DbClient` subclasses must implement `InsertedIdQuery`, the query that returns the ID of the row just inserted. The create, retrieve, update and delete queries now have shared defaults, so a subclass only needs to override the ones that differ (#721).
 - **Breaking:** `VersionF.GetJeebsVersionAsync()` is replaced by the property `VersionF.JeebsVersion`, which reads the version from the assembly. The method returned it with a newline on the end (#717).
+- **Breaking:** updated to [Wrap 3.0.0-rc.4](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.4) (with Wrap.Id.Dapper and Wrap.Testing), from 3.0.0-rc.2. If your own code uses Wrap directly, see also the [3.0.0-rc.3 release](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.3), which removes the `Wrap.Mvc` package (#730).
+- Updated to [Rnd 11.0.3](https://github.com/bfren/rnd/releases/tag/v11.0.3), from 11.0.2 (#730).
 
 ## [10.0.0-beta.10] - 2026-12-16
 
@@ -30,7 +34,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 ### Platform and dependencies
 
 - Jeebs targets .NET 11, so install the .NET 11 SDK and retarget your apps to `net11.0` (#653).
-- Wrap is updated from 1.4.2 to 3.0.0-rc.2, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713).
+- Wrap is updated from 1.4.2 to 3.0.0-rc.4, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730).
 - Constructors on the abstract types `AuthRoleModel`, `AuthUserModel<TRole>` and `RqliteDb` are now `protected`. Derived classes are unaffected (#667).
 
 ### Data
@@ -97,5 +101,6 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - `ReplaceNonLetter()` with no argument also removes digits and underscores, which changes `ToPascalCase` and `ToCamelCase` for input that has them (#673).
 - `JsonF` reads a `DateTime` with the invariant culture, so a date written with slashes is read month first. ISO 8601 dates are read as before (#713).
 
-[Unreleased]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.10...HEAD
+[Unreleased]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.11...HEAD
+[10.0.0-beta.11]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.10...v10.0.0-beta.11
 [10.0.0-beta.10]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.9...v10.0.0-beta.10
