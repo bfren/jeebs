@@ -5,6 +5,7 @@ using Jeebs.Collections;
 using Jeebs.Data.Query.QueryOptions_Tests;
 using Jeebs.Functions;
 using Jeebs.WordPress.Entities.Ids;
+using Jeebs.WordPress.Enums;
 
 namespace Jeebs.WordPress.Query.PostsMetaOptions_Tests;
 
@@ -99,6 +100,54 @@ public class ToParts_Tests : ToParts_Tests<PostsMetaOptions, IQueryPostsMetaPart
 
 		// Assert
 		builder.Received().AddWhereKey(Qp, key);
+	}
+
+	[Fact]
+	public void Status_Not_Set_Calls_Builder_AddWhereStatus_With_Publish()
+	{
+		// Arrange
+		var (options, builder) = Setup();
+
+		// Act
+		options.ToParts<TestModel>();
+
+		// Assert
+		builder.Received().AddWhereStatus(Qp, PostStatus.Publish);
+	}
+
+	[Fact]
+	public void Status_Some_Calls_Builder_AddWhereStatus()
+	{
+		// Arrange
+		var (options, builder) = Setup();
+		var status = PostStatus.Pending;
+		var opt = options with
+		{
+			Status = status
+		};
+
+		// Act
+		opt.ToParts<TestModel>();
+
+		// Assert
+		builder.Received().AddWhereStatus(Qp, status);
+	}
+
+	[Fact]
+	public void Status_None_Does_Not_Call_Builder_AddWhereStatus()
+	{
+		// Arrange
+		var (options, builder) = Setup();
+		var opt = options with
+		{
+			Status = M.None
+		};
+
+		// Act
+		opt.ToParts<TestModel>();
+
+		// Assert
+		builder.DidNotReceiveWithAnyArgs().AddWhereStatus(Qp, PostStatus.Publish);
 	}
 
 	[Fact]

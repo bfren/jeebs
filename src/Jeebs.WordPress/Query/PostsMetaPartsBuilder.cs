@@ -69,6 +69,20 @@ public sealed class PostsMetaPartsBuilder : PartsBuilder<WpPostMetaId>, IQueryPo
 	}
 
 	/// <inheritdoc/>
+	public Result<QueryParts> AddWhereStatus(QueryParts parts, PostStatus status)
+	{
+		var statusParameter = $"@{GetParameterPrefix(parts)}status";
+
+		return AddWhereCustom(
+			parts,
+			$"EXISTS (SELECT 1 FROM {__(T.Posts)} " +
+			$"WHERE {__(T.Posts, p => p.Id)} = {__(T.PostsMeta, pm => pm.PostId)} " +
+			$"AND {__(T.Posts, p => p.Status)} = {statusParameter})",
+			new QueryParametersDictionary { { statusParameter, status } }
+		);
+	}
+
+	/// <inheritdoc/>
 	public Result<QueryParts> AddWhereNotProtected(QueryParts parts) =>
 		// LIKE, because MySQL ignores trailing spaces with =, so a password of only spaces would count as empty - #759
 		AddWhereCustom(

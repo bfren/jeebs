@@ -38,6 +38,12 @@ public sealed record class PostsMetaOptions : Options.PostsMetaOptions
 				: R.Wrap(x)
 		)
 		.Bind(
+			x => Status.Match(
+				fNone: () => R.Wrap(x),
+				fSome: s => Builder.AddWhereStatus(x, s)
+			)
+		)
+		.Bind(
 			x => IncludeProtected
 				? R.Wrap(x)
 				: Builder.AddWhereNotProtected(x)

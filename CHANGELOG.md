@@ -27,9 +27,11 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** on a site that uses cookies, `WithJwt()` no longer makes a plain `[Authorize]` accept only tokens, which locked out users signed in with a cookie. If an action needs a token, use `[Authorize(Policy = "Token")]`, or it will accept cookies instead (#760).
 - **Breaking:** `PostsAsync` and `PreviousAndNextPostsAsync` leave out WordPress posts protected with a password, where they were returned with their content. To get them, set `IncludeProtected`, and add a `Password` property to your model (not to your `WpPostEntity` type) to tell which they are. If you implement `IQueryPostsOptions` or `IQueryPostsPartsBuilder` yourself, add the new members (#759).
 - **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password, and of their revisions. To get them, set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
+- **Breaking:** `PostsMetaAsync` returns only the custom fields of published WordPress posts, where it included drafts, private posts and posts in the bin. For another status, set `Status`: use `PostStatus.Inherit` for attachments, or `M.None` for any status. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#783).
 
 ### Fixed
 
+- WordPress queries that filter by status or type work when another database, such as `AuthDb`, is created before the WordPress one, where they failed (#783).
 - `[Authorize(Roles = "Admin")]` works with the `jwt` scheme, where it always answered 401. A valid token for a user without the role now gets 403 (#744).
 - `Jeebs.Auth.Data.Clients.Sqlite` works: it can create users, sign them in and save when they last signed in. Run `MigrateToLatest` to update your tables, which clears any last sign-in times saved by v8 (#743).
 - `AuthRoleEntity` can be read, updated and deleted on MySQL, PostgreSQL and SQLite, whose role table had no `role_version` column. Run `MigrateToLatest` to add it. If you added the column yourself, drop it first, or the migration fails (#749).

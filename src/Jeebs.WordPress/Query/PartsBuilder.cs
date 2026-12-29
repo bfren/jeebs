@@ -2,6 +2,7 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System;
+using System.Globalization;
 using System.Linq.Expressions;
 using Jeebs.Data.Common;
 using Jeebs.Data.Functions;
@@ -94,6 +95,14 @@ public abstract class PartsBuilder<TId> : QueryPartsBuilder<TId>
 		$"EXISTS (SELECT 1 FROM {__(T.Posts)} AS `parent` " +
 		$"WHERE `parent`.`{T.Posts.Id}` = {__(T.Posts, p => p.ParentId)} " +
 		$"AND `parent`.`{T.Posts.Password}` NOT LIKE '')";
+
+	/// <summary>
+	/// Return a prefix for the parameter names of the next custom filter, as a query fails if two filters share a
+	/// name, and these methods can be called more than once (#758).
+	/// </summary>
+	/// <param name="parts">QueryParts.</param>
+	private protected static string GetParameterPrefix(QueryParts parts) =>
+		string.Create(CultureInfo.InvariantCulture, $"f{parts.WhereCustom.Count}_");
 
 	#region Testing
 
