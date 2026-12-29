@@ -37,6 +37,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - The query cache no longer returns rows fetched with different values in Dapper parameters or dates. Queries using Dapper's `DynamicParameters`, or a `Jsonb`, `DbString` or table-valued parameter, are no longer cached, and dates that differ by less than a second are cached separately (#755).
 - Dates read from the query cache are the same as those read from the database, where they lost fractions of a second and could shift by the server's UTC offset (#755).
 - WordPress posts with a `TermList` are cached, where the query ran again every time. The model needs a parameterless constructor and an empty list as its default value, as in the README (#755).
+- A failed `Where` or `Sort` no longer breaks the fluent query it was called on, only the query it returns. If your app ignores the returned query and runs the original, it won't see the error any more, so use the returned one (#766).
 
 ## [10.0.0-beta.12] - 2026-12-29
 
