@@ -30,7 +30,10 @@ public class AddWhereNotProtected_Tests : QueryPartsBuilder_Tests<PostsMetaParts
 		Assert.Equal(
 			$"NOT EXISTS (SELECT 1 FROM `{p}` " +
 			$"WHERE `{p}`.`ID` = `{pm}`.`post_id` " +
-			$"AND `{p}`.`post_password` NOT LIKE '')",
+			$"AND (`{p}`.`post_password` NOT LIKE '' " +
+			$"OR (`{p}`.`post_type` = 'revision' AND EXISTS (SELECT 1 FROM `{p}` AS `parent` " +
+			$"WHERE `parent`.`ID` = `{p}`.`post_parent` " +
+			"AND `parent`.`post_password` NOT LIKE ''))))",
 			clause
 		);
 		Assert.Empty(parameters);
