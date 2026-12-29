@@ -35,7 +35,7 @@ public sealed record class PostsOptions : Options.PostsOptions
 		.Bind(
 			x => IncludeProtected
 				? R.Wrap(x)
-				: Builder.AddWhereNotProtected(x)
+				: Builder.AddWhereNotProtected(x, Type)
 		)
 		.Bind(
 			x => !string.IsNullOrEmpty(SearchText)

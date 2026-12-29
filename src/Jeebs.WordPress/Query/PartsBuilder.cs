@@ -86,6 +86,15 @@ public abstract class PartsBuilder<TId> : QueryPartsBuilder<TId>
 			fFail: f => throw new EscapeColumnException(f)
 		);
 
+	/// <summary>
+	/// Return a clause that checks if the parent of a post is protected with a password. A revision has no password of
+	/// its own, but holds a copy of its parent's content and can hold a copy of its meta (#759, #782).
+	/// </summary>
+	private protected string ParentIsProtected() =>
+		$"EXISTS (SELECT 1 FROM {__(T.Posts)} AS `parent` " +
+		$"WHERE `parent`.`{T.Posts.Id}` = {__(T.Posts, p => p.ParentId)} " +
+		$"AND `parent`.`{T.Posts.Password}` NOT LIKE '')";
+
 	#region Testing
 
 	internal string EscapeTest<TTable>(TTable table)

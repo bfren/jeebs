@@ -50,9 +50,16 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 		AddWhere(parts, T.Posts, p => p.Status, Compare.Equal, status);
 
 	/// <inheritdoc/>
-	public Result<QueryParts> AddWhereNotProtected(QueryParts parts) =>
+	public Result<QueryParts> AddWhereNotProtected(QueryParts parts, PostType type) =>
 		// LIKE, because MySQL ignores trailing spaces with =, so a password of only spaces would count as empty - #759
-		AddWhere(parts, T.Posts, p => p.Password, Compare.Like, string.Empty);
+		AddWhere(
+			parts, T.Posts, p => p.Password, Compare.Like, string.Empty
+		)
+		.Bind(
+			x => type == PostType.Revision
+				? AddWhereCustom(x, $"NOT {ParentIsProtected()}", new QueryParametersDictionary())
+				: R.Wrap(x)
+		);
 
 	/// <inheritdoc/>
 	public Result<QueryParts> AddWhereSearch(QueryParts parts, SearchPostField fields, Compare cmp, string? text)
