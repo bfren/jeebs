@@ -34,16 +34,6 @@ public abstract partial class Db
 		.BindAsync(
 			// a read joins the transaction only if a write has already begun it
 			async x => await Client.Adapter.QuerySingleAsync<T>(unitOfWork.Connection, unitOfWork.Transaction.Initialised ? await unitOfWork.Transaction : null, x.query, x.parameters, x.type)
-		)
-		.BindAsync(
-			x => x switch
-			{
-				T =>
-					R.Wrap(x),
-
-				_ =>
-					ItemNotFoundOrMultiple(query)
-			}
 		);
 
 	#endregion
@@ -82,7 +72,4 @@ public abstract partial class Db
 		);
 
 	#endregion
-
-	[Failure("Item not found or multiple items returned for query '{Query}'.")]
-	private static partial Failure ItemNotFoundOrMultiple(string query);
 }

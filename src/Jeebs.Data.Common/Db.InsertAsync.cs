@@ -28,18 +28,5 @@ public abstract partial class Db
 		)
 		.BindAsync(
 			async x => await Client.Adapter.ExecuteAsync<T>(unitOfWork.Connection, await unitOfWork.Transaction, x.query, x.parameters, x.type)
-		)
-		.BindAsync(
-			x => x switch
-			{
-				T =>
-					R.Wrap(x),
-
-				_ =>
-					ExecutionReturnedNull(query)
-			}
 		);
-
-	[Failure("Execution returned null value for query '{Query}'.")]
-	private static partial Failure ExecutionReturnedNull(string query);
 }

@@ -66,19 +66,10 @@ public sealed partial class DapperAdapter : IAdapter
 
 	/// <inheritdoc/>
 	public Task<Result<T>> ExecuteAsync<T>(IDbConnection connection, IDbTransaction transaction, string query, object? param, CommandType type) =>
-		R.TryAsync(
-			() => connection.ExecuteScalarAsync<T>(query, param, transaction, commandType: type),
+		R.TryAsync<T>(
+			// Dapper returns T?, but the ! is safe: Wrap turns a null value into a failure (#771)
+			() => connection.ExecuteScalarAsync<T>(query, param, transaction, commandType: type)!,
 			ex => Fail(nameof(ExecuteAsync), ex, query)
-		)
-		.BindAsync(
-			x => x switch
-			{
-				T =>
-					R.Wrap(x),
-
-				_ =>
-					ExecutionReturnedNull(query)
-			}
 		);
 
 	/// <inheritdoc/>
@@ -156,9 +147,6 @@ public sealed partial class DapperAdapter : IAdapter
 		// parameters are left out because they can hold secrets (e.g. password hashes)
 		ErrorExecutingQuery(query, exception)
 			.WithContext(nameof(DapperAdapter), function);
-
-	[Failure("Execution returned null value for query '{Query}'.")]
-	private static partial Failure ExecutionReturnedNull(string query);
 
 	[Failure("Error executing query '{Query}'.")]
 	private static partial Failure ErrorExecutingQuery(string query, Exception e);
