@@ -11,6 +11,9 @@ namespace Jeebs.Auth.Data;
 /// <summary>
 /// Auth User Repository.
 /// </summary>
+/// <remarks>
+/// Deleting a user also deletes its user/role relationships, in the same unit of work.
+/// </remarks>
 public interface IAuthUserRepository : IRepository<AuthUserEntity, AuthUserId>
 {
 	/// <inheritdoc cref="CreateAsync(string, string, string?)"/>
