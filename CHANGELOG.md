@@ -6,6 +6,11 @@ For 9.4.6 and earlier, see the [GitHub releases](https://github.com/bfren/jeebs/
 
 ## [Unreleased]
 
+### Fixed
+
+- `DateTimeInt` accepts the 29th, 30th and 31st of a month, where it treated them as invalid and wrote them as `000000000000`. Values already saved as zeros can't be recovered (#779).
+- `DateTimeInt` values that are all zeros, the wrong length or before the year 1000 can be read from JSON, where they stopped the whole object from loading. Zeros and values of the wrong length are read as `DateTimeInt.MinValue` (#779).
+
 ## [9.4.7] - 2026-12-29
 
 ### Changed
