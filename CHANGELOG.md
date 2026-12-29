@@ -29,6 +29,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** `PostsAsync` and `PreviousAndNextPostsAsync` leave out WordPress posts protected with a password, where they were returned with their content. To get them, set `IncludeProtected`, and add a `Password` property to your model (not to your `WpPostEntity` type) to tell which they are. If you implement `IQueryPostsOptions` or `IQueryPostsPartsBuilder` yourself, add the new members (#759).
 - **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password, and of their revisions. To get them, set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
 - **Breaking:** `PostsMetaAsync` returns only the custom fields of published WordPress posts, where it included drafts, private posts and posts in the bin. For another status, set `Status`: use `PostStatus.Inherit` for attachments, or `M.None` for any status. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#783).
+- **Breaking:** `MathsF` is removed, as nothing used it and it returned wrong numbers: `Factorial` was wrong above 20, and `Combinations` and `Permutations` used it. If your app uses it, write your own with `BigInteger` (#762).
 
 ### Fixed
 
@@ -52,6 +53,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - `VCalendar` marks `CREATED`, `LAST-MODIFIED` and `DTSTAMP` as UTC, as iCalendar requires. A `LastModified` with no time zone is treated as UTC (#757).
 - `DateTime.ToSortableString()` writes a date with no time zone as it is, where it shifted by the server's UTC offset. If your app passes local times with no time zone, set their `Kind` to `Local` to have them converted to UTC (#773).
 - The address of a webhook, which is a secret, is no longer logged by .NET's `HttpClient` when a message is sent. Messages now use their own HTTP client, so if your app sets up the default one, such as with a proxy, do the same for `ServicesConfig.WebhookHttpClient`. If your app doesn't use `Jeebs.Apps`, register the client yourself, as in the [README](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Webhook) (#756).
+- Two `ImmutableList`s with the same items have the same hash code, so a `HashSet` keeps only one and a dictionary lookup finds it (#762).
 
 ## [10.0.0-beta.12] - 2026-12-29
 
@@ -158,6 +160,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 ### Functions
 
 - `VersionF.GetJeebsVersionAsync()` is replaced by the property `VersionF.JeebsVersion`, which reads the version from the assembly (#717).
+- `MathsF` is removed, as nothing used it and it returned wrong numbers for larger values. If your app uses it, write your own with `BigInteger` (#762).
 - `ThreadF.FireAndForget(Action)` is removed. Use `FireAndForget(Func<Task>)`, or the overload with `onError` (#610).
 - `string.ToASCII()` is renamed `ToHtmlEntities()`, and encodes every character instead of turning non-ASCII into `?` (#626).
 - `ReplaceNonLetter()` with no argument also removes digits and underscores, which changes `ToPascalCase` and `ToCamelCase` for input that has them (#673).
