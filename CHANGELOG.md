@@ -21,6 +21,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 - `Jeebs.Auth.Data.Clients.Sqlite` works: it can create users, sign them in and save when they last signed in. Run `MigrateToLatest` to update your tables, which clears any last sign-in times saved by v8 (#743).
 - `AuthRoleEntity` can be read, updated and deleted on MySQL, PostgreSQL and SQLite, whose role table had no `role_version` column. Run `MigrateToLatest` to add it. If you added the column yourself, drop it first, or the migration fails (#749).
+- Deleting a role or user with `AuthRoleRepository` or `AuthUserRepository` also deletes the `user_role` rows that link to it, so a new role or user given the same ID can't pick them up. Rows left behind by earlier deletes are not removed (#752).
 - `VCalendar` writes the end date of an all-day event, so one lasting several days shows in full, and no longer writes a time zone for it, which iCalendar does not allow. `EventModel.End` is the last day of the event, so if your app sets it to the day after, change it (#745).
 - Saving an image as `ImageFormat.Unsupported` with the Stb driver throws `ArgumentOutOfRangeException`, instead of writing an empty file (#745).
 - The message shown when an MVC app has no error view includes the name of the missing view (#745).
