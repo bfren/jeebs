@@ -24,6 +24,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** a query fails if two filters use the same parameter name, where they shared one value and returned the wrong rows. Names that differ only by case or an `@`, `:` or `?` prefix count as the same, and `P0`, `P1` and so on are used by the other filters. Give each parameter in a custom `Where` its own name, even if the values match (#758).
 - **Breaking:** a fluent query fails if the lambda in `Where`, `WhereIn`, `WhereNotIn` or `Sort` isn't a plain property, such as `x => x.Author.ToLower()`, where the filter or sort was ignored. `GetPropertyInfo` returns `None` for `x => !x.Active` and `x => x.Child.Name`, where it returned `Active` and `Name`, so they no longer use the wrong column (#758).
 - **Breaking:** a null value in the parameters of a custom `Where` is sent to the database as `NULL`, where it was left out. The values in `IQueryParametersDictionary` are now `object?` (#758).
+- **Breaking:** on a site that uses cookies, `WithJwt()` no longer makes a plain `[Authorize]` accept only tokens, which locked out users signed in with a cookie. If an action needs a token, use `[Authorize(Policy = "Token")]`, or it will accept cookies instead (#760).
 
 ### Fixed
 
@@ -38,6 +39,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - Dates read from the query cache are the same as those read from the database, where they lost fractions of a second and could shift by the server's UTC offset (#755).
 - WordPress posts with a `TermList` are cached, where the query ran again every time. The model needs a parameterless constructor and an empty list as its default value, as in the README (#755).
 - A failed `Where` or `Sort` no longer breaks the fluent query it was called on, only the query it returns. If your app ignores the returned query and runs the original, it won't see the error any more, so use the returned one (#766).
+- A user who is given or loses super permission is signed out of their cookie at their next request, where they kept the old permission while the cookie lasted. If your app adds the `IsSuper` claim itself for a user who isn't super in the database, they will be signed out every time, so use your own claim instead (#760).
 
 ## [10.0.0-beta.12] - 2026-12-29
 
