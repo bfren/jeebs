@@ -5,11 +5,11 @@ using Jeebs.Auth;
 using Jeebs.Auth.Data;
 using Jeebs.Auth.Data.Entities;
 using Jeebs.Auth.Data.Ids;
+using Jeebs.Auth.Jwt;
 using Jeebs.Config.Web.Auth;
 using Jeebs.Config.Web.Auth.Jwt;
 using Jeebs.Data.Common;
 using Jeebs.Mvc.Auth.Exceptions;
-using Jeebs.Mvc.Auth.Jwt;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -133,13 +133,12 @@ public sealed class AuthBuilder
 
 		// Add services
 		_ = services.AddScoped<IAuthJwtProvider, AuthJwtProvider>();
-		_ = services.AddSingleton<IAuthorizationHandler, JwtHandler>();
 
 		// Add authorisation policy
 		_ = services.AddAuthorization(opt =>
 		{
 			var policy = new AuthorizationPolicyBuilder(JwtBearerDefaults.AuthenticationScheme)
-				.AddRequirements(new JwtRequirement())
+				.RequireAuthenticatedUser()
 				.Build();
 
 			opt.AddPolicy("Token", policy);
@@ -148,8 +147,8 @@ public sealed class AuthBuilder
 			opt.InvokeHandlersAfterFailure = false;
 		});
 
-		// Add bearer token
-		_ = builder.AddJwtBearer();
+		// Add bearer token - without these settings no token is valid, so role checks always answer 401 - #744
+		_ = builder.AddJwtBearer(opt => opt.TokenValidationParameters = config.Jwt.GetTokenValidationParameters());
 
 		// Return builder
 		return this;

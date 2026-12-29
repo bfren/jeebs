@@ -41,12 +41,14 @@ public sealed record class JwtConfig : IOptions<JwtConfig>
 	public int ValidForHours { get; init; } = 1;
 
 	/// <summary>
-	/// Gets whether the configuration is valid.
+	/// Gets whether the signing key, issuer and audience are set, and the encrypting key is not empty
+	/// (<see langword="null"/> is valid, as it is optional).
 	/// </summary>
 	public bool IsValid =>
 		!string.IsNullOrEmpty(SigningKey)
 		&& !string.IsNullOrEmpty(Issuer)
-		&& !string.IsNullOrEmpty(Audience);
+		&& !string.IsNullOrEmpty(Audience)
+		&& EncryptingKey is not "";
 
 	/// <inheritdoc/>
 	JwtConfig IOptions<JwtConfig>.Value =>

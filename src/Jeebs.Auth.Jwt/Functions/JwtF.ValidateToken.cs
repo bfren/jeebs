@@ -21,25 +21,11 @@ public static partial class JwtF
 	{
 		try
 		{
-			// Create validation parameters
-			var parameters = new TokenValidationParameters
-			{
-				RequireExpirationTime = true,
-				ValidIssuer = config.Issuer,
-				ValidAudience = config.Audience ?? config.Issuer,
-				IssuerSigningKey = config.GetSigningKey()
-			};
-
-			if (config.GetEncryptingKey() is Some<SecurityKey>(var k))
-			{
-				parameters.TokenDecryptionKey = k;
-			}
-
 			// Create handler to validate token
 			var handler = new JwtSecurityTokenHandler();
 
 			// Validate token and return principal
-			return handler.ValidateToken(token.Value, parameters, out var validatedToken);
+			return handler.ValidateToken(token.Value, config.GetTokenValidationParameters(), out _);
 		}
 		catch (SecurityTokenNotYetValidException)
 		{
