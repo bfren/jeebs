@@ -60,4 +60,38 @@ public class WhereNotIn_Tests : FluentQuery_Tests
 			y => Assert.Equal(v1, y)
 		);
 	}
+
+	[Fact]
+	public async Task Selector_Is_Not_A_Property__Adds_Error__Query_Fails()
+	{
+		// Arrange
+		var (query, _) = Setup();
+
+		// Act
+		var result = query.Where(nameof(TestEntity.Foo), Compare.Equal, Rnd.Str).WhereNotIn(x => x.Foo + "-", [Rnd.Str]);
+		var run = await result.QueryAsync<TestEntity>();
+
+		// Assert
+		var fluent = Assert.IsType<FluentQuery<TestEntity, TestId>>(result);
+		var single = Assert.Single(fluent.Errors);
+		Assert.Equal("Unable to get PropertyInfo for alias selector.", single.Message);
+		run.AssertFailure();
+	}
+
+	[Fact]
+	public async Task Selector_Is_Not_A_Property_And_No_Values__Adds_Error__Query_Fails()
+	{
+		// Arrange
+		var (query, _) = Setup();
+
+		// Act
+		var result = query.Where(nameof(TestEntity.Foo), Compare.Equal, Rnd.Str).WhereNotIn(x => x.Foo + "-", []);
+		var run = await result.QueryAsync<TestEntity>();
+
+		// Assert
+		var fluent = Assert.IsType<FluentQuery<TestEntity, TestId>>(result);
+		var single = Assert.Single(fluent.Errors);
+		Assert.Equal("Unable to get PropertyInfo for alias selector.", single.Message);
+		run.AssertFailure();
+	}
 }
