@@ -31,6 +31,9 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** `PostsMetaAsync` returns only the custom fields of published WordPress posts, where it included drafts, private posts and posts in the bin. For another status, set `Status`: use `PostStatus.Inherit` for attachments, or `M.None` for any status. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#783).
 - **Breaking:** `MathsF` is removed, as nothing used it and it returned wrong numbers: `Factorial` was wrong above 20, and `Combinations` and `Permutations` used it. If your app uses it, write your own with `BigInteger` (#762).
 - **Breaking:** an `ImmutableList` no longer equals a `PagedList`, a `ColumnList` or your own record that inherits from it, even with the same items, where the answer depended on which list came first. To compare only the items, use `SequenceEqual` (#788).
+- **Breaking:** `CompareExtensions.ToOperator` has moved from each `Jeebs.Data.Clients.*` namespace to `Jeebs.Data`, so add `using Jeebs.Data;` where you call it. The SQLite client writes `=` where it wrote `==`, which means the same (#763).
+- `GetOperator`, `GetParamRef` and `JoinList` have a default in `DbClient`, so a custom client only needs to override them if its database differs (#763).
+- **Breaking:** `Jeebs.Data.Common.Adapter`, `EntityNotMappedException` and `UnableToConnectToDatabaseException` are removed, as nothing used them. If your adapter inherits from `Adapter`, implement `IAdapter` instead (#763).
 
 ### Fixed
 
@@ -107,6 +110,8 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - Queries in a unit of work take the `IUnitOfWork` instead of an `IDbTransaction`, e.g. `repo.CreateAsync(entity, unitOfWork)`, and `IAdapter` methods take the connection as well as the transaction. Only a write begins the transaction, so reads before one run without it (#634).
 - Custom `DbClient` subclasses must implement `RandomSort`, `GetLimitAndOffset(ulong? maximum, ulong skip, bool sorted)` and `InsertedIdQuery` (#606, #721).
 - `SortOrderExtensions.ToOperator` has moved to the `Jeebs.Data` namespace (#606).
+- `CompareExtensions.ToOperator` has moved to the `Jeebs.Data` namespace (#763).
+- `Jeebs.Data.Common.Adapter`, `EntityNotMappedException` and `UnableToConnectToDatabaseException` are removed, as nothing used them. If your adapter inherits from `Adapter`, implement `IAdapter` instead (#763).
 - Fluent queries with an empty `WhereId` or `WhereIn` list match no rows, instead of ignoring the list. `CountAsync` fails, as `QueryAsync` does, on query errors or with no WHERE (#634).
 - CRUD queries bind the ID as `@Id` instead of writing it into the SQL, so Dapper apps that update or delete need the ID type handlers (`AddIdTypeHandlers`), as reading already did. `IDbClient.GetRetrieveQuery`, `GetUpdateQuery` and `GetDeleteQuery` no longer take an `id` (#634).
 - A Dapper query fails if an ID column holds a value that isn't an ID, such as the text `abc`, which used to be read as the default ID. Check any ID column stored as text or bytes before upgrading (#737).

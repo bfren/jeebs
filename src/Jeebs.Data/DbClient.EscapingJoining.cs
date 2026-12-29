@@ -37,11 +37,24 @@ public abstract partial class DbClient : IDbClient
 	public abstract string Escape(string obj);
 
 	/// <inheritdoc/>
-	public abstract string GetOperator(Compare cmp);
+	public virtual string GetOperator(Compare cmp) =>
+		cmp.ToOperator();
 
 	/// <inheritdoc/>
-	public abstract string GetParamRef(string paramName);
+	public virtual string GetParamRef(string paramName) =>
+		$"@{paramName}";
 
 	/// <inheritdoc/>
-	public abstract string JoinList(List<string> objects, bool wrap);
+	public virtual string JoinList(List<string> objects, bool wrap)
+	{
+		var list = string.Join(", ", objects);
+		return wrap switch
+		{
+			true =>
+				$"({list})",
+
+			false =>
+				list
+		};
+	}
 }

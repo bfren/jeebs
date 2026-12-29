@@ -4,7 +4,7 @@
 using Jeebs.Data.Common.Exceptions;
 using Jeebs.Data.Enums;
 
-namespace Jeebs.Data.Clients.PostgreSql.CompareExtensions_Tests;
+namespace Jeebs.Data.CompareExtensions_Tests;
 
 public class ToOperator_Tests
 {
@@ -123,6 +123,32 @@ public class ToOperator_Tests
 
 		// Assert
 		Assert.Equal("NOT IN", result);
+	}
+
+	[Fact]
+	public void Is_Returns_Is()
+	{
+		// Arrange
+		var value = Compare.Is;
+
+		// Act
+		var result = value.ToOperator();
+
+		// Assert
+		Assert.Equal("IS", result);
+	}
+
+	[Fact]
+	public void IsNot_Returns_Is_Not()
+	{
+		// Arrange
+		var value = Compare.IsNot;
+
+		// Act
+		var result = value.ToOperator();
+
+		// Assert
+		Assert.Equal("IS NOT", result);
 	}
 
 	[Theory]
