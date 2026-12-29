@@ -2,11 +2,15 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System.Data.Common;
+using Dapper;
 using Jeebs.Config.Db;
 using Jeebs.Config.WordPress;
+using Jeebs.Data.Common;
 using Jeebs.Data.Map;
 using Jeebs.Logging;
 using Jeebs.WordPress.Entities;
+using Jeebs.WordPress.Entities.Ids;
+using Jeebs.WordPress.Enums;
 using Jeebs.WordPress.Tables;
 using Microsoft.Extensions.Options;
 
@@ -14,11 +18,9 @@ namespace Jeebs.WordPress.WpDb_Tests;
 
 public class Constructor_Tests
 {
-	[Fact]
-	public void Maps_Entities_To_Correct_Tables()
+	private static (IDbClient, IOptions<DbConfig>, IOptions<WpConfig>, ILog) Setup()
 	{
-		// Arrange
-		var client = Substitute.For<Data.Common.IDbClient>();
+		var client = Substitute.For<IDbClient>();
 
 		var connection = Substitute.ForPartsOf<DbConnection>();
 		client.GetConnection(Arg.Any<string>()).Returns(connection);
@@ -42,6 +44,15 @@ public class Constructor_Tests
 			Db = name,
 			TablePrefix = Rnd.Str
 		});
+
+		return (client, dbConfig, wpConfig, log);
+	}
+
+	[Fact]
+	public void Maps_Entities_To_Correct_Tables()
+	{
+		// Arrange
+		var (client, dbConfig, wpConfig, log) = Setup();
 
 		// Act
 		_ = new WpDb<Comment, CommentMeta, Link, Opt, Post, PostMeta, Term, TermMeta,
@@ -83,6 +94,23 @@ public class Constructor_Tests
 
 		var s11 = EntityMapper.Instance.GetTableMapFor<UserMeta>().AssertOk();
 		Assert.IsType<UsersMetaTable>(s11.Table);
+	}
+
+	[Fact]
+	public void Adds_Enumerated_Type_Handlers_If_Another_Database_Has_Added_The_Id_Handlers()
+	{
+		// Arrange - AuthDb adds a handler for every ID type, but not for PostStatus, which queries need - #783
+		var (client, dbConfig, wpConfig, log) = Setup();
+		var mapper = Substitute.For<ITypeMapper>();
+		mapper.HasTypeHandler<WpPostId>().Returns(true);
+		client.TypeMap(Arg.Do<Action<ITypeMapper>>(x => x(mapper)));
+
+		// Act
+		_ = new WpDb<Comment, CommentMeta, Link, Opt, Post, PostMeta, Term, TermMeta,
+			TermRelationship, TermTaxonomy, User, UserMeta>(client, dbConfig, wpConfig, log);
+
+		// Assert
+		Assert.True(SqlMapper.HasTypeHandler(typeof(PostStatus)));
 	}
 
 	public sealed record class Comment : WpCommentEntity { }
