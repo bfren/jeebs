@@ -69,12 +69,16 @@ public sealed class PostsMetaPartsBuilder : PartsBuilder<WpPostMetaId>, IQueryPo
 
 	/// <inheritdoc/>
 	public Result<QueryParts> AddWhereNotProtected(QueryParts parts) =>
+		// Check the parent of a revision, because a revision has no password but can hold a copy of the meta - #782
 		// LIKE, because MySQL ignores trailing spaces with =, so a password of only spaces would count as empty - #759
 		AddWhereCustom(
 			parts,
 			$"NOT EXISTS (SELECT 1 FROM {__(T.Posts)} " +
 			$"WHERE {__(T.Posts, p => p.Id)} = {__(T.PostsMeta, pm => pm.PostId)} " +
-			$"AND {__(T.Posts, p => p.Password)} NOT LIKE '')",
+			$"AND ({__(T.Posts, p => p.Password)} NOT LIKE '' " +
+			$"OR ({__(T.Posts, p => p.Type)} = 'revision' AND EXISTS (SELECT 1 FROM {__(T.Posts)} AS `parent` " +
+			$"WHERE `parent`.`{T.Posts.Id}` = {__(T.Posts, p => p.ParentId)} " +
+			$"AND `parent`.`{T.Posts.Password}` NOT LIKE ''))))",
 			new QueryParametersDictionary()
 		);
 }
