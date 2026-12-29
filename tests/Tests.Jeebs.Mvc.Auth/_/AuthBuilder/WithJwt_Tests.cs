@@ -201,4 +201,20 @@ public class WithJwt_Tests
 		// Assert
 		Assert.Equal(StatusCodes.Status401Unauthorized, result.Response.StatusCode);
 	}
+
+	[Fact]
+	public void Empty_Encrypting_Key__Throws_InvalidJwtConfigurationException()
+	{
+		// Arrange
+		var config = GetConfig() with { EncryptingKey = string.Empty };
+
+		// Act
+		var result = Record.Exception(() =>
+			new AuthBuilder(new ServiceCollection(), new() { Enabled = true, Scheme = AuthScheme.Jwt, Jwt = config })
+		);
+
+		// Assert
+		// If the app started, every request would fail, as the key can't be used - #744
+		_ = Assert.IsType<InvalidJwtConfigurationException>(result);
+	}
 }
