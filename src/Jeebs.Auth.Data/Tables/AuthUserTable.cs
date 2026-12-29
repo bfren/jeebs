@@ -63,6 +63,9 @@ public sealed record class AuthUserTable() : Table(AuthDb.Schema, TableName)
 		"user_is_enabled";
 
 	/// <inheritdoc cref="AuthUserEntity.LastSignedIn"/>
+	// only UpdateLastSignInAsync writes this, so saving a user can't overwrite a newer sign in, or store a date that
+	// SQLite can't read back - #743
+	[Computed]
 	public string LastSignedIn =>
 		"user_last_signed_in";
 

@@ -18,10 +18,11 @@ public sealed class SqliteDbClient : Jeebs.Data.Clients.Sqlite.SqliteDbClient, I
 	public SqliteDbClient(IAdapter adapter) : base(adapter) { }
 
 	/// <inheritdoc/>
+	// the Z marks the time as UTC - without it, it is read back as local time
 	public string GetUpdateUserLastSignInQuery() =>
 		$@"
 			UPDATE ""{AuthDb.Schema}.{AuthUserTable.TableName}""
-			SET ""{new AuthUserTable().LastSignedIn}"" = datetime(""now"")
+			SET ""{new AuthUserTable().LastSignedIn}"" = strftime('%Y-%m-%d %H:%M:%SZ', 'now')
 			WHERE ""{new AuthUserTable().Id}"" = @id
 			RETURNING *;
 		";
