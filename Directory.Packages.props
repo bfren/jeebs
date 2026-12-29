@@ -59,6 +59,8 @@
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
     <PackageVersion Include="System.Text.Json" Version="10.0.2" />
     <PackageVersion Include="System.Threading.RateLimiting" Version="11.0.1" />
+    <PackageVersion Include="Testcontainers.MySql" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
     <PackageVersion Include="Wrap" Version="3.0.0-rc.7" />
     <PackageVersion Include="Wrap.Id.Dapper" Version="3.0.0-rc.7" />
     <PackageVersion Include="Wrap.Testing" Version="3.0.0-rc.7" />

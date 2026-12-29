@@ -148,6 +148,12 @@
     </Project>
   </Folder>
   <Folder Name="/tests/.Auth/.Clients/">
+    <Project Path="tests/Tests.Jeebs.Auth.Data.Clients.MySql/Tests.Jeebs.Auth.Data.Clients.MySql.csproj">
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+    <Project Path="tests/Tests.Jeebs.Auth.Data.Clients.PostgreSql/Tests.Jeebs.Auth.Data.Clients.PostgreSql.csproj">
+      <Build Solution="Release|*" Project="false" />
+    </Project>
     <Project Path="tests/Tests.Jeebs.Auth.Data.Clients.Sqlite/Tests.Jeebs.Auth.Data.Clients.Sqlite.csproj">
       <Build Solution="Release|*" Project="false" />
     </Project>
