@@ -4,11 +4,10 @@
 using Jeebs.Auth.Data.Entities;
 using Jeebs.Auth.Data.Ids;
 using Jeebs.Auth.Data.Models;
-using Jeebs.Testing.Databases;
 
-namespace Jeebs.Auth.Data.Clients.PostgreSql.PostgreSqlDbClient_Tests;
+namespace Jeebs.Auth.Data.AuthDbClient_Tests;
 
-public class MigrateToLatest_Tests(PostgreSqlServer server) : PostgreSqlDbClient_Setup(server)
+public class MigrateToLatest_Tests(DbServer server) : DbClient_Setup(server)
 {
 	[Fact]
 	public async Task Creates_Tables_That_Queries_Use__User_With_Role_Can_Sign_In()

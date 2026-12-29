@@ -5,12 +5,10 @@ using Jeebs.Auth.Data.Entities;
 using Jeebs.Auth.Data.Ids;
 using Jeebs.Auth.Data.Tables;
 using Jeebs.Data.Enums;
-using Jeebs.Testing.Databases;
 
-namespace Jeebs.Auth.Data.Clients.PostgreSql.AuthUserRepository_Tests;
+namespace Jeebs.Auth.Data.AuthUserRepository_Tests;
 
-public class DeleteAsync_Tests(PostgreSqlServer server) :
-	PostgreSqlDbClient_Tests.PostgreSqlDbClient_Setup(server)
+public class DeleteAsync_Tests(DbServer server) : DbClient_Setup(server)
 {
 	private static async Task<AuthUserEntity> CreateUserAsync(AuthDataProvider auth)
 	{

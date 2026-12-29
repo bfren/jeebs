@@ -5,12 +5,10 @@ using Jeebs.Auth.Data.Entities;
 using Jeebs.Auth.Data.Ids;
 using Jeebs.Auth.Data.Tables;
 using Jeebs.Data.Enums;
-using Jeebs.Testing.Databases;
 
-namespace Jeebs.Auth.Data.Clients.MySql.AuthRoleRepository_Tests;
+namespace Jeebs.Auth.Data.AuthRoleRepository_Tests;
 
-public class DeleteAsync_Tests(MySqlServer server) :
-	MySqlDbClient_Tests.MySqlDbClient_Setup(server)
+public class DeleteAsync_Tests(DbServer server) : DbClient_Setup(server)
 {
 	private static async Task<AuthUserId> CreateUserAsync(AuthDataProvider auth) =>
 		(await auth.User.CreateAsync($"{Rnd.Str}@example.com", Rnd.Str)).Unwrap();
