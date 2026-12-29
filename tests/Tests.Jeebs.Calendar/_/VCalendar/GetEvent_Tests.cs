@@ -19,9 +19,9 @@ public class GetEvent_Tests
 		var expected = new StringBuilder()
 			.AppendLine("BEGIN:VEVENT")
 			.AppendLine($"UID:{uid}")
-			.AppendLine($"CREATED:{VCalendar.Format(lastModified)}")
-			.AppendLine($"LAST-MODIFIED:{VCalendar.Format(lastModified)}")
-			.AppendLine($"DTSTAMP:{VCalendar.Format(lastModified)}")
+			.AppendLine($"CREATED:{VCalendar.Format(lastModified)}Z")
+			.AppendLine($"LAST-MODIFIED:{VCalendar.Format(lastModified)}Z")
+			.AppendLine($"DTSTAMP:{VCalendar.Format(lastModified)}Z")
 			.AppendLine($"SUMMARY:{e.Summary}")
 			.AppendLine($"DESCRIPTION:{e.Description}")
 			.AppendLine($"LOCATION:{e.Location}")
@@ -53,9 +53,9 @@ public class GetEvent_Tests
 		var expected = new StringBuilder()
 			.AppendLine("BEGIN:VEVENT")
 			.AppendLine($"UID:{uid}")
-			.AppendLine($"CREATED:{VCalendar.Format(lastModified)}")
-			.AppendLine($"LAST-MODIFIED:{VCalendar.Format(lastModified)}")
-			.AppendLine($"DTSTAMP:{VCalendar.Format(lastModified)}")
+			.AppendLine($"CREATED:{VCalendar.Format(lastModified)}Z")
+			.AppendLine($"LAST-MODIFIED:{VCalendar.Format(lastModified)}Z")
+			.AppendLine($"DTSTAMP:{VCalendar.Format(lastModified)}Z")
 			.AppendLine($"SUMMARY:{e.Summary}")
 			.AppendLine($"DESCRIPTION:{e.Description}")
 			.AppendLine($"LOCATION:{e.Location}")
@@ -84,6 +84,29 @@ public class GetEvent_Tests
 
 		// Assert
 		Assert.Contains("\r\nDTSTART;VALUE=DATE:20270130\r\nDTEND;VALUE=DATE:20270131\r\n", result);
+	}
+
+	// RFC 5545 requires these three to be in UTC. The date is in summer, so on a computer set to UK time this fails if
+	// a date with no time zone is treated as local, or a local one isn't converted - #757
+	[Theory]
+	[InlineData(DateTimeKind.Unspecified)]
+	[InlineData(DateTimeKind.Utc)]
+	[InlineData(DateTimeKind.Local)]
+	public void Writes_LastModified_As_Utc(DateTimeKind kind)
+	{
+		// Arrange
+		var utc = new DateTime(2026, 6, 1, 0, 30, 0, DateTimeKind.Utc);
+		var lastModified = kind == DateTimeKind.Local ? utc.ToLocalTime() : DateTime.SpecifyKind(utc, kind);
+		var e = new EventModel(Rnd.DateTime, Rnd.DateTime, false, Rnd.Str, Rnd.Str, Rnd.Str, false);
+
+		// Act
+		var result = VCalendar.GetEvent(lastModified, Rnd.Str, Rnd.Str, e);
+
+		// Assert
+		Assert.Contains(
+			"\r\nCREATED:20260601T003000Z\r\nLAST-MODIFIED:20260601T003000Z\r\nDTSTAMP:20260601T003000Z\r\n",
+			result
+		);
 	}
 
 	[Fact]

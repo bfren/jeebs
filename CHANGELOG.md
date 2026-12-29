@@ -42,6 +42,9 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - A user who is given or loses super permission is signed out of their cookie at their next request, where they kept the old permission while the cookie lasted. If your app adds the `IsSuper` claim itself for a user who isn't super in the database, they will be signed out every time, so use your own claim instead (#760).
 - An `Op` holding a failure with an exception sends "Sorry, something went wrong." to the browser and logs the full failure, where it sent the failure's text, such as the SQL of a failed query. To show something else, set your own message (#761).
 - The subject of an `<email>` link is encoded, where one such as "Q&A" was cut short at the `&`. If your app encodes the subject itself, stop, or it will be encoded twice (#761).
+- Dates with no time zone, such as those from MySQL, are written to JSON as they are, where they shifted by the server's UTC offset. A date read from JSON with an offset, such as `+02:00`, is converted to the right UTC time. If your app stores local times with no time zone, set their `Kind` to `Local` to have them converted to UTC (#757).
+- `JsonCalendar` writes event times as they are, where it converted them to UTC (#757).
+- `VCalendar` marks `CREATED`, `LAST-MODIFIED` and `DTSTAMP` as UTC, as iCalendar requires. A `LastModified` with no time zone is treated as UTC (#757).
 
 ## [10.0.0-beta.12] - 2026-12-29
 

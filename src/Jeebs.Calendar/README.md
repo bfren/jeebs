@@ -40,6 +40,8 @@ Set `Free` to `true` for an event that shouldn't show the person as busy.
 
 ## Time zones
 
+`LastModified` is written in UTC. A date with no time zone is treated as UTC, and a local one is converted.
+
 Event times are written as they are, not converted. The time zone is `Europe/London` unless you pass another to the constructor.
 
 To use another one with `VCalendar`, inherit from it and override `GetTimezone()` too, because the built-in definition is only for `Europe/London`.

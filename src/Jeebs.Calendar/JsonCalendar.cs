@@ -15,7 +15,7 @@ namespace Jeebs.Calendar;
 public class JsonCalendar : CalendarBase
 {
 	/// <summary>
-	/// Gets the calendar events, keyed by generated event UID.
+	/// Gets the calendar events, keyed by generated event UID. Their times have no time zone.
 	/// </summary>
 	public Dictionary<string, EventModel> Events { get; internal init; }
 
@@ -47,7 +47,13 @@ public class JsonCalendar : CalendarBase
 		foreach (var e in calendar.Events)
 		{
 			var uid = CalendarF.GenerateEventUid(counter++, LastModified);
-			Events.Add(uid, e);
+
+			// Event times are written as they are, but JsonF converts a local time to UTC - #757
+			Events.Add(uid, e with
+			{
+				Start = DateTime.SpecifyKind(e.Start, DateTimeKind.Unspecified),
+				End = DateTime.SpecifyKind(e.End, DateTimeKind.Unspecified)
+			});
 		}
 	}
 

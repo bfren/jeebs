@@ -10,7 +10,7 @@ namespace Jeebs.Calendar.Models;
 /// Event Calendar.
 /// </summary>
 /// <param name="Events">List of events.</param>
-/// <param name="LastModified">Last modified date - for cache purposes.</param>
+/// <param name="LastModified">Last modified date, for cache purposes - treated as UTC if it has no time zone.</param>
 public sealed record class CalendarModel(
 	IImmutableList<EventModel> Events,
 	DateTime LastModified

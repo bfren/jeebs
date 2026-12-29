@@ -54,4 +54,23 @@ public class ToString_Tests
 		// Assert
 		Assert.Equal(expected, result);
 	}
+
+	// The dates are in summer, so on a computer set to UK time this fails if they are converted to UTC - #757
+	[Theory]
+	[InlineData(DateTimeKind.Unspecified)]
+	[InlineData(DateTimeKind.Utc)]
+	[InlineData(DateTimeKind.Local)]
+	public void Event_Times_Are_Not_Converted(DateTimeKind kind)
+	{
+		// Arrange
+		var start = new DateTime(2026, 6, 1, 10, 0, 0, kind);
+		var e = new EventModel(start, start.AddHours(1), false, Rnd.Str, Rnd.Str, Rnd.Str, false);
+		var calendar = new JsonCalendar(new CalendarModel(ListF.Create(e), Rnd.DateTime));
+
+		// Act
+		var result = calendar.ToString();
+
+		// Assert
+		Assert.Contains("\"start\":\"2026-06-01T10:00:00\",\"end\":\"2026-06-01T11:00:00\"", result);
+	}
 }
