@@ -47,7 +47,8 @@ public class CanCache_Tests
 	[
 		new object(),
 		new { Id = Rnd.Int, Name = (string?)null },
-		new Dictionary<string, object> { { "id", Rnd.Int } }
+		new Dictionary<string, object> { { "id", Rnd.Int } },
+		new UnreadableProperties()
 	];
 
 	[Theory]
@@ -61,6 +62,17 @@ public class CanCache_Tests
 
 		// Assert
 		Assert.True(result);
+	}
+
+	/// <summary>
+	/// Dapper only reads the properties a query names, so checking the parameters must not read the others.
+	/// </summary>
+	public sealed class UnreadableProperties
+	{
+		public string SetOnly { set { } }
+
+		public string Throws =>
+			throw new InvalidOperationException();
 	}
 
 	[Fact]

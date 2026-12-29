@@ -121,8 +121,8 @@ public sealed partial class DapperAdapter : IAdapter
 	/// </summary>
 	/// <param name="param">Query parameters.</param>
 	/// <returns>
-	/// <see langword="false"/> if <paramref name="param"/> is an <see cref="SqlMapper.IDynamicParameters"/> or any of
-	/// its values is an <see cref="SqlMapper.ICustomQueryParameter"/>, otherwise <see langword="true"/>.
+	/// <see langword="false"/> if <paramref name="param"/> is an <see cref="SqlMapper.IDynamicParameters"/> or
+	/// contains an <see cref="SqlMapper.ICustomQueryParameter"/>, otherwise <see langword="true"/>.
 	/// </returns>
 	internal static bool CanCache(object? param) =>
 		param switch
@@ -136,9 +136,10 @@ public sealed partial class DapperAdapter : IAdapter
 			IEnumerable<KeyValuePair<string, object>> dictionary =>
 				!dictionary.Any(p => p.Value is SqlMapper.ICustomQueryParameter),
 
+			// Dapper also goes by the declared type - reading the values could throw on a property the query doesn't use
 			_ =>
 				!param.GetType().GetProperties().Any(
-					p => p.GetIndexParameters().Length == 0 && p.GetValue(param) is SqlMapper.ICustomQueryParameter
+					p => typeof(SqlMapper.ICustomQueryParameter).IsAssignableFrom(p.PropertyType)
 				)
 		};
 
