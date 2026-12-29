@@ -10,6 +10,19 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 - Each package now has its own README, shown on NuGet, and the main README lists every package (#160).
 
+## [10.0.0-beta.12] - 2026-12-29
+
+### Changed
+
+- **Breaking:** updated to [Wrap 3.0.0-rc.6](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.6) (with Wrap.Id.Dapper and Wrap.Testing), from 3.0.0-rc.4. If your own code uses Wrap directly, see also the [3.0.0-rc.5 release](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.5), which changes what `Wrap()` does with a list (#737).
+- **Breaking:** a Dapper query fails if an ID column holds a value that isn't an ID, such as the text `abc`, which used to be read as the default ID with no error. Check any ID column stored as text or bytes before you upgrade (#737).
+- **Breaking:** `FormatWith` keeps a number in braces as text if the message also has a named placeholder, where an array's values used to fill it. Give every placeholder a name in a message that mixes them, such as `"{Name} has {0}"` (#737).
+- Updated to [MySqlConnector 3.1.0](https://github.com/mysql-net/MySqlConnector/releases/tag/3.1.0), from 3.0.0, and to [System.IdentityModel.Tokens.Jwt 8.26.0](https://www.nuget.org/packages/System.IdentityModel.Tokens.Jwt/8.26.0) and the matching Microsoft.IdentityModel packages, from 8.25.0 (#737).
+
+### Fixed
+
+- `FormatWith` pads a named placeholder that has an alignment, such as `{Total,8}`, instead of leaving it in the text and giving its value to the next one. A stray brace beside a placeholder, as in `{A {Id}}`, no longer stops the message being filled in (#737).
+
 ## [10.0.0-beta.11] - 2026-12-23
 
 ### Changed
@@ -38,7 +51,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 ### Platform and dependencies
 
 - Jeebs targets .NET 11, so install the .NET 11 SDK and retarget your apps to `net11.0` (#653).
-- Wrap is updated from 1.4.2 to 3.0.0-rc.4, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730).
+- Wrap is updated from 1.4.2 to 3.0.0-rc.6, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730, #737).
 - Constructors on the abstract types `AuthRoleModel`, `AuthUserModel<TRole>` and `RqliteDb` are now `protected`. Derived classes are unaffected (#667).
 
 ### Data
@@ -50,6 +63,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - `SortOrderExtensions.ToOperator` has moved to the `Jeebs.Data` namespace (#606).
 - Fluent queries with an empty `WhereId` or `WhereIn` list match no rows, instead of ignoring the list. `CountAsync` fails, as `QueryAsync` does, on query errors or with no WHERE (#634).
 - CRUD queries bind the ID as `@Id` instead of writing it into the SQL, so Dapper apps that update or delete need the ID type handlers (`AddIdTypeHandlers`), as reading already did. `IDbClient.GetRetrieveQuery`, `GetUpdateQuery` and `GetDeleteQuery` no longer take an `id` (#634).
+- A Dapper query fails if an ID column holds a value that isn't an ID, such as the text `abc`, which used to be read as the default ID. Check any ID column stored as text or bytes before upgrading (#737).
 - `IDbClient.GetQuery<TEntity, TModel>((string, Compare, dynamic)[])`, `DataF.ConvertPredicatesToColumns` and `Jeebs.Data.Db.LogQuery` are removed. `Data.Common` databases keep their own `LogQuery` (#634, #656).
 - SQLite and Rqlite count queries use `COUNT(*)`, and SQL Server paging without a sort adds `ORDER BY (SELECT NULL)` (#606).
 - `RqliteDb.StartWork()` is renamed `Connect()`, as it only creates a client (#636). Its `ExecuteAsync` returns `false` when no rows change, which includes DDL such as `CREATE TABLE` (#610).
@@ -104,7 +118,9 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - `string.ToASCII()` is renamed `ToHtmlEntities()`, and encodes every character instead of turning non-ASCII into `?` (#626).
 - `ReplaceNonLetter()` with no argument also removes digits and underscores, which changes `ToPascalCase` and `ToCamelCase` for input that has them (#673).
 - `JsonF` reads a `DateTime` with the invariant culture, so a date written with slashes is read month first. ISO 8601 dates are read as before (#713).
+- `FormatWith` keeps a number in braces as text if the message also has a named placeholder, so give every placeholder a name in a message that mixes them, such as `"{Name} has {0}"` (#737).
 
-[Unreleased]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.11...HEAD
+[Unreleased]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.12...HEAD
+[10.0.0-beta.12]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.11...v10.0.0-beta.12
 [10.0.0-beta.11]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.10...v10.0.0-beta.11
 [10.0.0-beta.10]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.9...v10.0.0-beta.10
