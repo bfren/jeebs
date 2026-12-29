@@ -2,11 +2,15 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using Jeebs.Collections;
+using Jeebs.Data.Clients.MySql;
+using Jeebs.Data.Common;
 using Jeebs.Data.Map;
 using Jeebs.Data.Query.QueryPartsBuilder_Tests;
 using Jeebs.Functions;
 using Jeebs.WordPress.Entities.Ids;
 using Jeebs.WordPress.Enums;
+using Microsoft.Extensions.Logging;
+using Wrap.Linq;
 using static Jeebs.WordPress.Query.PostsPartsBuilder_Tests.Setup;
 
 namespace Jeebs.WordPress.Query.PostsPartsBuilder_Tests;
@@ -52,9 +56,9 @@ public class AddWhereTaxonomies_Tests : QueryPartsBuilder_Tests<PostsPartsBuilde
 		Assert.Equal("(" +
 			$"SELECT COUNT(1) FROM `{tr}` " +
 			$"INNER JOIN `{tt}` ON `{tr}`.`term_taxonomy_id` = `{tt}`.`term_taxonomy_id` " +
-			$"WHERE `{tt}`.`taxonomy` = @taxonomy0 " +
+			$"WHERE `{tt}`.`taxonomy` = @f0_taxonomy0 " +
 			$"AND `{tr}`.`object_id` = `{p}`.`ID` " +
-			$"AND `{tt}`.`term_id` IN (@taxonomy0_0)" +
+			$"AND `{tt}`.`term_id` IN (@f0_taxonomy0_0)" +
 			") = 1",
 			clause
 		);
@@ -75,7 +79,7 @@ public class AddWhereTaxonomies_Tests : QueryPartsBuilder_Tests<PostsPartsBuilde
 		// Assert
 		var ok = result.AssertOk();
 		var (clause, parameters) = Assert.Single(ok.WhereCustom);
-		Assert.EndsWith("IN (@taxonomy0_0)) = 1", clause);
+		Assert.EndsWith("IN (@f0_taxonomy0_0)) = 1", clause);
 		Assert.Equal(2, parameters.Count);
 	}
 
@@ -97,12 +101,12 @@ public class AddWhereTaxonomies_Tests : QueryPartsBuilder_Tests<PostsPartsBuilde
 		Assert.Collection(parameters,
 			y =>
 			{
-				Assert.Equal("@taxonomy0", y.Key);
+				Assert.Equal("@f0_taxonomy0", y.Key);
 				Assert.Equal(taxonomy, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@taxonomy0_0", y.Key);
+				Assert.Equal("@f0_taxonomy0_0", y.Key);
 				Assert.Equal(id.Value, y.Value);
 			}
 		);
@@ -133,15 +137,15 @@ public class AddWhereTaxonomies_Tests : QueryPartsBuilder_Tests<PostsPartsBuilde
 		Assert.Equal("(" +
 			$"SELECT COUNT(1) FROM `{tr}` " +
 			$"INNER JOIN `{tt}` ON `{tr}`.`term_taxonomy_id` = `{tt}`.`term_taxonomy_id` " +
-			$"WHERE `{tt}`.`taxonomy` = @taxonomy0 " +
+			$"WHERE `{tt}`.`taxonomy` = @f0_taxonomy0 " +
 			$"AND `{tr}`.`object_id` = `{p}`.`ID` " +
-			$"AND `{tt}`.`term_id` IN (@taxonomy0_0)" +
+			$"AND `{tt}`.`term_id` IN (@f0_taxonomy0_0)" +
 			") = 1 AND (" +
 			$"SELECT COUNT(1) FROM `{tr}` " +
 			$"INNER JOIN `{tt}` ON `{tr}`.`term_taxonomy_id` = `{tt}`.`term_taxonomy_id` " +
-			$"WHERE `{tt}`.`taxonomy` = @taxonomy1 " +
+			$"WHERE `{tt}`.`taxonomy` = @f0_taxonomy1 " +
 			$"AND `{tr}`.`object_id` = `{p}`.`ID` " +
-			$"AND `{tt}`.`term_id` IN (@taxonomy1_0, @taxonomy1_1)" +
+			$"AND `{tt}`.`term_id` IN (@f0_taxonomy1_0, @f0_taxonomy1_1)" +
 			") = 2",
 			clause
 		);
@@ -168,29 +172,49 @@ public class AddWhereTaxonomies_Tests : QueryPartsBuilder_Tests<PostsPartsBuilde
 		Assert.Collection(parameters,
 			y =>
 			{
-				Assert.Equal("@taxonomy0", y.Key);
+				Assert.Equal("@f0_taxonomy0", y.Key);
 				Assert.Equal(t0, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@taxonomy0_0", y.Key);
+				Assert.Equal("@f0_taxonomy0_0", y.Key);
 				Assert.Equal(id0.Value, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@taxonomy0_1", y.Key);
+				Assert.Equal("@f0_taxonomy0_1", y.Key);
 				Assert.Equal(id1.Value, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@taxonomy1", y.Key);
+				Assert.Equal("@f0_taxonomy1", y.Key);
 				Assert.Equal(t1, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@taxonomy1_0", y.Key);
+				Assert.Equal("@f0_taxonomy1_0", y.Key);
 				Assert.Equal(id2.Value, y.Value);
 			}
 		);
+	}
+
+	// GetQuery fails if two filters share a parameter name, and callers can't change the names used here (#758)
+	[Fact]
+	public void Called_Twice__Uses_Different_Parameter_Names()
+	{
+		// Arrange
+		var (builder, v) = Setup();
+		var taxonomies = ListF.Create((Taxonomy.PostCategory, IdGen.ULongId<WpTermId>()));
+
+		// Act
+		var result =
+			from once in builder.AddWhereTaxonomies(v.Parts, taxonomies)
+			from twice in builder.AddWhereTaxonomies(once, taxonomies)
+			from query in new MySqlDbClient(Substitute.For<IAdapter>(), Substitute.For<ILoggerFactory>()).GetQuery(twice)
+			select query.param;
+
+		// Assert
+		var param = result.AssertOk();
+		Assert.Equal(4, param.Count);
 	}
 }

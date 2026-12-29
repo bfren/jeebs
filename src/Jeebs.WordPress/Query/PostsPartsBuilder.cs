@@ -2,6 +2,7 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using Jeebs.Collections;
@@ -63,6 +64,9 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 		// Trim search text
 		var search = text.Trim();
 
+		// Name of the search parameter
+		var searchParameter = $"{GetParameterPrefix(parts)}search";
+
 		// Get comparison operator - if it's LIKE and % has not already been added to the search string, add it
 		var comparison = cmp.ToOperator();
 		if (cmp == Compare.Like && !search.Contains('%', StringComparison.CurrentCulture))
@@ -73,7 +77,7 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 		// Search title
 		if ((fields & SearchPostField.Title) != 0)
 		{
-			_ = clause.Append(F.DisplayCulture, $"{__(T.Posts, p => p.Title)} {comparison} @{nameof(search)}");
+			_ = clause.Append(F.DisplayCulture, $"{__(T.Posts, p => p.Title)} {comparison} @{searchParameter}");
 		}
 
 		// Search slug
@@ -84,7 +88,7 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 				_ = clause.Append(" OR ");
 			}
 
-			_ = clause.Append(F.DisplayCulture, $"{__(T.Posts, p => p.Slug)} {comparison} @{nameof(search)}");
+			_ = clause.Append(F.DisplayCulture, $"{__(T.Posts, p => p.Slug)} {comparison} @{searchParameter}");
 		}
 
 		// Search content
@@ -95,7 +99,7 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 				_ = clause.Append(" OR ");
 			}
 
-			_ = clause.Append(F.DisplayCulture, $"{__(T.Posts, p => p.Content)} {comparison} @{nameof(search)}");
+			_ = clause.Append(F.DisplayCulture, $"{__(T.Posts, p => p.Content)} {comparison} @{searchParameter}");
 		}
 
 		// Search excerpt
@@ -106,11 +110,11 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 				_ = clause.Append(" OR ");
 			}
 
-			_ = clause.Append(F.DisplayCulture, $"{__(T.Posts, p => p.Excerpt)} {comparison} @{nameof(search)}");
+			_ = clause.Append(F.DisplayCulture, $"{__(T.Posts, p => p.Excerpt)} {comparison} @{searchParameter}");
 		}
 
 		// Return
-		return AddWhereCustom(parts, clause.ToString(), new { search });
+		return AddWhereCustom(parts, clause.ToString(), new QueryParametersDictionary { { searchParameter, search } });
 	}
 
 	/// <inheritdoc/>
@@ -165,6 +169,7 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 
 		// Setup variables
 		var taxonomyWhere = new StringBuilder();
+		var prefix = GetParameterPrefix(parts);
 		var taxonomyNameIndex = 0;
 		var taxonomyParameters = new QueryParametersDictionary();
 
@@ -187,7 +192,7 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 			}
 
 			// Name of the taxonomy parameter
-			var taxonomyNameParameter = $"@taxonomy{taxonomyNameIndex}";
+			var taxonomyNameParameter = $"@{prefix}taxonomy{taxonomyNameIndex}";
 			taxonomyParameters.Add(taxonomyNameParameter, taxonomy.Name);
 
 			// Add SQL commands to lookup taxonomy terms
@@ -245,6 +250,7 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 
 		// Setup variables
 		var customFieldWhere = new StringBuilder();
+		var prefix = GetParameterPrefix(parts);
 		var customFieldIndex = 0;
 		var customFieldParameters = new QueryParametersDictionary();
 
@@ -272,8 +278,8 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 			}
 
 			// Name of the custom field parameter
-			var customFieldKeyParameter = $"@customField{customFieldIndex}_Key";
-			var customFieldValueParameter = $"@customField{customFieldIndex}_Value";
+			var customFieldKeyParameter = $"@{prefix}customField{customFieldIndex}_Key";
+			var customFieldValueParameter = $"@{prefix}customField{customFieldIndex}_Value";
 			customFieldParameters.Add(customFieldKeyParameter, field.Key);
 			customFieldParameters.Add(customFieldValueParameter, customFieldSearch);
 
@@ -302,4 +308,12 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 		// Add to main WHERE clause
 		return AddWhereCustom(parts, customFieldWhere.ToString(), customFieldParameters);
 	}
+
+	/// <summary>
+	/// Return a prefix for the parameter names of the next custom filter, as a query fails if two filters share a
+	/// name, and these methods can be called more than once (#758).
+	/// </summary>
+	/// <param name="parts">QueryParts.</param>
+	private static string GetParameterPrefix(QueryParts parts) =>
+		string.Create(CultureInfo.InvariantCulture, $"f{parts.WhereCustom.Count}_");
 }
