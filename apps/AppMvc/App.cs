@@ -8,8 +8,6 @@ using Jeebs.Logging;
 using Jeebs.Mvc.Auth;
 using Jeebs.Services.Drawing;
 using Jeebs.Services.Drivers.Drawing.Skia;
-using Microsoft.AspNetCore.Mvc;
-using Wrap.Mvc;
 
 namespace AppMvc;
 
@@ -32,12 +30,6 @@ public sealed class App : Jeebs.Apps.Web.MvcApp
 	{
 		app.UseAuthentication();
 		base.ConfigureAuth(app, config);
-	}
-
-	protected override void ConfigureServicesMvcOptions(HostBuilderContext ctx, MvcOptions opt)
-	{
-		base.ConfigureServicesMvcOptions(ctx, opt);
-		opt.ModelBinderProviders.AddWrapModelBinders();
 	}
 
 	public override void Ready(IServiceProvider services, ILog log)
