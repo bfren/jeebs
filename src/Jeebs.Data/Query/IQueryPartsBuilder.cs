@@ -104,7 +104,8 @@ public interface IQueryPartsBuilder<TId>
 	/// </summary>
 	/// <param name="parts">QueryParts.</param>
 	/// <param name="clause">Clause text.</param>
-	/// <param name="parameters">Clause parameters.</param>
+	/// <param name="parameters">Clause parameters. Each name must be used by only one clause, and P0, P1 and so on
+	/// are used by the other predicates, or the query fails.</param>
 	Result<QueryParts> AddWhereCustom(QueryParts parts,
 		string clause, object parameters);
 }

@@ -140,4 +140,33 @@ public class TryAdd_Tests
 
 		public string Bar1 { private get; set; } = Rnd.Str;
 	}
+
+	[Fact]
+	public void Keeps_Null_Values()
+	{
+		// Arrange
+		var parameters = new QueryParametersDictionary();
+
+		// Act
+		var result = parameters.TryAdd(new { Value = (string?)null });
+
+		// Assert
+		Assert.True(result);
+		var single = Assert.Single(parameters);
+		Assert.Equal("Value", single.Key);
+		Assert.Null(single.Value);
+	}
+
+	[Fact]
+	public void Names_Differ_Only_By_Case__Returns_False()
+	{
+		// Arrange
+		var parameters = new QueryParametersDictionary();
+
+		// Act
+		var result = parameters.TryAdd(new { Value = Rnd.Str, value = Rnd.Str });
+
+		// Assert
+		Assert.False(result);
+	}
 }
