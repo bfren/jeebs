@@ -102,6 +102,36 @@ public class ToParts_Tests : ToParts_Tests<PostsMetaOptions, IQueryPostsMetaPart
 	}
 
 	[Fact]
+	public void IncludeProtected_Not_Set_Calls_Builder_AddWhereNotProtected()
+	{
+		// Arrange
+		var (options, builder) = Setup();
+
+		// Act
+		options.ToParts<TestModel>();
+
+		// Assert
+		builder.Received().AddWhereNotProtected(Qp);
+	}
+
+	[Fact]
+	public void IncludeProtected_True_Does_Not_Call_Builder_AddWhereNotProtected()
+	{
+		// Arrange
+		var (options, builder) = Setup();
+		var opt = options with
+		{
+			IncludeProtected = true
+		};
+
+		// Act
+		opt.ToParts<TestModel>();
+
+		// Assert
+		builder.DidNotReceiveWithAnyArgs().AddWhereNotProtected(Qp);
+	}
+
+	[Fact]
 	public override void Test00_Calls_Builder_Create_With_Maximum_And_Skip() =>
 		Test00();
 

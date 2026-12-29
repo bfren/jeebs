@@ -36,5 +36,10 @@ public sealed record class PostsMetaOptions : Options.PostsMetaOptions
 			x => !string.IsNullOrEmpty(Key)
 				? Builder.AddWhereKey(x, Key)
 				: R.Wrap(x)
+		)
+		.Bind(
+			x => IncludeProtected
+				? R.Wrap(x)
+				: Builder.AddWhereNotProtected(x)
 		);
 }

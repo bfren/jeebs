@@ -33,6 +33,11 @@ public sealed record class PostsOptions : Options.PostsOptions
 			x => Builder.AddWhereStatus(x, Status)
 		)
 		.Bind(
+			x => IncludeProtected
+				? R.Wrap(x)
+				: Builder.AddWhereNotProtected(x, Type)
+		)
+		.Bind(
 			x => !string.IsNullOrEmpty(SearchText)
 				? Builder.AddWhereSearch(x, SearchFields, SearchComparison, SearchText)
 				: R.Wrap(x)

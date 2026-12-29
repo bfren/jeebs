@@ -29,6 +29,13 @@ public interface IQueryPostsPartsBuilder : IQueryPartsBuilder<WpPostId>
 	Result<QueryParts> AddWhereStatus(QueryParts parts, PostStatus status);
 
 	/// <summary>
+	/// Add Where Post, or its parent if it is a revision, is not protected with a password.
+	/// </summary>
+	/// <param name="parts">QueryParts.</param>
+	/// <param name="type">Post Type.</param>
+	Result<QueryParts> AddWhereNotProtected(QueryParts parts, PostType type);
+
+	/// <summary>
 	/// Add Where Search.
 	/// </summary>
 	/// <param name="parts">QueryParts.</param>

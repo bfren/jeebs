@@ -25,6 +25,9 @@ public abstract record class PostsMetaOptions : Options<WpPostMetaId>, IQueryPos
 	/// <inheritdoc/>
 	public string? Key { get; init; }
 
+	/// <inheritdoc/>
+	public bool IncludeProtected { get; init; }
+
 	/// <summary>
 	/// Allow Builder to be injected.
 	/// </summary>

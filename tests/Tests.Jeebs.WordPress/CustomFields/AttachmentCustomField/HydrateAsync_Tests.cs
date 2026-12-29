@@ -130,5 +130,30 @@ public class HydrateAsync_Tests
 		Assert.Contains(info, field.ValueObj.Info);
 	}
 
+	[Fact]
+	public async Task Meta_Contains_Key_Includes_Protected_Attachments()
+	{
+		// Arrange
+		var db = Substitute.For<IWpDb>();
+		var unitOfWork = Substitute.For<IUnitOfWork>();
+
+		var key = Rnd.Str;
+		var meta = new MetaDictionary { { key, Rnd.Lng.ToString() } };
+
+		GetPostsOptions? getOptions = null;
+		var queryPosts = Substitute.For<IQueryPosts>();
+		queryPosts.ExecuteAsync<Attachment>(db, unitOfWork, Arg.Do<GetPostsOptions>(x => getOptions = x))
+			.Returns(new[] { new Attachment() });
+
+		var field = new TestCustomField(queryPosts, key);
+
+		// Act
+		await field.HydrateAsync(db, unitOfWork, meta, true);
+
+		// Assert
+		Assert.NotNull(getOptions);
+		Assert.True(getOptions(new PostsOptions(new WpDbSchema(Rnd.Str))).IncludeProtected);
+	}
+
 	public class TestCustomField(IQueryPosts queryPosts, string key) : AttachmentCustomField(queryPosts, key);
 }

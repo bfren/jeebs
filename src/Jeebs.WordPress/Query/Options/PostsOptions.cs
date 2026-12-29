@@ -26,6 +26,9 @@ public abstract record class PostsOptions : Options<WpPostId>, IQueryPostsOption
 	public PostStatus Status { get; init; } = PostStatus.Publish;
 
 	/// <inheritdoc/>
+	public bool IncludeProtected { get; init; }
+
+	/// <inheritdoc/>
 	public string? SearchText { get; init; }
 
 	/// <inheritdoc/>
