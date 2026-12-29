@@ -140,9 +140,22 @@ Set `scheme` to `jwt`, and add the token settings. The signing key is a secret, 
 
 `[Authorize]` then needs an `Authorization: Bearer` header with a token from [Jeebs.Auth.Jwt](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Jwt). Without a valid token the answer is 401, and without the role that `[Authorize(Roles = "Admin")]` asks for it is 403.
 
+### Use cookies and tokens together
+
+Keep `scheme` as `cookies`, add the `jwt` settings above, and call `WithJwt()`:
+
+```csharp
+services.AddAuthentication(ctx.Configuration)
+	.WithData<MySqlDbClient, DapperAdapter>(useAuthDbClientAsMain: true)
+	.WithJwt();
+```
+
+`[Authorize]` still means signed in with a cookie. For an action that needs a token instead, use `[Authorize(Policy = "Token")]`.
+
 ## Good to know
 
 - A signed-in user who is disabled or deleted is signed out at their next request. This is for cookies: a token works until it expires.
+- A user who is given or loses super permission is also signed out of their cookie at their next request. A change to their roles takes effect the next time they sign in.
 - Changing a password doesn't sign the user out of their other devices.
 - There is no limit on failed attempts to sign in, so add one, such as ASP.NET Core rate limiting.
 
