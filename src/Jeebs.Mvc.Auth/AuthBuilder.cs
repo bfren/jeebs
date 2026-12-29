@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using CT = Jeebs.Auth.Jwt.Constants.ClaimTypes;
 
 namespace Jeebs.Mvc.Auth;
 
@@ -106,9 +107,12 @@ public sealed class AuthBuilder
 					return;
 				}
 
+				// Not principal.IsSuper(), which is false if the app's GetClaims has added the claim a second time
+				var cookieIsSuper = principal.HasClaim(c => c.Type == CT.IsSuper);
+
 				// Get user and reject if they do not exist, have been disabled, or no longer match the cookie
 				var user = await dp.User.RetrieveAsync<AuthUserEntity>(id);
-				if (!user.IsOkAnd(x => x.IsEnabled && x.IsSuper == principal.IsSuper()))
+				if (!user.IsOkAnd(x => x.IsEnabled && x.IsSuper == cookieIsSuper))
 				{
 					ctx.RejectPrincipal();
 					await ctx.HttpContext.SignOutAsync(ctx.Scheme.Name);

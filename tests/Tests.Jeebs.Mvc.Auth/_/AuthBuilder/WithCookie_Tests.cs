@@ -166,6 +166,26 @@ public class WithCookie_Tests
 			.SignOutAsync(setup.Context.HttpContext, Scheme, Arg.Any<AuthenticationProperties?>());
 	}
 
+	[Theory]
+	[InlineData(true)]
+	[InlineData(false)]
+	public async Task Two_IsSuper_Claims__Keeps_Principal_Only_If_User_Is_Super(bool userIsSuper)
+	{
+		// Arrange
+		// An app's GetClaims can add the claim a second time, and then principal.IsSuper() returns false
+		var id = IdGen.LongId<AuthUserId>();
+		var principal = GetPrincipal(id, true);
+		principal.Identities.Single().AddClaim(new(CT.IsSuper, bool.TrueString, ClaimValueTypes.Boolean));
+		var setup = GetSetup(principal, true);
+		_ = setup.User.RetrieveAsync<AuthUserEntity>(id).Returns(GetUser(id, true, userIsSuper));
+
+		// Act
+		await Validate(setup);
+
+		// Assert
+		Assert.Equal(userIsSuper, setup.Context.Principal is not null);
+	}
+
 	[Fact]
 	public async Task Retrieve_User_Fails__Rejects_Principal__Signs_Out()
 	{
