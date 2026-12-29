@@ -242,6 +242,47 @@ public class GetOrCreateAsync_Tests
 	}
 
 	[Fact]
+	public async Task Constructor_Parameter_With_JsonIgnore_And_Other_Name__Is_Read_From_Cache()
+	{
+		// Arrange
+		var (service, _, _) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var cached = new ModelWithRenamedParameter(Rnd.Str);
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, null, () => Task.FromResult(cached), expiration);
+		var result = await service.GetOrCreateAsync(
+			query, null, () => Task.FromResult(new ModelWithRenamedParameter("")), expiration
+		);
+
+		// Assert
+		Assert.NotSame(cached, result);
+		Assert.Equal(cached, result);
+	}
+
+	[Fact]
+	public async Task Property_With_JsonIgnore_And_Populate__Is_Read_From_Cache()
+	{
+		// Arrange - without the Populate setting, the list would be read as empty, with no error
+		var (service, _, _) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var cached = new ModelWithPopulatedList();
+		cached.Items.Add(Rnd.Str);
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, null, () => Task.FromResult(cached), expiration);
+		var result = await service.GetOrCreateAsync(
+			query, null, () => Task.FromResult(new ModelWithPopulatedList()), expiration
+		);
+
+		// Assert
+		Assert.NotSame(cached, result);
+		Assert.Equal(cached.Items, result.Items);
+	}
+
+	[Fact]
 	public async Task Property_With_JsonIgnore_Cannot_Be_Serialised__Fetches_Again()
 	{
 		// Arrange - the property refers back to its own object
@@ -271,6 +312,17 @@ public class GetOrCreateAsync_Tests
 	}
 
 	public sealed record class ModelWithIgnoredParameter(string Name, [property: JsonIgnore] string Ignored);
+
+	public sealed record class ModelWithRenamedParameter(
+		[property: JsonIgnore, JsonPropertyName("other_name")] string Renamed
+	);
+
+	public sealed class ModelWithPopulatedList
+	{
+		[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+		[JsonObjectCreationHandling(JsonObjectCreationHandling.Populate)]
+		public List<string> Items { get; } = [];
+	}
 
 	public sealed class ModelWithCycle
 	{

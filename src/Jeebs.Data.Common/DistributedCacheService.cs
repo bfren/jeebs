@@ -99,21 +99,18 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 		// instead of the one from the database, with no error (#791)
 		static void IncludeIgnored(JsonTypeInfo type)
 		{
-			for (var i = 0; i < type.Properties.Count; i++)
+			foreach (var property in type.Properties)
 			{
-				var ignored = type.Properties[i];
-				if (ignored.AttributeProvider is not PropertyInfo info
+				if (property.AttributeProvider is not PropertyInfo info
 					|| info.GetCustomAttribute<JsonIgnoreAttribute>() is null or { Condition: JsonIgnoreCondition.Never })
 				{
 					continue;
 				}
 
-				// Use a new property, which has none of the attribute's settings
-				var property = type.CreateJsonPropertyInfo(info.PropertyType, ignored.Name);
-				property.CustomConverter = ignored.CustomConverter;
-				property.Get = info.CanRead ? info.GetValue : null;
-				property.Set = info.CanWrite ? info.SetValue : null;
-				type.Properties[i] = property;
+				// Change the property instead of replacing it, which would lose the settings from its other attributes
+				property.Get ??= info.CanRead ? info.GetValue : null;
+				property.Set ??= info.CanWrite ? info.SetValue : null;
+				property.ShouldSerialize = static (_, _) => true;
 			}
 		}
 	}
