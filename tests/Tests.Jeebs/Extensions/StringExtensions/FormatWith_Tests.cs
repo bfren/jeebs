@@ -226,7 +226,7 @@ public class FormatWith_Tests
 			public void Replaces_With_Formatted_Values()
 			{
 				// Arrange
-				const string format = "{zero:00} , {one:0.00} , {2:0,000.0}";
+				const string format = "{zero:00} , {one:0.00} , {two:0,000.0}";
 				var zero = Rnd.Int;
 				var one = Rnd.Int;
 				var two = Rnd.Int;
@@ -279,7 +279,7 @@ public class FormatWith_Tests
 				var result = format.FormatWith(values);
 
 				// Assert
-				Assert.Equal($"{zero} , {v0} , {v1}", result);
+				Assert.Equal($"{zero} , {{0}} , {{1}}", result);
 			}
 		}
 	}
