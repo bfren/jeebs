@@ -60,11 +60,22 @@ public class WithCookie_Tests
 		return new(context, user, authService);
 	}
 
-	private static ClaimsPrincipal GetPrincipal(AuthUserId id) =>
-		new(new ClaimsIdentity([new Claim(CT.UserId, id.Value.ToString(CultureInfo.InvariantCulture))], Scheme));
+	private static ClaimsPrincipal GetPrincipal(AuthUserId id, bool isSuper = false)
+	{
+		var identity = new ClaimsIdentity(
+			[new Claim(CT.UserId, id.Value.ToString(CultureInfo.InvariantCulture))],
+			Scheme
+		);
+		if (isSuper)
+		{
+			identity.AddClaim(new(CT.IsSuper, bool.TrueString, ClaimValueTypes.Boolean));
+		}
 
-	private static AuthUserEntity GetUser(AuthUserId id, bool isEnabled) =>
-		new(id, Rnd.Str, Rnd.Str) { IsEnabled = isEnabled };
+		return new(identity);
+	}
+
+	private static AuthUserEntity GetUser(AuthUserId id, bool isEnabled, bool isSuper = false) =>
+		new(id, Rnd.Str, Rnd.Str) { IsEnabled = isEnabled, IsSuper = isSuper };
 
 	private static Task Validate(Setup setup) =>
 		setup.Context.Options.Events.OnValidatePrincipal(setup.Context);
@@ -100,14 +111,16 @@ public class WithCookie_Tests
 		await setup.AuthService.DidNotReceiveWithAnyArgs().SignOutAsync(default!, default, default);
 	}
 
-	[Fact]
-	public async Task User_Enabled__Keeps_Principal()
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public async Task User_Enabled__IsSuper_Matches__Keeps_Principal(bool isSuper)
 	{
 		// Arrange
 		var id = IdGen.LongId<AuthUserId>();
-		var principal = GetPrincipal(id);
+		var principal = GetPrincipal(id, isSuper);
 		var setup = GetSetup(principal, true);
-		_ = setup.User.RetrieveAsync<AuthUserEntity>(id).Returns(GetUser(id, true));
+		_ = setup.User.RetrieveAsync<AuthUserEntity>(id).Returns(GetUser(id, true, isSuper));
 
 		// Act
 		await Validate(setup);
@@ -132,6 +145,25 @@ public class WithCookie_Tests
 		// Assert
 		Assert.Null(setup.Context.Principal);
 		await setup.AuthService.Received(1).SignOutAsync(setup.Context.HttpContext, Scheme, Arg.Any<AuthenticationProperties?>());
+	}
+
+	[Theory]
+	[InlineData(true, false)]
+	[InlineData(false, true)]
+	public async Task IsSuper_Changed__Rejects_Principal__Signs_Out(bool cookieIsSuper, bool userIsSuper)
+	{
+		// Arrange
+		var id = IdGen.LongId<AuthUserId>();
+		var setup = GetSetup(GetPrincipal(id, cookieIsSuper), true);
+		_ = setup.User.RetrieveAsync<AuthUserEntity>(id).Returns(GetUser(id, true, userIsSuper));
+
+		// Act
+		await Validate(setup);
+
+		// Assert
+		Assert.Null(setup.Context.Principal);
+		await setup.AuthService.Received(1)
+			.SignOutAsync(setup.Context.HttpContext, Scheme, Arg.Any<AuthenticationProperties?>());
 	}
 
 	[Fact]
