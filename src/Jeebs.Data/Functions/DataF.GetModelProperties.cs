@@ -12,8 +12,6 @@ namespace Jeebs.Data.Functions;
 
 public static partial class DataF
 {
-	private const bool EnablePropertiesCache = true;
-
 	/// <summary>
 	/// Properties of models that have not been marked with <see cref="IgnoreAttribute"/>.
 	/// </summary>
@@ -23,20 +21,14 @@ public static partial class DataF
 	/// Get all properties from a model not marked with <see cref="IgnoreAttribute"/>.
 	/// </summary>
 	/// <typeparam name="TModel">Model type.</typeparam>
-	public static IEnumerable<PropertyInfo> GetModelProperties<TModel>()
-	{
-		return EnablePropertiesCache switch
-		{
-			true =>
-				PropertiesCache.GetOrAdd(typeof(TModel), _ => get()),
-
-			false =>
-				get()
-		};
-
-		static IEnumerable<PropertyInfo> get() =>
-			from p in typeof(TModel).GetProperties()
-			where p.GetCustomAttribute<IgnoreAttribute>() is null
-			select p;
-	}
+	/// <returns>The model's public properties, without the ignored ones.</returns>
+	public static IEnumerable<PropertyInfo> GetModelProperties<TModel>() =>
+		PropertiesCache.GetOrAdd(typeof(TModel), static type =>
+			(
+				from p in type.GetProperties()
+				where p.GetCustomAttribute<IgnoreAttribute>() is null
+				select p
+			)
+			.ToArray()
+		);
 }
