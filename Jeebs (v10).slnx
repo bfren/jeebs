@@ -147,6 +147,11 @@
       <Build Solution="Release|*" Project="false" />
     </Project>
   </Folder>
+  <Folder Name="/tests/.Auth/.Clients/">
+    <Project Path="tests/Tests.Jeebs.Auth.Data.Clients.Sqlite/Tests.Jeebs.Auth.Data.Clients.Sqlite.csproj">
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+  </Folder>
   <Folder Name="/tests/.Data/">
     <Project Path="tests/Tests.Jeebs.Data.Common/Tests.Jeebs.Data.Common.csproj">
       <Build Solution="Release|*" Project="false" />

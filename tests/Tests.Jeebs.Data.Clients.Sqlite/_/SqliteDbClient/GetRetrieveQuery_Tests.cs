@@ -37,7 +37,7 @@ public class GetRetrieveQuery_Tests : SqliteDbClient_Setup
 		var expected = "SELECT" +
 			$" {c0Name} AS \"{c0Alias}\"," +
 			$" {c1Name} AS \"{c1Alias}\"" +
-			$" FROM {name}" +
+			$" FROM \"{schema}.{name}\"" +
 			$" WHERE {c2Name} = @Id;";
 
 		// Act

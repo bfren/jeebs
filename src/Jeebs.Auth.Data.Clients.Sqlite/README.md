@@ -8,8 +8,6 @@ Stores Jeebs users and roles in SQLite, and creates the tables for them.
 dotnet add package Jeebs.Auth.Data.Clients.Sqlite --prerelease
 ```
 
-> **This package doesn't work yet.** It creates the tables, but its queries use the wrong table names, so creating a user or signing in fails. Use [MySQL](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.MySql) or [PostgreSQL](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.PostgreSql) for now.
-
 ## Usage
 
 If you use [Jeebs.Mvc.Auth](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Mvc.Auth), follow its README: it registers the client for you. Otherwise, register it yourself:

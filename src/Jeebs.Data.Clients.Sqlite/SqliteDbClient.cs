@@ -22,7 +22,7 @@ public partial class SqliteDbClient : Common.DbClient
 
 	/// <inheritdoc/>
 	public override string Escape(ITableName table) =>
-		table.Name;
+		Escape(table.GetFullName(s => s));
 
 	/// <inheritdoc/>
 	public override string Escape(ITableName table, string column) =>
