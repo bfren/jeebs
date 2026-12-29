@@ -138,9 +138,7 @@ Set `scheme` to `jwt`, and add the token settings. The signing key is a secret, 
 }
 ```
 
-`[Authorize]` then needs an `Authorization: Bearer` header with a token from [Jeebs.Auth.Jwt](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Jwt).
-
-> **Roles don't work with tokens yet.** `[Authorize(Roles = "Admin")]` always answers 401, even if the user has the role. They do work with cookies.
+`[Authorize]` then needs an `Authorization: Bearer` header with a token from [Jeebs.Auth.Jwt](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Jwt). Without a valid token the answer is 401, and without the role that `[Authorize(Roles = "Admin")]` asks for it is 403.
 
 ## Good to know
 

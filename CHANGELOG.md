@@ -8,6 +8,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ### Added
 
+- `JwtConfig.GetTokenValidationParameters()` returns the settings used to check a token (#744).
 - Each package now has its own README, shown on NuGet, and the main README lists every package (#160).
 
 ### Changed
@@ -16,9 +17,11 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** the SQLite client includes the schema in the table name, as the MySQL client does, so `new TableName("shop", "orders")` now means a table called `shop.orders`, not `orders`. If your tables have a schema, rename them in the database or remove the schema. Tables without one keep their names, but a name that contains a dot, such as `main.orders`, is now read as the whole table name (#743).
 - **Breaking:** `AuthUserEntity.LastSignedIn` is no longer saved when you create or update a user, on any database, so changing a password can't overwrite a newer sign-in time. Use `UpdateLastSignInAsync` to set it (#743).
 - `Jeebs.Logging.Serilog.PostgreSql` no longer logs query parameter values, which could include password hashes (#745).
+- **Breaking:** `JwtHandler`, `JwtRequirement` and `HttpF` are removed from `Jeebs.Mvc.Auth`, as ASP.NET Core now checks tokens itself. It also logs the ones it rejects, mostly at Information level under `Microsoft.AspNetCore.Authentication`, so you won't see them if `jeebs:logging:overrides` sets `Microsoft` to `Warning` (#744).
 
 ### Fixed
 
+- `[Authorize(Roles = "Admin")]` works with the `jwt` scheme, where it always answered 401. A valid token for a user without the role now gets 403 (#744).
 - `Jeebs.Auth.Data.Clients.Sqlite` works: it can create users, sign them in and save when they last signed in. Run `MigrateToLatest` to update your tables, which clears any last sign-in times saved by v8 (#743).
 - `AuthRoleEntity` can be read, updated and deleted on MySQL, PostgreSQL and SQLite, whose role table had no `role_version` column. Run `MigrateToLatest` to add it. If you added the column yourself, drop it first, or the migration fails (#749).
 - Deleting a role or user with `AuthRoleRepository` or `AuthUserRepository` also deletes the `user_role` rows that link to it, so a new role or user given the same ID can't pick them up. Rows left behind by earlier deletes are not removed (#752).
