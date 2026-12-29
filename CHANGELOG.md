@@ -18,6 +18,8 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** `AuthUserEntity.LastSignedIn` is no longer saved when you create or update a user, on any database, so changing a password can't overwrite a newer sign-in time. Use `UpdateLastSignInAsync` to set it (#743).
 - `Jeebs.Logging.Serilog.PostgreSql` no longer logs query parameter values, which could include password hashes (#745).
 - **Breaking:** `JwtHandler`, `JwtRequirement` and `HttpF` are removed from `Jeebs.Mvc.Auth`, as ASP.NET Core now checks tokens itself. It also logs the ones it rejects, mostly at Information level under `Microsoft.AspNetCore.Authentication`, so you won't see them if `jeebs:logging:overrides` sets `Microsoft` to `Warning` (#744).
+- **Breaking:** requests are checked with the settings in `jeebs:web:auth:jwt`, and no longer by `IAuthJwtProvider.ValidateToken`. If you registered your own `IAuthJwtProvider` to reject some tokens, such as revoked ones, move that check to `JwtBearerEvents.OnTokenValidated`, or those tokens will be accepted (#744).
+- **Breaking:** an app using tokens won't start if `encryptingKey` is an empty string. Remove the setting if you don't encrypt tokens (#744).
 
 ### Fixed
 
