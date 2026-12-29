@@ -58,14 +58,11 @@ public sealed class QueryParametersDictionary : Dictionary<string, object?>, IQu
 		{
 			foreach (var p in objectProperties)
 			{
-				var name = p.Name;
-				if (ContainsKey(name))
+				// keep null values: without them a clause could use another clause's parameter (#758)
+				if (!TryAdd(p.Name, p.GetValue(parameters)))
 				{
 					return false;
 				}
-
-				// keep null values: without them a clause could use another clause's parameter (#758)
-				Add(name, p.GetValue(parameters));
 			}
 
 			return true;
