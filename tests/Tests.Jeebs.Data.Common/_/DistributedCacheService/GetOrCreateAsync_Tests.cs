@@ -73,6 +73,39 @@ public class GetOrCreateAsync_Tests
 		Assert.Equal(expected, result);
 	}
 
+	[Fact]
+	public async Task Parameters_Cannot_Be_Serialised__Does_Not_Cache()
+	{
+		// Arrange
+		var (service, fetch, calls) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+
+		// Act - System.Type can't be serialised
+		_ = await service.GetOrCreateAsync(query, new { Value = typeof(int) }, fetch, expiration);
+		_ = await service.GetOrCreateAsync(query, new { Value = typeof(string) }, fetch, expiration);
+
+		// Assert
+		Assert.Equal(2, calls());
+	}
+
+	[Fact]
+	public async Task Dates_In_Same_Second__Do_Not_Share_Entry()
+	{
+		// Arrange
+		var (service, fetch, calls) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var date = new DateTime(2026, 1, 2, 3, 4, 5, DateTimeKind.Utc);
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, new { Date = date }, fetch, expiration);
+		_ = await service.GetOrCreateAsync(query, new { Date = date.AddTicks(1) }, fetch, expiration);
+
+		// Assert
+		Assert.Equal(2, calls());
+	}
+
 	public sealed record class ModelA(string Name);
 
 	public sealed record class ModelB(string Name, int Age);

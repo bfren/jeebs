@@ -147,6 +147,8 @@ services.AddDataQueryCache();
 
 Changing data doesn't clear the cache, so a query can return old results until the time is up.
 
+Queries aren't cached if their parameters are Dapper's `DynamicParameters`, include a `Jsonb`, `DbString` or table-valued parameter, or can't be turned into JSON.
+
 ## Links
 
 - [All Jeebs packages](https://github.com/bfren/jeebs#packages)

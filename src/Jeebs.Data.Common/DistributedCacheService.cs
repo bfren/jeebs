@@ -2,6 +2,8 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using System.Threading.Tasks;
 using Jeebs.Config.Db;
 using Jeebs.Functions;
@@ -15,6 +17,12 @@ namespace Jeebs.Data.Common;
 /// <param name="cache">The distributed cache instance.</param>
 public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistributedCache cache) : ICacheService
 {
+	/// <summary>
+	/// Options for serialising parameters into the cache key.
+	/// </summary>
+	private static readonly JsonSerializerOptions KeyOptions =
+		CreateKeyOptions();
+
 	/// <inheritdoc/>
 	public Task<T> GetOrCreateAsync<T>(string query, object? param, Func<Task<T>> fetch) =>
 		GetOrCreateAsync(query, param, fetch, TimeSpan.FromSeconds(dbConfig.Value.QueryCacheSeconds));
@@ -28,9 +36,15 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 			return await fetch();
 		}
 
+		// Without the parameters in the key, queries with different values would share an entry
+		if (JsonF.Serialise(param, KeyOptions) is not Ok<string>(var paramJson))
+		{
+			return await fetch();
+		}
+
 		// Check cache before fetching - the key includes the result type, because the same query can be
 		// read into different types (e.g. WordPress attachments) and must not share an entry
-		var key = $"{typeof(T).FullName}:{query}:{JsonF.Serialise(param).UnwrapOr(JsonF.Empty)}";
+		var key = $"{typeof(T).FullName}:{query}:{paramJson}";
 		var cachedString = await cache.GetStringAsync(key);
 		if (!string.IsNullOrEmpty(cachedString))
 		{
@@ -50,5 +64,16 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 		});
 
 		return value;
+	}
+
+	/// <summary>
+	/// Create the default options, but write dates in full: the default converter drops fractions of a second,
+	/// so queries for two times in the same second would share an entry (#755).
+	/// </summary>
+	private static JsonSerializerOptions CreateKeyOptions()
+	{
+		var options = JsonF.CopyOptions();
+		options.Converters.Insert(0, JsonMetadataServices.DateTimeConverter);
+		return options;
 	}
 }
