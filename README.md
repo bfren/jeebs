@@ -57,7 +57,7 @@ Each package has its own page, with what it does, how to set it up and examples.
 | [Jeebs.Auth.Data](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data) | Stores users and roles |
 | [Jeebs.Auth.Data.Clients.MySql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.MySql) | Users and roles in MySQL and MariaDB |
 | [Jeebs.Auth.Data.Clients.PostgreSql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.PostgreSql) | Users and roles in PostgreSQL |
-| [Jeebs.Auth.Data.Clients.Sqlite](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.Sqlite) | Users and roles in SQLite (doesn't work yet) |
+| [Jeebs.Auth.Data.Clients.Sqlite](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.Sqlite) | Users and roles in SQLite |
 
 ### Logging
 

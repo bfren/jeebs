@@ -13,10 +13,13 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 ### Changed
 
 - **Breaking:** `DbConnectionConfig.AdditionalSettings` is removed, and so is the `additionalProperties` setting on a database connection in `jeebsconfig.json`. Nothing used either of them. Config files are now validated against the `2026-12` schema, so delete `additionalProperties` from your connections, or the app won't start, and change the `$schema` URL to `https://schemas.bfren.dev/jeebs/application/config/2026-12.json` (#746).
+- **Breaking:** the SQLite client includes the schema in the table name, as the MySQL client does, so `new TableName("shop", "orders")` now means a table called `shop.orders`, not `orders`. If your tables have a schema, rename them in the database or remove the schema. Tables without one keep their names (#743).
+- **Breaking:** `AuthUserEntity.LastSignedIn` is no longer saved when you create or update a user, on any database, so changing a password can't overwrite a newer sign-in time. Use `UpdateLastSignInAsync` to set it (#743).
 - `Jeebs.Logging.Serilog.PostgreSql` no longer logs query parameter values, which could include password hashes (#745).
 
 ### Fixed
 
+- `Jeebs.Auth.Data.Clients.Sqlite` works: it can create users, sign them in and save when they last signed in. Run `MigrateToLatest` to update your tables (#743).
 - `VCalendar` writes the end date of an all-day event, so one lasting several days shows in full, and no longer writes a time zone for it, which iCalendar does not allow. `EventModel.End` is the last day of the event, so if your app sets it to the day after, change it (#745).
 - Saving an image as `ImageFormat.Unsupported` with the Stb driver throws `ArgumentOutOfRangeException`, instead of writing an empty file (#745).
 - The message shown when an MVC app has no error view includes the name of the missing view (#745).

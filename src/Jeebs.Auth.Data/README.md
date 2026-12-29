@@ -12,7 +12,7 @@ You also need the auth client for your database, which brings this package with 
 
 - [Jeebs.Auth.Data.Clients.MySql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.MySql)
 - [Jeebs.Auth.Data.Clients.PostgreSql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.PostgreSql)
-- [Jeebs.Auth.Data.Clients.Sqlite](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.Sqlite), which doesn't work yet
+- [Jeebs.Auth.Data.Clients.Sqlite](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.Sqlite)
 
 To let users sign in to an MVC site, use [Jeebs.Mvc.Auth](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Mvc.Auth), which registers all of this for you.
 
