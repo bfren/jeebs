@@ -35,7 +35,7 @@ public interface IQueryPostsMetaOptions : IQueryOptions<WpPostMetaId>
 	/// <remarks>
 	/// Attachments and revisions both have the status <see cref="PostStatus.Inherit"/>, so their meta is left out by
 	/// default. The status of their parent is not checked: <see cref="PostStatus.Inherit"/> also returns the meta of
-	/// those that belong to a draft or private post.
+	/// those that belong to a draft or private post, and of attachments that belong to a protected one.
 	/// </remarks>
 	Maybe<PostStatus> Status { get; init; }
 

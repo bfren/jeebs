@@ -31,6 +31,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ### Fixed
 
+- WordPress queries that filter by status or type work when another database, such as `AuthDb`, is created before the WordPress one, where they failed (#783).
 - `[Authorize(Roles = "Admin")]` works with the `jwt` scheme, where it always answered 401. A valid token for a user without the role now gets 403 (#744).
 - `Jeebs.Auth.Data.Clients.Sqlite` works: it can create users, sign them in and save when they last signed in. Run `MigrateToLatest` to update your tables, which clears any last sign-in times saved by v8 (#743).
 - `AuthRoleEntity` can be read, updated and deleted on MySQL, PostgreSQL and SQLite, whose role table had no `role_version` column. Run `MigrateToLatest` to add it. If you added the column yourself, drop it first, or the migration fails (#749).
