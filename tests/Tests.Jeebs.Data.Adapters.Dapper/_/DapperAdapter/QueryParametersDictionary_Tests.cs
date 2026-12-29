@@ -1,10 +1,12 @@
 // Jeebs: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
+using System.Data;
 using Dapper;
 using Jeebs.Config.Db;
 using Jeebs.Data.Clients.Sqlite;
 using Jeebs.Data.Common;
+using Jeebs.Data.Functions;
 using Jeebs.Data.Query;
 using Jeebs.Logging;
 
@@ -52,5 +54,29 @@ public class QueryParametersDictionary_Tests
 		// Assert
 		Assert.Equal(value, result.AssertOk());
 		Assert.Empty(cache.ReceivedCalls());
+	}
+
+	[Fact]
+	public async Task List_Of_Dictionaries__Runs_Command_For_Each()
+	{
+		// Arrange
+		var adapter = new DapperAdapter();
+		using var connection = new SqliteDbClient(adapter).GetConnection("Data Source=:memory:");
+		await connection.OpenAsync(TestContext.Current.CancellationToken);
+		using var transaction = await connection.BeginTransactionAsync(TestContext.Current.CancellationToken);
+		_ = await adapter.ExecuteAsync(connection, transaction, "CREATE TABLE t (Name TEXT)", null, CommandType.Text);
+		var param = DataF.GetDriverParameters(new[]
+		{
+			new QueryParametersDictionary { { "Name", Rnd.Str } },
+			new QueryParametersDictionary { { "Name", M.None } }
+		});
+
+		// Act
+		var result = await adapter.ExecuteAsync(
+			connection, transaction, "INSERT INTO t (Name) VALUES (@Name)", param, CommandType.Text
+		);
+
+		// Assert
+		Assert.Equal(2, result.AssertOk());
 	}
 }

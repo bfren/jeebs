@@ -51,4 +51,26 @@ public class GetDriverParameters_Tests
 			x => { Assert.Equal("Missing", x.Key); Assert.Null(x.Value); }
 		);
 	}
+
+	[Fact]
+	public void List_Of_Dictionaries__Returns_Plain_Values_For_Each()
+	{
+		// Arrange
+		var name = Rnd.Str;
+		var param = new[]
+		{
+			new QueryParametersDictionary { { "Name", name } },
+			new QueryParametersDictionary { { "Name", M.None } }
+		};
+
+		// Act
+		var result = DataF.GetDriverParameters(param);
+
+		// Assert
+		var list = Assert.IsType<IEnumerable<object>>(result, exactMatch: false);
+		Assert.Collection(list,
+			x => Assert.Equal(name, Assert.IsType<Dictionary<string, object?>>(x)["Name"]),
+			x => Assert.Null(Assert.IsType<Dictionary<string, object?>>(x)["Name"])
+		);
+	}
 }
