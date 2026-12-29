@@ -3,6 +3,7 @@
 
 using System.Net.Http;
 using Jeebs.Config;
+using Jeebs.Config.Services;
 using Jeebs.Functions;
 using Jeebs.Services.Notify;
 using Jeebs.Services.Webhook.Models;
@@ -94,7 +95,7 @@ public abstract class WebhookDriver<TConfig, TMessage> : Driver<TConfig>, IWebho
 			{
 				// Don't log the request or response: both carry the webhook URL, which is a secret
 				using var _ = request;
-				var client = Factory.CreateClient();
+				var client = Factory.CreateClient(ServicesConfig.WebhookHttpClient);
 				using var response = await client.SendAsync(request);
 				if (!response.IsSuccessStatusCode)
 				{

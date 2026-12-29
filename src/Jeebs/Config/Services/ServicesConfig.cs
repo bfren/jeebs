@@ -18,6 +18,15 @@ public sealed partial record class ServicesConfig : IOptions<ServicesConfig>
 	public static readonly string Key = JeebsConfig.Key + ":services";
 
 	/// <summary>
+	/// Name of the HTTP client that sends webhook messages, which must have no loggers.
+	/// </summary>
+	/// <remarks>
+	/// A webhook's address is a secret, and the default HTTP client loggers include it in their messages.
+	/// </remarks>
+	public const string WebhookHttpClient =
+		"webhook";
+
+	/// <summary>
 	/// Gets the console configurations.
 	/// </summary>
 	public Dictionary<string, Console.ConsoleConfig> Console { get; init; } = [];
