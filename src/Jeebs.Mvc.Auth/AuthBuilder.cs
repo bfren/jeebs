@@ -85,15 +85,16 @@ public sealed class AuthBuilder
 			opt.LoginPath = new PathString(config.LoginPath ?? "/auth/signin");
 			opt.AccessDeniedPath = new PathString(config.AccessDeniedPath ?? "/auth/denied");
 
-			// Reject previously valid and logged in users who are now deleted or disabled.
+			// Reject previously valid and logged in users who are now deleted or disabled, or whose super
+			// permission has changed. Role changes wait for the next sign-in: checking them needs another query
+			// on every request - #760
 			// A password change doesn't end the user's other sessions: Version can't be used to detect one, as it
 			// changes on every update (e.g. a rehash or a new name), so it would need a security stamp column.
 			// That isn't worth adding, as auth is to be replaced by OAuth / OIDC - #688
 			opt.Events.OnValidatePrincipal = async ctx =>
 			{
 				// Get current user ID (if set)
-				var maybeId = ctx.Principal?.GetUserId();
-				if (maybeId is not Some<AuthUserId>(var id))
+				if (ctx.Principal is not { } principal || principal.GetUserId() is not Some<AuthUserId>(var id))
 				{
 					return;
 				}
@@ -105,9 +106,9 @@ public sealed class AuthBuilder
 					return;
 				}
 
-				// Get user and reject if they do not exist or have been disabled
+				// Get user and reject if they do not exist, have been disabled, or no longer match the cookie
 				var user = await dp.User.RetrieveAsync<AuthUserEntity>(id);
-				if (!user.IsOkAnd(x => x.IsEnabled))
+				if (!user.IsOkAnd(x => x.IsEnabled && x.IsSuper == principal.IsSuper()))
 				{
 					ctx.RejectPrincipal();
 					await ctx.HttpContext.SignOutAsync(ctx.Scheme.Name);
