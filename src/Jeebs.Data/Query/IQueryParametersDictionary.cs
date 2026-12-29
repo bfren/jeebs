@@ -2,13 +2,19 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System.Collections.Generic;
+using Jeebs.Data.Functions;
 
 namespace Jeebs.Data.Query;
 
 /// <summary>
 /// Shorthand to make working with query parameters easier.
+/// A value of <c>None</c> is sent to the database as <c>NULL</c>.
 /// </summary>
-public interface IQueryParametersDictionary : IDictionary<string, object?>
+/// <remarks>
+/// The methods of <see cref="IDb"/> change the values to what a database driver can read. To give one of these to a
+/// driver or adapter directly, change it first with <see cref="DataF.GetDriverParameters(object?)"/>.
+/// </remarks>
+public interface IQueryParametersDictionary : IDictionary<string, Maybe<object>>
 {
 	/// <summary>
 	/// Merge another <see cref="IQueryParametersDictionary"/> into this one.
@@ -22,7 +28,7 @@ public interface IQueryParametersDictionary : IDictionary<string, object?>
 
 	/// <summary>
 	/// Add an anonymous object of parameters to the dictionary.
-	/// Properties must be simple key/value pairs, and one with no value is added as <see langword="null"/>.
+	/// Properties must be simple key/value pairs, and one that is <see langword="null"/> is added as <c>None</c>.
 	/// </summary>
 	/// <param name="parameters">Parameters to add.</param>
 	/// <returns>

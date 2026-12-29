@@ -3,6 +3,7 @@
 
 using System.Data;
 using System.Threading.Tasks;
+using Jeebs.Data.Functions;
 
 namespace Jeebs.Data.Common;
 
@@ -21,7 +22,7 @@ public abstract partial class Db
 	/// <inheritdoc/>
 	public Task<Result<bool>> ExecuteAsync(string query, object? param, CommandType type, IUnitOfWork unitOfWork) =>
 		R.Wrap(
-			(query, parameters: param ?? new object(), type)
+			(query, parameters: DataF.GetDriverParameters(param), type)
 		)
 		.Inspect(
 			LogQuery<bool>

@@ -101,7 +101,7 @@ public class AddWhereCustomFields_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 			y =>
 			{
 				Assert.Equal("@f0_customField0_Value", y.Key);
-				Assert.Equal(value, y.Value);
+				Assert.Equal(value, y.Value.AssertSome());
 			}
 		);
 	}
@@ -224,7 +224,7 @@ public class AddWhereCustomFields_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 			y =>
 			{
 				Assert.Equal("@f0_customField0_Value", y.Key);
-				Assert.Equal(v0, y.Value);
+				Assert.Equal(v0, y.Value.AssertSome());
 			},
 			y =>
 			{
@@ -234,7 +234,7 @@ public class AddWhereCustomFields_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 			y =>
 			{
 				Assert.Equal("@f0_customField1_Value", y.Key);
-				Assert.Equal(v1, y.Value);
+				Assert.Equal(v1, y.Value.AssertSome());
 			}
 		);
 	}

@@ -23,7 +23,8 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** an app using tokens won't start if `encryptingKey` is an empty string. Remove the setting if you don't encrypt tokens (#744).
 - **Breaking:** a query fails if two filters use the same parameter name, where they shared one value and returned the wrong rows. Names that differ only by case or an `@`, `:` or `?` prefix count as the same, and `P0`, `P1` and so on are used by the other filters. Give each parameter in a custom `Where` its own name, even if the values match (#758).
 - **Breaking:** a fluent query fails if the lambda in `Where`, `WhereIn`, `WhereNotIn` or `Sort` isn't a plain property, such as `x => x.Author.ToLower()`, where the filter or sort was ignored. `GetPropertyInfo` returns `None` for `x => !x.Active` and `x => x.Child.Name`, where it returned `Active` and `Name`, so they no longer use the wrong column (#758).
-- **Breaking:** a null value in the parameters of a custom `Where` is sent to the database as `NULL`, where it was left out. The values in `IQueryParametersDictionary` are now `object?` (#758).
+- **Breaking:** a null value in the parameters of a custom `Where` is sent to the database as `NULL`, where it was left out. The values in `IQueryParametersDictionary` are now `Maybe<object>`, where `None` means `NULL`: if you give the dictionary to a driver or an `IAdapter` yourself, call `DataF.GetDriverParameters` on it first (#758, #784).
+- **Breaking:** updated to [Wrap 3.0.0-rc.7](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.7) (with Wrap.Id.Dapper and Wrap.Testing), from 3.0.0-rc.6. `M.None` and `R.Fail` now convert correctly to a `Maybe<object>` and a `Result<object>`, where they were wrapped as values (#784).
 - **Breaking:** on a site that uses cookies, `WithJwt()` no longer makes a plain `[Authorize]` accept only tokens, which locked out users signed in with a cookie. If an action needs a token, use `[Authorize(Policy = "Token")]`, or it will accept cookies instead (#760).
 - **Breaking:** `PostsAsync` and `PreviousAndNextPostsAsync` leave out WordPress posts protected with a password, where they were returned with their content. To get them, set `IncludeProtected`, and add a `Password` property to your model (not to your `WpPostEntity` type) to tell which they are. If you implement `IQueryPostsOptions` or `IQueryPostsPartsBuilder` yourself, add the new members (#759).
 - **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password, and of their revisions. To get them, set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
@@ -93,7 +94,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 ### Platform and dependencies
 
 - Jeebs targets .NET 11, so install the .NET 11 SDK and retarget your apps to `net11.0` (#653).
-- Wrap is updated from 1.4.2 to 3.0.0-rc.6, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730, #737).
+- Wrap is updated from 1.4.2 to 3.0.0-rc.7, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730, #737, #784).
 - Constructors on the abstract types `AuthRoleModel`, `AuthUserModel<TRole>` and `RqliteDb` are now `protected`. Derived classes are unaffected (#667).
 
 ### Data

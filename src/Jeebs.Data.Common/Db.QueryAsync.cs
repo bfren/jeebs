@@ -28,7 +28,7 @@ public abstract partial class Db
 	/// <inheritdoc/>
 	public Task<Result<IEnumerable<T>>> QueryAsync<T>(string query, object? param, CommandType type, IUnitOfWork unitOfWork) =>
 		R.Wrap(
-			(query, parameters: param ?? new object(), type)
+			(query, parameters: DataF.GetDriverParameters(param), type)
 		)
 		.Inspect(
 			LogQuery<T>

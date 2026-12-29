@@ -3,6 +3,7 @@
 
 using System.Linq;
 using System.Threading.Tasks;
+using Jeebs.Data.Functions;
 
 namespace Jeebs.Data.Clients.Rqlite;
 
@@ -21,7 +22,10 @@ public abstract partial class RqliteDb : Db
 	public async Task<Result<bool>> ExecuteAsync(bool asSingleTransaction, params (string query, object param)[] commands)
 	{
 		using var c = Connect();
-		return await c.ExecuteAsync(asSingleTransaction, [.. commands])
+		return await c.ExecuteAsync(
+				asSingleTransaction,
+				[.. commands.Select(x => (x.query, DataF.GetDriverParameters(x.param)))]
+			)
 			// LastInsertId is kept per connection, so it is not reset by an UPDATE or DELETE that changes nothing
 			.MapAsync(x => x.All(r => r.RowsAffected > 0));
 	}

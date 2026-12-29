@@ -4,5 +4,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Jeebs.Data.Adapters.Dapper\Jeebs.Data.Adapters.Dapper.csproj" />
+    <ProjectReference Include="..\..\src\Jeebs.Data.Clients.Sqlite\Jeebs.Data.Clients.Sqlite.csproj" />
   </ItemGroup>
 </Project>
