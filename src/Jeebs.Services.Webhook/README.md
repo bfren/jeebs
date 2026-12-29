@@ -41,6 +41,15 @@ Register it with `AddDrivers()`, from [Jeebs.Services](https://github.com/bfren/
 
 Messages are sent in the background, so `Send` returns at once and doesn't report whether the message arrived. If it didn't, the reason is logged, without the webhook's address because that is a secret.
 
+.NET logs the address of every HTTP request, so messages are sent with an HTTP client that has no loggers. [Jeebs.Apps](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Apps) registers it for you. If your app doesn't use Jeebs.Apps, or overrides `ConfigureServices` without calling the base method, register it yourself, or the address will be logged:
+
+```csharp
+using Jeebs.Config.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+services.AddHttpClient(ServicesConfig.WebhookHttpClient).RemoveAllLoggers();
+```
+
 ## Links
 
 - [All Jeebs packages](https://github.com/bfren/jeebs#packages)

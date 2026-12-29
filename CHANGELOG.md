@@ -46,6 +46,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - `JsonCalendar` writes event times as they are, where it converted them to UTC (#757).
 - `VCalendar` marks `CREATED`, `LAST-MODIFIED` and `DTSTAMP` as UTC, as iCalendar requires. A `LastModified` with no time zone is treated as UTC (#757).
 - `DateTime.ToSortableString()` writes a date with no time zone as it is, where it shifted by the server's UTC offset. If your app passes local times with no time zone, set their `Kind` to `Local` to have them converted to UTC (#773).
+- The address of a webhook, which is a secret, is no longer logged by .NET's `HttpClient` when a message is sent. If your app doesn't use `Jeebs.Apps`, register the client yourself, as in the [README](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Webhook) (#756).
 
 ## [10.0.0-beta.12] - 2026-12-29
 
