@@ -14,8 +14,7 @@ public class QueryAsync_Tests : FluentQuery_Tests
 		var (query, _) = Setup();
 		var m0 = R.Fail(Rnd.Str);
 		var m1 = R.Fail(Rnd.Str);
-		query.Errors.Add(m0);
-		query.Errors.Add(m1);
+		query = query with { Errors = [m0, m1] };
 
 		// Act
 		var result = await query.QueryAsync<int>();

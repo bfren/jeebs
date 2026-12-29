@@ -12,7 +12,7 @@ public class Where_Tests1 : FluentQuery_Tests
 	{
 		// Arrange
 		var (query, v) = Setup();
-		query.Errors.Add(R.Fail(Rnd.Str));
+		query = query with { Errors = [R.Fail(Rnd.Str)] };
 
 		// Act
 		var r0 = query.Where(nameof(TestEntity.Foo), Compare.Like, Rnd.Str);
@@ -94,7 +94,7 @@ public class Where_Tests1 : FluentQuery_Tests
 	}
 
 	[Fact]
-	public void Unable_To_Get_Column__Adds_Error__Returns_Original_Query()
+	public void Unable_To_Get_Column__Adds_Error__Returns_New_Query()
 	{
 		// Arrange
 		var (query, _) = Setup();
@@ -106,7 +106,7 @@ public class Where_Tests1 : FluentQuery_Tests
 		var fluent = Assert.IsType<FluentQuery<TestEntity, TestId>>(result);
 		var single = Assert.Single(fluent.Errors);
 		Assert.Equal("Column with alias '{Alias}' not found in table '{Table}'.", single.Message);
-		Assert.Same(query, fluent);
+		Assert.NotSame(query, fluent);
 	}
 
 	[Fact]
@@ -124,5 +124,21 @@ public class Where_Tests1 : FluentQuery_Tests
 		var single = Assert.Single(fluent.Errors);
 		Assert.Equal("Unable to get PropertyInfo for alias selector.", single.Message);
 		run.AssertFailure();
+	}
+
+	[Fact]
+	public async Task Unable_To_Get_Column__Original_Query_Still_Runs()
+	{
+		// Arrange
+		var (query, _) = Setup();
+		var original = Assert.IsType<FluentQuery<TestEntity, TestId>>(query.Where(x => x.Foo, Compare.Equal, Rnd.Str));
+
+		// Act
+		_ = original.Where(Rnd.Str, Compare.LessThan, Rnd.Guid);
+		var result = await original.CountAsync();
+
+		// Assert
+		Assert.Empty(original.Errors);
+		result.AssertOk();
 	}
 }

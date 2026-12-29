@@ -12,7 +12,7 @@ public class Sort_Tests : FluentQuery_Tests
 	{
 		// Arrange
 		var (query, v) = Setup();
-		query.Errors.Add(R.Fail(Rnd.Str));
+		query = query with { Errors = [R.Fail(Rnd.Str)] };
 
 		// Act
 		var r0 = query.Sort(nameof(TestEntity.Foo), SortOrder.Ascending);
@@ -57,7 +57,7 @@ public class Sort_Tests : FluentQuery_Tests
 	[Theory]
 	[InlineData(SortOrder.Ascending)]
 	[InlineData(SortOrder.Descending)]
-	public void Unable_To_Get_Column__Adds_Error__Returns_Original_Query(SortOrder order)
+	public void Unable_To_Get_Column__Adds_Error__Returns_New_Query(SortOrder order)
 	{
 		// Arrange
 		var (query, _) = Setup();
@@ -70,7 +70,7 @@ public class Sort_Tests : FluentQuery_Tests
 		var fluent = Assert.IsType<FluentQuery<TestEntity, TestId>>(result);
 		var single = Assert.Single(fluent.Errors);
 		Assert.Equal("Column with alias '{Alias}' not found in table '{Table}'.", single.Message);
-		Assert.Same(query, fluent);
+		Assert.NotSame(query, fluent);
 	}
 
 	[Fact]
@@ -102,6 +102,22 @@ public class Sort_Tests : FluentQuery_Tests
 		var result = await original.CountAsync();
 
 		// Assert
+		result.AssertOk();
+	}
+
+	[Fact]
+	public async Task Unable_To_Get_Column__Original_Query_Still_Runs()
+	{
+		// Arrange
+		var (query, _) = Setup();
+		var original = Assert.IsType<FluentQuery<TestEntity, TestId>>(query.Where(x => x.Foo, Compare.Equal, Rnd.Str));
+
+		// Act
+		_ = original.Sort(Rnd.Str, SortOrder.Ascending);
+		var result = await original.CountAsync();
+
+		// Assert
+		Assert.Empty(original.Errors);
 		result.AssertOk();
 	}
 }
