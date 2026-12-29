@@ -58,6 +58,36 @@ public class ToParts_Tests : ToParts_Tests<PostsOptions, IQueryPostsPartsBuilder
 		builder.Received().AddWhereStatus(Qp, status);
 	}
 
+	[Fact]
+	public void IncludeProtected_Not_Set_Calls_Builder_AddWhereNotProtected()
+	{
+		// Arrange
+		var (options, builder) = Setup();
+
+		// Act
+		options.ToParts<TestModel>();
+
+		// Assert
+		builder.Received().AddWhereNotProtected(Qp);
+	}
+
+	[Fact]
+	public void IncludeProtected_True_Does_Not_Call_Builder_AddWhereNotProtected()
+	{
+		// Arrange
+		var (options, builder) = Setup();
+		var opt = options with
+		{
+			IncludeProtected = true
+		};
+
+		// Act
+		opt.ToParts<TestModel>();
+
+		// Assert
+		builder.DidNotReceiveWithAnyArgs().AddWhereNotProtected(Qp);
+	}
+
 	[Theory]
 	[InlineData(null)]
 	[InlineData("")]
