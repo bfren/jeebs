@@ -16,7 +16,7 @@ namespace Jeebs.Data.Query;
 /// Names that a database could read as the same parameter count as one name: they are compared without case, and
 /// without the <c>@</c>, <c>:</c> or <c>?</c> prefix.
 /// </remarks>
-public sealed class QueryParametersDictionary : Dictionary<string, object?>, IQueryParametersDictionary
+public sealed class QueryParametersDictionary : Dictionary<string, Maybe<object>>, IQueryParametersDictionary
 {
 	/// <summary>
 	/// Create an empty dictionary.
@@ -59,7 +59,7 @@ public sealed class QueryParametersDictionary : Dictionary<string, object?>, IQu
 			foreach (var p in objectProperties)
 			{
 				// keep null values: without them a clause could use another clause's parameter (#758)
-				if (!TryAdd(p.Name, p.GetValue(parameters)))
+				if (!TryAdd(p.Name, M.Wrap(p.GetValue(parameters))))
 				{
 					return false;
 				}

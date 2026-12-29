@@ -3,6 +3,7 @@
 
 using System.Text.Json;
 using System.Threading.Tasks;
+using Jeebs.Data.Functions;
 
 namespace Jeebs.Data.Clients.Rqlite;
 
@@ -13,7 +14,7 @@ public abstract partial class RqliteDb : Db
 	{
 		using var c = Connect();
 		return await c.ExecuteAsync(
-			query, param ?? new()
+			query, DataF.GetDriverParameters(param)
 		)
 		.BindAsync(
 			x => JsonSerializer.Deserialize<TId>(x.LastInsertId, Factory.JsonOptions) switch

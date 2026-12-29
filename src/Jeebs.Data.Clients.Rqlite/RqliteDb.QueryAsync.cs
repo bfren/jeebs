@@ -18,7 +18,7 @@ public abstract partial class RqliteDb : Db
 	public override async Task<Result<IEnumerable<T>>> QueryAsync<T>(string query, object? param)
 	{
 		using var c = Connect();
-		return await c.QueryAsync<T>(query, param ?? new())
+		return await c.QueryAsync<T>(query, DataF.GetDriverParameters(param))
 			.MapAsync(x => x.AsEnumerable());
 	}
 
