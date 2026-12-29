@@ -30,6 +30,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password, and of their revisions. To get them, set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
 - **Breaking:** `PostsMetaAsync` returns only the custom fields of published WordPress posts, where it included drafts, private posts and posts in the bin. For another status, set `Status`: use `PostStatus.Inherit` for attachments, or `M.None` for any status. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#783).
 - **Breaking:** `MathsF` is removed, as nothing used it and it returned wrong numbers: `Factorial` was wrong above 20, and `Combinations` and `Permutations` used it. If your app uses it, write your own with `BigInteger` (#762).
+- **Breaking:** an `ImmutableList` no longer equals a `PagedList`, a `ColumnList` or your own record that inherits from it, even with the same items, where the answer depended on which list came first. To compare only the items, use `SequenceEqual` (#788).
 
 ### Fixed
 
@@ -157,10 +158,11 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - `WpDb` registers `BooleanTypeHandler`, so `IsApproved` and `Visible` read correctly: text is true only for `1`, `y`, `yes` or `true`. Dapper's handlers are global, so it applies to every database in the app, where real booleans and numbers read as before (#677).
 - `AuthorIsSubscribed` (a plugin's column) and `IsAutoloaded` are removed from the comment and option entities and tables (#677).
 
-### Functions
+### Functions and collections
 
 - `VersionF.GetJeebsVersionAsync()` is replaced by the property `VersionF.JeebsVersion`, which reads the version from the assembly (#717).
 - `MathsF` is removed, as nothing used it and it returned wrong numbers for larger values. If your app uses it, write your own with `BigInteger` (#762).
+- An `ImmutableList` never equals a `PagedList`, a `ColumnList` or your own record that inherits from it, even with the same items. To compare only the items, use `SequenceEqual` (#788).
 - `ThreadF.FireAndForget(Action)` is removed. Use `FireAndForget(Func<Task>)`, or the overload with `onError` (#610).
 - `string.ToASCII()` is renamed `ToHtmlEntities()`, and encodes every character instead of turning non-ASCII into `?` (#626).
 - `ReplaceNonLetter()` with no argument also removes digits and underscores, which changes `ToPascalCase` and `ToCamelCase` for input that has them (#673).
