@@ -22,7 +22,7 @@ public sealed class SqliteDbClient : Jeebs.Data.Clients.Sqlite.SqliteDbClient, I
 	public string GetUpdateUserLastSignInQuery() =>
 		$@"
 			UPDATE ""{AuthDb.Schema}.{AuthUserTable.TableName}""
-			SET ""{new AuthUserTable().LastSignedIn}"" = strftime('%Y-%m-%d %H:%M:%SZ', 'now')
+			SET ""{new AuthUserTable().LastSignedIn}"" = datetime('now') || 'Z'
 			WHERE ""{new AuthUserTable().Id}"" = @id
 			RETURNING *;
 		";
