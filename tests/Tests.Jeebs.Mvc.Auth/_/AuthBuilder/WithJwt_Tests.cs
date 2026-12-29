@@ -8,6 +8,8 @@ using Jeebs.Auth.Jwt.Constants;
 using Jeebs.Auth.Jwt.Functions;
 using Jeebs.Config.Web.Auth;
 using Jeebs.Config.Web.Auth.Jwt;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -39,15 +41,50 @@ public class WithJwt_Tests
 	/// Send a request through the authentication and authorisation middleware, as <see cref="AuthBuilder"/>
 	/// configures them, to an endpoint with <paramref name="attributes"/>.
 	/// </summary>
-	private static async Task<HttpContext> SendAsync(
+	private static Task<HttpContext> SendAsync(
 		JwtConfig config,
 		string? authorizationHeader,
 		params AuthorizeAttribute[] attributes
+	) =>
+		SendAsync(
+			services => new AuthBuilder(
+				services,
+				new AuthConfig { Enabled = true, Scheme = AuthScheme.Jwt, Jwt = config }
+			),
+			authorizationHeader,
+			null,
+			attributes
+		);
+
+	/// <summary>
+	/// Send a request to a site that uses cookies and also calls <see cref="AuthBuilder.WithJwt"/>.
+	/// </summary>
+	private static Task<HttpContext> SendToCookieSiteAsync(
+		JwtConfig config,
+		string? authorizationHeader,
+		ClaimsIdentity? cookie,
+		params AuthorizeAttribute[] attributes
+	) =>
+		SendAsync(
+			services => new AuthBuilder(
+				services,
+				new AuthConfig { Enabled = true, Scheme = AuthScheme.Cookies, Jwt = config }
+			).WithJwt(),
+			authorizationHeader,
+			cookie,
+			attributes
+		);
+
+	private static async Task<HttpContext> SendAsync(
+		Func<IServiceCollection, AuthBuilder> addAuth,
+		string? authorizationHeader,
+		ClaimsIdentity? cookie,
+		AuthorizeAttribute[] attributes
 	)
 	{
 		// Services
 		var services = new ServiceCollection().AddLogging().AddRouting();
-		_ = new AuthBuilder(services, new AuthConfig { Enabled = true, Scheme = AuthScheme.Jwt, Jwt = config });
+		_ = addAuth(services);
 		await using var provider = services.BuildServiceProvider();
 		await using var scope = provider.CreateAsyncScope();
 
@@ -68,6 +105,16 @@ public class WithJwt_Tests
 		if (authorizationHeader is not null)
 		{
 			context.Request.Headers.Authorization = authorizationHeader;
+		}
+
+		// Sign in with a separate request, and send its cookie with this one - it needs its own scope,
+		// as the cookie handler is kept for the whole scope and stays tied to the first request it is used for
+		if (cookie is not null)
+		{
+			await using var signInScope = provider.CreateAsyncScope();
+			var signIn = new DefaultHttpContext { RequestServices = signInScope.ServiceProvider };
+			await signIn.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new(cookie));
+			context.Request.Headers.Cookie = signIn.Response.Headers.SetCookie.ToString().Split(';')[0];
 		}
 
 		await app.Build()(context);
@@ -162,6 +209,61 @@ public class WithJwt_Tests
 
 		// Act
 		var result = await SendAsync(config, $"Bearer {token}", GetAttributes(roles));
+
+		// Assert
+		Assert.Equal(StatusCodes.Status401Unauthorized, result.Response.StatusCode);
+	}
+
+	[Theory]
+	[MemberData(nameof(Attributes))]
+	public async Task Cookie_Site__Signed_In_With_Cookie__Returns_200(string?[] roles)
+	{
+		// Arrange
+
+		// Act
+		var result = await SendToCookieSiteAsync(GetConfig(), null, GetIdentity(Role), GetAttributes(roles));
+
+		// Assert
+		// If WithJwt() changed the default policy, [Authorize] would only accept tokens - #760
+		Assert.Equal(StatusCodes.Status200OK, result.Response.StatusCode);
+	}
+
+	[Fact]
+	public async Task Cookie_Site__Not_Signed_In__Redirects_To_Sign_In()
+	{
+		// Arrange
+
+		// Act
+		var result = await SendToCookieSiteAsync(GetConfig(), null, null, GetAttributes([null]));
+
+		// Assert
+		Assert.Equal(StatusCodes.Status302Found, result.Response.StatusCode);
+		Assert.Contains("/auth/signin", result.Response.Headers.Location.ToString(), StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public async Task Cookie_Site__Token_Policy__Valid_Token__Returns_200()
+	{
+		// Arrange
+		var config = GetConfig();
+		var header = $"Bearer {GetToken(config)}";
+
+		// Act
+		var result = await SendToCookieSiteAsync(config, header, null, new AuthorizeAttribute("Token"));
+
+		// Assert
+		Assert.Equal(StatusCodes.Status200OK, result.Response.StatusCode);
+	}
+
+	[Fact]
+	public async Task Cookie_Site__Token_Policy__Signed_In_With_Cookie__Returns_401()
+	{
+		// Arrange
+
+		// Act
+		var result = await SendToCookieSiteAsync(
+			GetConfig(), null, GetIdentity(Role), new AuthorizeAttribute("Token")
+		);
 
 		// Assert
 		Assert.Equal(StatusCodes.Status401Unauthorized, result.Response.StatusCode);
