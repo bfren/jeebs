@@ -14,6 +14,10 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 - `Jeebs.Logging.Serilog.PostgreSql` no longer logs query parameter values, which could include password hashes (#745).
 
+### Fixed
+
+- `VCalendar` writes the end date of an all-day event, so one lasting several days shows in full, and no longer writes a time zone for it, which iCalendar does not allow. `EventModel.End` is the last day of the event, so if your app sets it to the day after, change it (#745).
+
 ## [10.0.0-beta.12] - 2026-12-29
 
 ### Changed

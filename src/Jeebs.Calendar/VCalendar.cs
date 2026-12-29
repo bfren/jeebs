@@ -113,7 +113,9 @@ public class VCalendar(CalendarModel calendar, string tzid) : CalendarBase(calen
 
 		if (e.IsAllDay)
 		{
-			builder.AppendMax75($"DTSTART;TZID={tzid};VALUE=DATE:{Format(e.Start, false)}");
+			// A date with no time can't have a time zone, and DTEND is the day after the last day (RFC 5545) - #745
+			builder.AppendMax75($"DTSTART;VALUE=DATE:{Format(e.Start, false)}");
+			builder.AppendMax75($"DTEND;VALUE=DATE:{Format(e.End.AddDays(1), false)}");
 		}
 		else
 		{
