@@ -142,7 +142,7 @@ public class TryAdd_Tests
 	}
 
 	[Fact]
-	public void Keeps_Null_Values()
+	public void Null_Value__Adds_None()
 	{
 		// Arrange
 		var parameters = new QueryParametersDictionary();
@@ -154,7 +154,7 @@ public class TryAdd_Tests
 		Assert.True(result);
 		var single = Assert.Single(parameters);
 		Assert.Equal("Value", single.Key);
-		Assert.Null(single.Value);
+		single.Value.AssertNone();
 	}
 
 	[Fact]

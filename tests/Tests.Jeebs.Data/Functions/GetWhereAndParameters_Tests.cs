@@ -147,7 +147,7 @@ Assert.Single(where);
 		Assert.Equal($"--{name}-- cmp (~P0)", x);
 		var single = Assert.Single(param);
 		Assert.Equal("P0", single.Key);
-		Assert.Equal(value, single.Value);
+		Assert.Equal(value, single.Value.AssertSome());
 	}
 
 	[Fact]
