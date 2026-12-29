@@ -3,6 +3,7 @@
 
 using Jeebs.Collections;
 using Jeebs.WordPress.Entities.Ids;
+using Jeebs.WordPress.Enums;
 
 namespace Jeebs.WordPress.Query.Options;
 
@@ -24,6 +25,10 @@ public abstract record class PostsMetaOptions : Options<WpPostMetaId>, IQueryPos
 
 	/// <inheritdoc/>
 	public string? Key { get; init; }
+
+	/// <inheritdoc/>
+	public Maybe<PostStatus> Status { get; init; } =
+		PostStatus.Publish;
 
 	/// <inheritdoc/>
 	public bool IncludeProtected { get; init; }

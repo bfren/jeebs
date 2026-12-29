@@ -2,7 +2,6 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System;
-using System.Globalization;
 using System.Linq;
 using System.Text;
 using Jeebs.Collections;
@@ -321,12 +320,4 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 		// Add to main WHERE clause
 		return AddWhereCustom(parts, customFieldWhere.ToString(), customFieldParameters);
 	}
-
-	/// <summary>
-	/// Return a prefix for the parameter names of the next custom filter, as a query fails if two filters share a
-	/// name, and these methods can be called more than once (#758).
-	/// </summary>
-	/// <param name="parts">QueryParts.</param>
-	private static string GetParameterPrefix(QueryParts parts) =>
-		string.Create(CultureInfo.InvariantCulture, $"f{parts.WhereCustom.Count}_");
 }

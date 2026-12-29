@@ -37,9 +37,10 @@ public static partial class QueryPostsF
 				{
 					var ids = posts.Select(p => p.Id).ToImmutableList();
 
-					// The posts have already been returned, so get their meta even if they are protected - #782
+					// The posts have already been returned, so get their meta even if they are protected (#782), and
+					// whatever their status (#783)
 					var meta = QueryPostsMetaF.ExecuteAsync<PostMeta>(
-						db, unitOfWork, opt => opt with { PostIds = ids, IncludeProtected = true }
+						db, unitOfWork, opt => opt with { PostIds = ids, Status = M.None, IncludeProtected = true }
 					);
 
 					return from postMeta in meta
