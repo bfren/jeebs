@@ -66,4 +66,15 @@ public sealed class PostsMetaPartsBuilder : PartsBuilder<WpPostMetaId>, IQueryPo
 		// Return
 		return parts;
 	}
+
+	/// <inheritdoc/>
+	public Result<QueryParts> AddWhereNotProtected(QueryParts parts) =>
+		// LIKE, because MySQL ignores trailing spaces with =, so a password of only spaces would count as empty - #759
+		AddWhereCustom(
+			parts,
+			$"NOT EXISTS (SELECT 1 FROM {__(T.Posts)} " +
+			$"WHERE {__(T.Posts, p => p.Id)} = {__(T.PostsMeta, pm => pm.PostId)} " +
+			$"AND {__(T.Posts, p => p.Password)} NOT LIKE '')",
+			new QueryParametersDictionary()
+		);
 }

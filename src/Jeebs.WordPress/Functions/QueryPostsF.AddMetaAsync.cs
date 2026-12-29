@@ -36,7 +36,13 @@ public static partial class QueryPostsF
 				fOk: x =>
 				{
 					var ids = posts.Select(p => p.Id).ToImmutableList();
-					return from postMeta in QueryPostsMetaF.ExecuteAsync<PostMeta>(db, unitOfWork, opt => opt with { PostIds = ids })
+
+					// The posts have already been returned, so get their meta even if they are protected - #782
+					var meta = QueryPostsMetaF.ExecuteAsync<PostMeta>(
+						db, unitOfWork, opt => opt with { PostIds = ids, IncludeProtected = true }
+					);
+
+					return from postMeta in meta
 						   from withMeta in SetMeta(posts, [.. postMeta], x)
 						   select posts;
 				},

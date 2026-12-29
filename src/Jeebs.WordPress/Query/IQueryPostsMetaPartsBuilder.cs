@@ -24,4 +24,10 @@ public interface IQueryPostsMetaPartsBuilder : IQueryPartsBuilder<WpPostMetaId>
 	/// <param name="parts">QueryParts.</param>
 	/// <param name="key">Meta Key.</param>
 	Result<QueryParts> AddWhereKey(QueryParts parts, string? key);
+
+	/// <summary>
+	/// Add Where the meta's post is not protected with a password.
+	/// </summary>
+	/// <param name="parts">QueryParts.</param>
+	Result<QueryParts> AddWhereNotProtected(QueryParts parts);
 }

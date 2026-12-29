@@ -26,4 +26,9 @@ public interface IQueryPostsMetaOptions : IQueryOptions<WpPostMetaId>
 	/// Gets the only key to return.
 	/// </summary>
 	string? Key { get; init; }
+
+	/// <summary>
+	/// Gets whether to include the meta of posts protected with a password - default is <see langword="false"/>.
+	/// </summary>
+	bool IncludeProtected { get; init; }
 }
