@@ -63,12 +63,17 @@ public class ToParts_Tests : ToParts_Tests<PostsOptions, IQueryPostsPartsBuilder
 	{
 		// Arrange
 		var (options, builder) = Setup();
+		var type = PostType.Revision;
+		var opt = options with
+		{
+			Type = type
+		};
 
 		// Act
-		options.ToParts<TestModel>();
+		opt.ToParts<TestModel>();
 
 		// Assert
-		builder.Received().AddWhereNotProtected(Qp);
+		builder.Received().AddWhereNotProtected(Qp, type);
 	}
 
 	[Fact]
@@ -85,7 +90,7 @@ public class ToParts_Tests : ToParts_Tests<PostsOptions, IQueryPostsPartsBuilder
 		opt.ToParts<TestModel>();
 
 		// Assert
-		builder.DidNotReceiveWithAnyArgs().AddWhereNotProtected(Qp);
+		builder.DidNotReceiveWithAnyArgs().AddWhereNotProtected(Qp, PostType.Post);
 	}
 
 	[Theory]
