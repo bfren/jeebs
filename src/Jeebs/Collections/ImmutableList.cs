@@ -80,15 +80,18 @@ public record class ImmutableList<T> : IImmutableList<T>, IEquatable<ImmutableLi
 		GetEnumerator();
 
 	/// <summary>
-	/// Compare sequences.
+	/// Compare the type and items of two lists.
 	/// </summary>
 	/// <param name="other">Another list to compare with this one.</param>
-	/// <returns>True if this list and <paramref name="other"/> contain the same items in the same order.</returns>
+	/// <returns>
+	/// <see langword="true"/> if this list and <paramref name="other"/> are the same type of list and contain the same
+	/// items in the same order, otherwise <see langword="false"/>.
+	/// </returns>
 	public virtual bool Equals(ImmutableList<T>? other) =>
 		other switch
 		{
 			ImmutableList<T> x =>
-				List.SequenceEqual(x.List),
+				EqualityContract == x.EqualityContract && List.SequenceEqual(x.List),
 
 			_ =>
 				false
