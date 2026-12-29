@@ -24,6 +24,6 @@ public class AddWhereNotProtected_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 		var result = builder.AddWhereNotProtected(v.Parts).Unwrap();
 
 		// Assert
-		AssertWhere(v.Parts, result, Post.Password, Compare.Equal, string.Empty);
+		AssertWhere(v.Parts, result, Post.Password, Compare.Like, string.Empty);
 	}
 }
