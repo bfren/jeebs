@@ -5,6 +5,7 @@ using System.Net;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using Jeebs.Functions;
+using Jeebs.Logging;
 using Jeebs.Mvc.Enums;
 using Jeebs.Mvc.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -47,8 +48,12 @@ public record class Op<T> : Op, IOp<T>
 
 	/// <summary>
 	/// Alert message - if not set, a success alert when the operation succeeded, or an error alert built from
-	/// the failure message.
+	/// the failure message. A failure with an exception gives a general error alert instead.
 	/// </summary>
+	/// <remarks>
+	/// The message is sent to the browser, and the text of a failure with an exception can hold private details, such
+	/// as the SQL of a failed query. <see cref="ExecuteResultAsync(ActionContext)"/> logs that failure in full.
+	/// </remarks>
 	public Alert Message
 	{
 		get => field switch
@@ -59,7 +64,14 @@ public record class Op<T> : Op, IOp<T>
 			_ =>
 				Result.Match(
 					fOk: _ => Alert.Success(nameof(AlertType.Success)),
-					fFail: r => Alert.Error(F.Format(r.Message, r.Args))
+					fFail: f => Alert.Error(f.Exception switch
+					{
+						null =>
+							F.Format(f.Message, f.Args),
+
+						_ =>
+							GeneralError
+					})
 				)
 		};
 		init;
@@ -92,9 +104,21 @@ public record class Op<T> : Op, IOp<T>
 
 	private Maybe<int> statusCode = M.None;
 
-	/// <inheritdoc cref="ActionResult.ExecuteResultAsync(ActionContext)"/>
+	/// <summary>
+	/// Send the result as JSON. A failure with an exception is also logged, if <see cref="ILog{TContext}"/> is
+	/// registered.
+	/// </summary>
+	/// <param name="context">Action context.</param>
 	public override Task ExecuteResultAsync(ActionContext context)
 	{
+		var services = context.HttpContext.RequestServices;
+
+		// Message hides the text of these failures, so the log is the only place to find it (#761)
+		if (Result is Failure { Exception: not null } failure)
+		{
+			services.GetService<ILog<Op>>()?.Failure(failure);
+		}
+
 		// Create MVC JsonResult from this result's properties
 		var jsonResult = new JsonResult(this, JsonF.CopyOptions())
 		{
@@ -103,7 +127,6 @@ public record class Op<T> : Op, IOp<T>
 		};
 
 		// Get result executor
-		var services = context.HttpContext.RequestServices;
 		var executor = services.GetRequiredService<IActionResultExecutor<JsonResult>>();
 
 		// Execute JsonResult
@@ -116,6 +139,12 @@ public record class Op<T> : Op, IOp<T>
 /// </summary>
 public abstract record class Op : IOp
 {
+	/// <summary>
+	/// Shown instead of the text of a failure that has an exception.
+	/// </summary>
+	internal const string GeneralError =
+		"Sorry, something went wrong.";
+
 	/// <inheritdoc/>
 	public abstract bool Success { get; }
 
@@ -135,7 +164,7 @@ public abstract record class Op : IOp
 		new Op<bool>(false) { Message = Alert.Error(message) };
 
 	/// <summary>
-	/// Create an error result with a failure message.
+	/// Create an error result with a failure message - or a general message, if the failure has an exception.
 	/// </summary>
 	/// <param name="failure">Failure value.</param>
 	public static Op Error(Failure failure) =>

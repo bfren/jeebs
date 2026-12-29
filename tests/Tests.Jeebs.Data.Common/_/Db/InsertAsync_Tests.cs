@@ -76,4 +76,22 @@ public class InsertAsync_Tests : Db_Setup
 		// Assert
 		_ = result.AssertFailure(message);
 	}
+
+	[Fact]
+	public async Task Returns_Null__Failure_Does_Not_Include_Query()
+	{
+		// Arrange
+		// a failure without an exception can be shown to visitors, who must not see the query
+		var (db, v) = Setup();
+		var query = Rnd.Guid.ToString();
+		v.Client.Adapter.ExecuteAsync<string?>(v.Connection, v.Transaction, Arg.Any<string>(), Arg.Any<object?>(), Arg.Any<CommandType>())
+			.Returns(R.Wrap<string?>(null));
+
+		// Act
+		var result = await db.InsertAsync<string?>(query, null, CommandType.Text, v.UnitOfWork);
+
+		// Assert
+		var failure = result.AssertFailure();
+		Assert.DoesNotContain(query, F.Format(failure.Message, failure.Args), StringComparison.Ordinal);
+	}
 }

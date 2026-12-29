@@ -40,6 +40,8 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - WordPress posts with a `TermList` are cached, where the query ran again every time. The model needs a parameterless constructor and an empty list as its default value, as in the README (#755).
 - A failed `Where` or `Sort` no longer breaks the fluent query it was called on, only the query it returns. If your app ignores the returned query and runs the original, it won't see the error any more, so use the returned one (#766).
 - A user who is given or loses super permission is signed out of their cookie at their next request, where they kept the old permission while the cookie lasted. If your app adds the `IsSuper` claim itself for a user who isn't super in the database, they will be signed out every time, so use your own claim instead (#760).
+- An `Op` holding a failure with an exception sends "Sorry, something went wrong." to the browser and logs the full failure, where it sent the failure's text, such as the SQL of a failed query. To show something else, set your own message (#761).
+- The subject of an `<email>` link is encoded, where one such as "Q&A" was cut short at the `&`. If your app encodes the subject itself, stop, or it will be encoded twice (#761).
 
 ## [10.0.0-beta.12] - 2026-12-29
 

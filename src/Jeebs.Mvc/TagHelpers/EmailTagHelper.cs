@@ -1,6 +1,7 @@
 // Jeebs: Rapid Application Development for .NET
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
+using System;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Razor.TagHelpers;
@@ -57,7 +58,7 @@ public sealed class EmailTagHelper : UrlResolutionTagHelper
 		var href = "mailto:" + To;
 		if (!string.IsNullOrEmpty(Subject))
 		{
-			href += "?Subject=" + Subject;
+			href += "?Subject=" + Uri.EscapeDataString(Subject);
 		}
 
 		// Encode href / display text

@@ -82,6 +82,8 @@ var saved = Op.Create(42);
 var failed = Op.Error("The book could not be saved.");
 ```
 
+If the result is a failure with an exception, such as a failed query, the message is "Sorry, something went wrong." and the full failure is logged, so visitors don't see your SQL. To show something else, set your own message.
+
 ## Links
 
 - [All Jeebs packages](https://github.com/bfren/jeebs#packages)
