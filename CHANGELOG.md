@@ -31,6 +31,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - Saving an image as `ImageFormat.Unsupported` with the Stb driver throws `ArgumentOutOfRangeException`, instead of writing an empty file (#745).
 - The message shown when an MVC app has no error view includes the name of the missing view (#745).
 - The query cache no longer returns rows fetched with different parameter values. Queries using Dapper's `DynamicParameters`, or a `Jsonb`, `DbString` or table-valued parameter, are no longer cached, and dates that differ by less than a second are cached separately (#755).
+- WordPress posts with a `TermList` are cached, where the query ran again every time. The model needs a parameterless constructor and a default value for the list, as in the README (#755).
 
 ## [10.0.0-beta.12] - 2026-12-29
 

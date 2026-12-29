@@ -2,7 +2,9 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System;
+using System.Collections.Generic;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading.Tasks;
 using Jeebs.Config.Db;
@@ -22,6 +24,12 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 	/// </summary>
 	private static readonly JsonSerializerOptions KeyOptions =
 		CreateKeyOptions();
+
+	/// <summary>
+	/// Options for storing values in the cache and reading them back.
+	/// </summary>
+	private static readonly JsonSerializerOptions ValueOptions =
+		CreateValueOptions();
 
 	/// <inheritdoc/>
 	public Task<T> GetOrCreateAsync<T>(string query, object? param, Func<Task<T>> fetch) =>
@@ -48,7 +56,7 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 		var cachedString = await cache.GetStringAsync(key);
 		if (!string.IsNullOrEmpty(cachedString))
 		{
-			var cachedValue = JsonF.Deserialise<T>(cachedString);
+			var cachedValue = JsonF.Deserialise<T>(cachedString, ValueOptions);
 			if (cachedValue is Ok<T>(var x))
 			{
 				return x;
@@ -57,7 +65,7 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 
 		// Not cached so fetch and store
 		var value = await fetch();
-		var json = JsonF.Serialise(value).UnwrapOr(JsonF.Empty);
+		var json = JsonF.Serialise(value, ValueOptions).UnwrapOr(JsonF.Empty);
 		await cache.SetStringAsync(key, json, new DistributedCacheEntryOptions
 		{
 			AbsoluteExpirationRelativeToNow = relativeExpiration
@@ -75,5 +83,34 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 		var options = JsonF.CopyOptions();
 		options.Converters.Insert(0, JsonMetadataServices.DateTimeConverter);
 		return options;
+	}
+
+	/// <summary>
+	/// Create the default options, but add to the existing list when a property's list type has no parameterless
+	/// constructor (e.g. the WordPress <c>TermList</c>), because the serialiser can't create a new one (#755).
+	/// </summary>
+	private static JsonSerializerOptions CreateValueOptions()
+	{
+		var options = JsonF.CopyOptions();
+		options.TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { PopulateLists } };
+		return options;
+
+		// Setting PreferredObjectCreationHandling instead would do this for every property, which adds cached items
+		// to a list's default ones, and changes default objects that are shared between models
+		static void PopulateLists(JsonTypeInfo type)
+		{
+			foreach (var property in type.Properties)
+			{
+				if (property.Get is not null && IsListWithoutParameterlessConstructor(property.PropertyType))
+				{
+					property.ObjectCreationHandling = JsonObjectCreationHandling.Populate;
+				}
+			}
+		}
+
+		static bool IsListWithoutParameterlessConstructor(Type type) =>
+			type.BaseType is { IsGenericType: true } baseType
+			&& baseType.GetGenericTypeDefinition() == typeof(List<>)
+			&& type.GetConstructor(Type.EmptyTypes) is null;
 	}
 }
