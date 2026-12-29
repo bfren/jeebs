@@ -10,6 +10,10 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 - Each package now has its own README, shown on NuGet, and the main README lists every package (#160).
 
+### Changed
+
+- `Jeebs.Logging.Serilog.PostgreSql` no longer logs query parameter values, which could include password hashes (#745).
+
 ## [10.0.0-beta.12] - 2026-12-29
 
 ### Changed
