@@ -89,4 +89,19 @@ public class Sort_Tests : FluentQuery_Tests
 		Assert.Equal("Unable to get PropertyInfo for alias selector.", single.Message);
 		run.AssertFailure();
 	}
+
+	[Fact]
+	public async Task Selector_Is_Not_A_Property__Original_Query_Still_Runs()
+	{
+		// Arrange
+		var (query, _) = Setup();
+		var original = query.Where(x => x.Foo, Compare.Equal, Rnd.Str);
+
+		// Act
+		_ = original.Sort(x => x.Foo + "-", SortOrder.Ascending);
+		var result = await original.CountAsync();
+
+		// Assert
+		result.AssertOk();
+	}
 }
