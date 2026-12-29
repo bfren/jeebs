@@ -22,7 +22,10 @@ public sealed partial record class FluentQuery<TEntity, TId> : IFluentQuery<TEnt
 	/// <summary>
 	/// Gets the list of errors encountered while building.
 	/// </summary>
-	internal IList<Failure> Errors { get; private init; } = [];
+	/// <remarks>
+	/// Read-only because copies of the query share it: use <see cref="WithError(Failure)"/> to add an error (#766).
+	/// </remarks>
+	internal IReadOnlyList<Failure> Errors { get; init; }
 
 	/// <summary>
 	/// Gets the log (with the context of FluentQuery{TEntity, TId}).
@@ -49,9 +52,9 @@ public sealed partial record class FluentQuery<TEntity, TId> : IFluentQuery<TEnt
 	{
 		(Db, Log) = (db, log);
 
-		Table = mapper.GetTableMapFor<TEntity>().Match(
-			fFail: f => { Errors.Add(f); return new NullTable(); },
-			fOk: x => x.Table
+		(Table, Errors) = mapper.GetTableMapFor<TEntity>().Match<ITableMap, (ITable, IReadOnlyList<Failure>)>(
+			fFail: f => (new NullTable(), [f]),
+			fOk: x => (x.Table, [])
 		);
 
 		Parts = new QueryParts(Table);
@@ -86,11 +89,19 @@ public sealed partial record class FluentQuery<TEntity, TId> : IFluentQuery<TEnt
 		this;
 
 	/// <summary>
+	/// Add an error, so the query fails when it runs.
+	/// </summary>
+	/// <param name="error">The error to add.</param>
+	/// <returns>A copy of the query with the error, so the original can still be used.</returns>
+	internal IFluentQuery<TEntity, TId> WithError(Failure error) =>
+		this with { Errors = [.. Errors, error] };
+
+	/// <summary>
 	/// Add an error for an alias selector that isn't a property, so the query fails when it runs.
 	/// </summary>
 	/// <returns>A copy of the query with the error, so the original can still be used.</returns>
 	internal IFluentQuery<TEntity, TId> SelectorError() =>
-		this with { Errors = [.. Errors, AliasSelectorNotFound()] };
+		WithError(AliasSelectorNotFound());
 
 	/// <summary>
 	/// Update <see cref="Parts"/> with a new value.
@@ -101,7 +112,7 @@ public sealed partial record class FluentQuery<TEntity, TId> : IFluentQuery<TEnt
 		this with { Parts = with(new(Parts)) };
 
 	[Failure("Query errors: {Errors}.")]
-	private static partial Failure QueryErrors(IList<Failure> errors);
+	private static partial Failure QueryErrors(IReadOnlyList<Failure> errors);
 
 	[Failure("No predicates defined for WHERE clause.")]
 	private static partial Failure NoPredicatesDefined();

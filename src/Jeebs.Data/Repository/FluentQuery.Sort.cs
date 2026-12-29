@@ -21,7 +21,7 @@ public sealed partial record class FluentQuery<TEntity, TId>
 
 		return DataF.GetColumnFromAlias(Table, columnAlias).Match(
 			fOk: x => Update(parts => parts with { Sort = parts.Sort.WithItem((x, order)) }),
-			fFail: f => { Errors.Add(f); return Unchanged(); }
+			fFail: WithError
 	   );
 	}
 
