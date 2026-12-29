@@ -61,6 +61,12 @@ public sealed record class PostsTable : Table
 		"post_status";
 
 	/// <summary>
+	/// Gets the password.
+	/// </summary>
+	public string Password =>
+		"post_password";
+
+	/// <summary>
 	/// Gets the slug.
 	/// </summary>
 	public string Slug =>

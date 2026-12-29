@@ -67,6 +67,7 @@ public abstract partial class AttachmentCustomField : CustomField<AttachmentCust
 					Id = x,
 					Type = PostType.Attachment,
 					Status = PostStatus.Inherit,
+					IncludeProtected = true, // the post has already been returned, and would fail without its file - #759
 					Maximum = 1
 				})
 			)

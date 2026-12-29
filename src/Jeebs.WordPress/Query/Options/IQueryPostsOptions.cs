@@ -27,6 +27,15 @@ public interface IQueryPostsOptions : IQueryOptions<WpPostId>
 	PostStatus Status { get; init; }
 
 	/// <summary>
+	/// Gets whether to include posts protected with a password - default is <see langword="false"/>.
+	/// </summary>
+	/// <remarks>
+	/// WordPress keeps the status of a protected post as <see cref="PostStatus.Publish"/>, and its content is returned
+	/// without checking the password.
+	/// </remarks>
+	bool IncludeProtected { get; init; }
+
+	/// <summary>
 	/// Gets the search post text.
 	/// </summary>
 	string? SearchText { get; init; }

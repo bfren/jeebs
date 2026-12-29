@@ -47,6 +47,11 @@ public abstract record class WpPostEntity : WpPostEntityWithId
 	public PostStatus Status { get; init; } = PostStatus.Draft;
 
 	/// <summary>
+	/// Gets the password, stored as plain text - empty unless the post is protected.
+	/// </summary>
+	public string Password { get; init; } = string.Empty;
+
+	/// <summary>
 	/// Gets the slug.
 	/// </summary>
 	public string Slug { get; init; } = string.Empty;

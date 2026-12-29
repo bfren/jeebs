@@ -50,6 +50,10 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 		AddWhere(parts, T.Posts, p => p.Status, Compare.Equal, status);
 
 	/// <inheritdoc/>
+	public Result<QueryParts> AddWhereNotProtected(QueryParts parts) =>
+		AddWhere(parts, T.Posts, p => p.Password, Compare.Equal, string.Empty);
+
+	/// <inheritdoc/>
 	public Result<QueryParts> AddWhereSearch(QueryParts parts, SearchPostField fields, Compare cmp, string? text)
 	{
 		// If there isn't any search text, don't do anything
