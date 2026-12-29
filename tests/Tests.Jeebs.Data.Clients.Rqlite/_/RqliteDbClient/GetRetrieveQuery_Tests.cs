@@ -34,6 +34,8 @@ public class GetRetrieveQuery_Tests
 
 		var list = new ColumnList([c0, c1]);
 
+		// The schema is left out on purpose: SQLite reads "schema.table" as a table in an attached database, and rqlite
+		// doesn't allow attaching one. The SQLite client keeps it as part of the name, for the auth tables - #538, #743
 		var expected = "SELECT" +
 			$" {c0Name} AS \"{c0Alias}\"," +
 			$" {c1Name} AS \"{c1Alias}\"" +
