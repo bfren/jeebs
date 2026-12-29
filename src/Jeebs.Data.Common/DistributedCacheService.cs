@@ -2,6 +2,7 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -75,8 +76,8 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 	}
 
 	/// <summary>
-	/// Create the default options, but write dates in full: the default converter drops fractions of a second,
-	/// so queries for two times in the same second would share an entry (#755).
+	/// Create the default options, but write dates exactly: the default converter drops fractions of a second, so
+	/// queries for two times in the same second would share an entry, and changes dates to UTC (#755).
 	/// </summary>
 	private static JsonSerializerOptions CreateKeyOptions()
 	{
@@ -86,13 +87,14 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 	}
 
 	/// <summary>
-	/// Create the default options, but add to the existing list when a property's list type has no parameterless
+	/// Create the options for keys, but add to the existing list when a property's list type has no parameterless
 	/// constructor (e.g. the WordPress <c>TermList</c>), because the serialiser can't create a new one (#755).
 	/// </summary>
 	private static JsonSerializerOptions CreateValueOptions()
 	{
-		var options = JsonF.CopyOptions();
-		options.TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { PopulateLists } };
+		var options = CreateKeyOptions();
+		options.TypeInfoResolver = (options.TypeInfoResolver ?? new DefaultJsonTypeInfoResolver())
+			.WithAddedModifier(PopulateLists);
 		return options;
 
 		// Setting PreferredObjectCreationHandling instead would do this for every property, which adds cached items
@@ -101,10 +103,21 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 		{
 			foreach (var property in type.Properties)
 			{
-				if (property.Get is not null && IsListWithoutParameterlessConstructor(property.PropertyType))
+				if (property.Get is not { } get || !IsListWithoutParameterlessConstructor(property.PropertyType))
 				{
-					property.ObjectCreationHandling = JsonObjectCreationHandling.Populate;
+					continue;
 				}
+
+				property.ObjectCreationHandling = JsonObjectCreationHandling.Populate;
+
+				// Cached items would be added to any default ones, so fail, which runs the query again
+				type.OnDeserializing += model =>
+				{
+					if (get(model) is ICollection { Count: > 0 })
+					{
+						throw new JsonException($"The default value of '{property.Name}' is not an empty list.");
+					}
+				};
 			}
 		}
 

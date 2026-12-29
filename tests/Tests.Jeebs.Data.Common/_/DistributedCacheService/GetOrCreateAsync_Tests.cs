@@ -146,6 +146,48 @@ public class GetOrCreateAsync_Tests
 		Assert.Equal(string.Empty, SharedDefault.Instance.Value);
 	}
 
+	[Fact]
+	public async Task List_Without_Parameterless_Constructor_Has_Default_Items__Fetches_Again()
+	{
+		// Arrange
+		var (service, _, _) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var fresh = new ModelWithDefaultItems { Named = new(Rnd.Str) { "b" } };
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, null, () => Task.FromResult(fresh), expiration);
+		var result = await service.GetOrCreateAsync(query, null, () => Task.FromResult(fresh), expiration);
+
+		// Assert - reading the cached value would add its items to the default ones
+		Assert.Same(fresh, result);
+	}
+
+	[Theory]
+	[InlineData(DateTimeKind.Unspecified)]
+	[InlineData(DateTimeKind.Utc)]
+	public async Task Cached_Date__Is_Not_Changed(DateTimeKind kind)
+	{
+		// Arrange
+		var (service, _, _) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var date = new DateTime(2026, 7, 1, 10, 0, 0, kind).AddTicks(1);
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, null, () => Task.FromResult(date), expiration);
+		var result = await service.GetOrCreateAsync(query, null, () => Task.FromResult(DateTime.MinValue), expiration);
+
+		// Assert
+		Assert.Equal(date, result);
+		Assert.Equal(kind, result.Kind);
+	}
+
+	public sealed record class ModelWithDefaultItems
+	{
+		public NamedList Named { get; init; } = new("default") { "a" };
+	}
+
 	public sealed class NamedList(string name) : List<string>
 	{
 		public string Name { get; } = name;
