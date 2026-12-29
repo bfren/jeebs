@@ -122,6 +122,10 @@ public sealed class AuthBuilder
 	/// <summary>
 	/// Enable JSON Web Token authentication and authorisation.
 	/// </summary>
+	/// <remarks>
+	/// Adds a policy called <c>Token</c>, which only accepts tokens. It is also the default policy, used by a plain
+	/// <c>[Authorize]</c>, but only if the configured scheme is <see cref="AuthScheme.Jwt"/>.
+	/// </remarks>
 	/// <exception cref="InvalidJwtConfigurationException"></exception>
 	/// <returns>AuthBuilder.</returns>
 	public AuthBuilder WithJwt()
@@ -143,7 +147,12 @@ public sealed class AuthBuilder
 				.Build();
 
 			opt.AddPolicy("Token", policy);
-			opt.DefaultPolicy = policy;
+
+			// If the site uses cookies, [Authorize] must keep accepting them - #760
+			if (config.Scheme == AuthScheme.Jwt)
+			{
+				opt.DefaultPolicy = policy;
+			}
 
 			opt.InvokeHandlersAfterFailure = false;
 		});
