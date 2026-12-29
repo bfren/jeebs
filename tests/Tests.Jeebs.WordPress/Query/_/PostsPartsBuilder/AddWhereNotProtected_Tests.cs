@@ -29,15 +29,17 @@ public class AddWhereNotProtected_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 		Assert.Empty(result.WhereCustom);
 	}
 
-	[Fact]
-	public void Revision_Also_Checks_Parent_Password()
+	[Theory]
+	[InlineData("revision")]
+	[InlineData("Revision")] // MySQL ignores case, so this finds revisions too
+	public void Revision_Also_Checks_Parent_Password(string type)
 	{
 		// Arrange
 		var (builder, v) = Setup();
 		var p = builder.TTest.Posts.ToString();
 
 		// Act
-		var result = builder.AddWhereNotProtected(v.Parts, PostType.Revision).Unwrap();
+		var result = builder.AddWhereNotProtected(v.Parts, new PostType(type)).Unwrap();
 
 		// Assert
 		AssertWhere(v.Parts, result, Post.Password, Compare.Like, string.Empty);
