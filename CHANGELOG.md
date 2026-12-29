@@ -6,6 +6,10 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ## [Unreleased]
 
+### Added
+
+- Each package now has its own README, shown on NuGet, and the main README lists every package (#160).
+
 ## [10.0.0-beta.11] - 2026-12-23
 
 ### Changed

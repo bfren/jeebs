@@ -12,9 +12,81 @@ Libraries for use in .NET Core projects for rapid application development.  The 
 Jeebs.Apps.Web.WebApp.Run(args);
 ```
 
-Please [view the book](https://docs.bfren.dev/jeebs) for information on how to use these libraries.
+## Packages
 
-To build from source, clone with submodules (`git clone --recursive`, or `git submodule update --init` in an existing clone): the config schema comes from [bfren/schemas](https://github.com/bfren/schemas).
+Each package has its own page, with what it does, how to set it up and examples.
+
+### Core
+
+| Package | What it does |
+| --- | --- |
+| [Jeebs](https://github.com/bfren/jeebs/tree/main/src/Jeebs) | Logging and configuration types, lists and helper functions |
+| [Jeebs.Config](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Config) | Checks `jeebsconfig.json` against its schema |
+| [Jeebs.Cqrs](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Cqrs) | Commands and queries, sent through one dispatcher |
+| [Jeebs.Cryptography](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Cryptography) | Password hashing and encryption |
+| [Jeebs.Calendar](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Calendar) | iCalendar and JSON feeds of events |
+
+### Apps
+
+| Package | What it does |
+| --- | --- |
+| [Jeebs.Apps](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Apps) | Console apps and background services |
+| [Jeebs.Apps.Web](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Apps.Web) | MVC, Razor Pages and API apps |
+| [Jeebs.Mvc](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Mvc) | Controllers, alerts, menus and tag helpers |
+
+### Data
+
+| Package | What it does |
+| --- | --- |
+| [Jeebs.Data](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data) | Table mapping, query building and repositories |
+| [Jeebs.Data.Common](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Common) | ADO.NET databases and units of work: **start here to use a database** |
+| [Jeebs.Data.Adapters.Dapper](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Adapters.Dapper) | Runs queries with Dapper |
+| [Jeebs.Data.Clients.MySql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Clients.MySql) | MySQL and MariaDB |
+| [Jeebs.Data.Clients.PostgreSql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Clients.PostgreSql) | PostgreSQL |
+| [Jeebs.Data.Clients.Rqlite](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Clients.Rqlite) | rqlite |
+| [Jeebs.Data.Clients.Sqlite](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Clients.Sqlite) | SQLite |
+| [Jeebs.Data.Clients.SqlServer](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Clients.SqlServer) | Microsoft SQL Server |
+| [Jeebs.Data.Testing](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Testing) | Helps unit test repository queries |
+
+### Authentication
+
+| Package | What it does |
+| --- | --- |
+| [Jeebs.Mvc.Auth](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Mvc.Auth) | Signing in to MVC apps: **start here to add users** |
+| [Jeebs.Auth.Jwt](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Jwt) | Creates and checks JSON Web Tokens |
+| [Jeebs.Auth.Data](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data) | Stores users and roles |
+| [Jeebs.Auth.Data.Clients.MySql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.MySql) | Users and roles in MySQL and MariaDB |
+| [Jeebs.Auth.Data.Clients.PostgreSql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.PostgreSql) | Users and roles in PostgreSQL |
+| [Jeebs.Auth.Data.Clients.Sqlite](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data.Clients.Sqlite) | Users and roles in SQLite (doesn't work yet) |
+
+### Logging
+
+| Package | What it does |
+| --- | --- |
+| [Jeebs.Logging.Serilog](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Logging.Serilog) | Sends logs to the console, Seq or Slack |
+| [Jeebs.Logging.Serilog.PostgreSql](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Logging.Serilog.PostgreSql) | Adds logs from Npgsql |
+| [Jeebs.Logging.Serilog.Sqlite](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Logging.Serilog.Sqlite) | Adds logs from System.Data.SQLite |
+
+### Services
+
+| Package | What it does |
+| --- | --- |
+| [Jeebs.Services](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services) | Service drivers and notifications |
+| [Jeebs.Services.Drawing](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Drawing) | Interfaces for resizing and cropping images |
+| [Jeebs.Services.Drivers.Drawing.Skia](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Drivers.Drawing.Skia) | Images with SkiaSharp |
+| [Jeebs.Services.Drivers.Drawing.Stb](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Drivers.Drawing.Stb) | Images in managed code only |
+| [Jeebs.Services.Webhook](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Webhook) | The base for webhook drivers |
+| [Jeebs.Services.Drivers.Webhook.Slack](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Drivers.Webhook.Slack) | Sends messages to Slack |
+
+### WordPress
+
+| Package | What it does |
+| --- | --- |
+| [Jeebs.WordPress](https://github.com/bfren/jeebs/tree/main/src/Jeebs.WordPress) | Reads content from a WordPress database |
+
+## Building from source
+
+Clone with submodules (`git clone --recursive`, or `git submodule update --init` in an existing clone): the config schema comes from [bfren/schemas](https://github.com/bfren/schemas).
 
 ## History
 
