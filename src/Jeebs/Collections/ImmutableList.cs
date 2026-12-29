@@ -94,7 +94,21 @@ public record class ImmutableList<T> : IImmutableList<T>, IEquatable<ImmutableLi
 				false
 		};
 
-	/// <inheritdoc/>
-	public override int GetHashCode() =>
-		List.GetHashCode();
+	/// <summary>
+	/// Return a hash code built from each item in order, so equal lists have the same one.
+	/// </summary>
+	/// <remarks>
+	/// This reads every item each time it is called.
+	/// </remarks>
+	/// <returns>Hash code of the items.</returns>
+	public override int GetHashCode()
+	{
+		var hash = new HashCode();
+		foreach (var item in List)
+		{
+			hash.Add(item);
+		}
+
+		return hash.ToHashCode();
+	}
 }
