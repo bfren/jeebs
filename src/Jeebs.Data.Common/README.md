@@ -147,6 +147,8 @@ services.AddDataQueryCache();
 
 Changing data doesn't clear the cache, so a query can return old results until the time is up.
 
+Properties marked `[JsonIgnore]` are stored in the cache with the rest of the model, so anyone who can read the cache can read them.
+
 Queries aren't cached if their parameters are Dapper's `DynamicParameters`, include a `Jsonb`, `DbString` or table-valued parameter, or can't be turned into JSON.
 
 ## Links

@@ -4,6 +4,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
@@ -76,9 +77,9 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 	}
 
 	/// <summary>
-	/// Change <paramref name="options"/> to write every value, and dates exactly: the default converter changes
-	/// dates to UTC and drops fractions of a second, so queries for two times in the same second would share an
-	/// entry (#755).
+	/// Change <paramref name="options"/> to write every value, even with <see cref="JsonIgnoreAttribute"/>, and dates
+	/// exactly: the default converter changes dates to UTC and drops fractions of a second, so queries for two times
+	/// in the same second would share an entry (#755).
 	/// </summary>
 	/// <param name="options">Options to change.</param>
 	/// <returns><paramref name="options"/>, after the changes.</returns>
@@ -90,7 +91,31 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 		options.IgnoreReadOnlyProperties = false;
 
 		options.Converters.Insert(0, JsonMetadataServices.DateTimeConverter);
+		options.TypeInfoResolver = (options.TypeInfoResolver ?? new DefaultJsonTypeInfoResolver())
+			.WithAddedModifier(IncludeIgnored);
 		return options;
+
+		// [JsonIgnore] is for JSON the app sends: without the property, a cached model would have its default value
+		// instead of the one from the database, with no error (#791)
+		static void IncludeIgnored(JsonTypeInfo type)
+		{
+			for (var i = 0; i < type.Properties.Count; i++)
+			{
+				var ignored = type.Properties[i];
+				if (ignored.AttributeProvider is not PropertyInfo info
+					|| info.GetCustomAttribute<JsonIgnoreAttribute>() is null or { Condition: JsonIgnoreCondition.Never })
+				{
+					continue;
+				}
+
+				// Use a new property, which has none of the attribute's settings
+				var property = type.CreateJsonPropertyInfo(info.PropertyType, ignored.Name);
+				property.CustomConverter = ignored.CustomConverter;
+				property.Get = info.CanRead ? info.GetValue : null;
+				property.Set = info.CanWrite ? info.SetValue : null;
+				type.Properties[i] = property;
+			}
+		}
 	}
 
 	/// <summary>
@@ -100,8 +125,7 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 	private static JsonSerializerOptions CreateValueOptions()
 	{
 		var options = CreateKeyOptions(JsonF.CopyOptions());
-		options.TypeInfoResolver = (options.TypeInfoResolver ?? new DefaultJsonTypeInfoResolver())
-			.WithAddedModifier(PopulateLists);
+		options.TypeInfoResolver = options.TypeInfoResolver?.WithAddedModifier(PopulateLists);
 		return options;
 
 		// Setting PreferredObjectCreationHandling instead would do this for every property, which adds cached items
