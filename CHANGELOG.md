@@ -45,6 +45,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - Dates with no time zone, such as those from MySQL, are written to JSON as they are, where they shifted by the server's UTC offset. A date read from JSON with an offset, such as `+02:00`, is converted to the right UTC time. If your app stores local times with no time zone, set their `Kind` to `Local` to have them converted to UTC (#757).
 - `JsonCalendar` writes event times as they are, where it converted them to UTC (#757).
 - `VCalendar` marks `CREATED`, `LAST-MODIFIED` and `DTSTAMP` as UTC, as iCalendar requires. A `LastModified` with no time zone is treated as UTC (#757).
+- `DateTime.ToSortableString()` writes a date with no time zone as it is, where it shifted by the server's UTC offset. If your app passes local times with no time zone, set their `Kind` to `Local` to have them converted to UTC (#773).
 
 ## [10.0.0-beta.12] - 2026-12-29
 
