@@ -26,7 +26,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** a null value in the parameters of a custom `Where` is sent to the database as `NULL`, where it was left out. The values in `IQueryParametersDictionary` are now `object?` (#758).
 - **Breaking:** on a site that uses cookies, `WithJwt()` no longer makes a plain `[Authorize]` accept only tokens, which locked out users signed in with a cookie. If an action needs a token, use `[Authorize(Policy = "Token")]`, or it will accept cookies instead (#760).
 - **Breaking:** `PostsAsync` and `PreviousAndNextPostsAsync` leave out WordPress posts protected with a password, where they were returned with their content. To get them, set `IncludeProtected`, and add a `Password` property to your model (not to your `WpPostEntity` type) to tell which they are. If you implement `IQueryPostsOptions` or `IQueryPostsPartsBuilder` yourself, add the new members (#759).
-- **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password. To get them, set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
+- **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password, and of their revisions. To get them, set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
 
 ### Fixed
 
