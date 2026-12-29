@@ -17,6 +17,8 @@ public sealed class MySqlLoggingConnector : ILoggingConnector
 		"mysql";
 
 	/// <inheritdoc/>
+#pragma warning disable CS0618 // Type or member is obsolete
 	public void Enable(LoggerConfiguration serilog, JeebsConfig jeebs) =>
 		MySqlConnectorLogManager.Provider = new MySqlLoggerProvider();
+#pragma warning restore CS0618 // Type or member is obsolete
 }
