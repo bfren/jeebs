@@ -56,7 +56,8 @@ public sealed class PostsPartsBuilder : PartsBuilder<WpPostId>, IQueryPostsParts
 			parts, T.Posts, p => p.Password, Compare.Like, string.Empty
 		)
 		.Bind(
-			x => type == PostType.Revision
+			// Ignore case, because MySQL does when it matches the type - #759
+			x => string.Equals(type.ToString(), PostType.Revision.ToString(), StringComparison.OrdinalIgnoreCase)
 				? AddWhereCustom(x, $"NOT {ParentIsProtected()}", new QueryParametersDictionary())
 				: R.Wrap(x)
 		);
