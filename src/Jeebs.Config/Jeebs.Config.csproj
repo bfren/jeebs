@@ -5,7 +5,7 @@
   <ItemGroup>
     <EmbeddedResource Include="config-test.json" />
     <!-- embedded directly, not through a .resx: C# Dev Kit on macOS empties the generated Resources.Designer.cs (forward-slash paths don't help) - #709 -->
-    <EmbeddedResource Include="../../schemas/jeebs/application/config/2026-11.json" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../schemas/jeebs/application/config/2026-12.json" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <!-- NJsonSchema is MIT: Newtonsoft.Json.Schema is AGPL, and JsonSchema.Net 9 has a maintenance fee. It can't

@@ -26,7 +26,7 @@ Everything goes inside `jeebs`, and only `app` and its `name` are required. Add 
 
 ```json
 {
-  "$schema": "https://schemas.bfren.dev/jeebs/application/config/2026-11.json",
+  "$schema": "https://schemas.bfren.dev/jeebs/application/config/2026-12.json",
   "jeebs": {
     "app": {
       "name": "My App",
