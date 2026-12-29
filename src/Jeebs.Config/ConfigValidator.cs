@@ -17,7 +17,7 @@ public static class ConfigValidator
 	/// Name of the embedded schema resource.
 	/// </summary>
 	internal const string SchemaResource =
-		"2026-11.json";
+		"2026-12.json";
 
 	/// <summary>
 	/// Validate a Jeebs config file against the schema.

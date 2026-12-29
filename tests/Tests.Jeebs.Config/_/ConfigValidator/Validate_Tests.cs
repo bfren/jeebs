@@ -67,6 +67,7 @@ public class Validate_Tests
 	[InlineData(/*lang=json,strict*/ """{ "jeebs": { } }""")]
 	[InlineData(/*lang=json,strict*/ """{ "jeebs": { "app": { "name": "Test" }, "unknown": true } }""")]
 	[InlineData(/*lang=json,strict*/ """{ "jeebs": { "app": { "name": "Test" }, "logging": { "minimum": "Loud" } } }""")]
+	[InlineData(/*lang=json,strict*/ """{ "jeebs": { "app": { "name": "Test" }, "db": { "connections": { "a": { "connectionString": "b", "additionalProperties": {} } }, "default": "a" } } }""")]
 	public async Task Invalid_Config__Throws_ConfigSchemaValidationFailedException(string json)
 	{
 		// Arrange

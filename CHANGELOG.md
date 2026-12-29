@@ -12,6 +12,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ### Changed
 
+- **Breaking:** `DbConnectionConfig.AdditionalSettings` is removed, and so is the `additionalProperties` setting on a database connection in `jeebsconfig.json`. Nothing used either of them. Config files are now validated against the `2026-12` schema, so delete `additionalProperties` from your connections, or the app won't start, and change the `$schema` URL to `https://schemas.bfren.dev/jeebs/application/config/2026-12.json` (#746).
 - `Jeebs.Logging.Serilog.PostgreSql` no longer logs query parameter values, which could include password hashes (#745).
 
 ### Fixed
@@ -102,6 +103,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 ### Config and logging
 
 - `azure:dataProtection` is removed from the config schema, as nothing used it, and `azure` allows no unknown keys, so delete that section from `jeebsconfig.json`. `DataProtectionConfig` and `AzureConfig.Verification` are gone (#656).
+- `DbConnectionConfig.AdditionalSettings` is removed, and so is the `additionalProperties` setting on a database connection, as nothing used them. Delete `additionalProperties` from the connections in `jeebsconfig.json`, or the app won't start (#746).
 - `AzureConfig.Redirections` is renamed `KeyVault`, and binds from `azure:keyVault` (#673).
 - `jeebsconfig.json` is validated with NJsonSchema (MIT) instead of Newtonsoft.Json.Schema (AGPL). It accepts the same files, but the text of `ConfigSchemaValidationFailedException` is worded differently (#641).
 - `SerilogLogger.ConsoleMessagePrefix` is gone. With `addPrefix`, the app name appears in console output only, not in the message stored by Seq, files or database sinks (#628).
