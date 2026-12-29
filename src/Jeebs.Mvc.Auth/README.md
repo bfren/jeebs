@@ -98,6 +98,8 @@ public sealed class AuthController(AuthDataProvider auth, ILog<AuthController> l
 
 The sign-in form needs `<alerts />`, to show a wrong password, and `@Html.AntiForgeryToken()`. Signing out must also be a form that posts, with the same token, not a link.
 
+When signing in or out works, the response is JSON, not a redirect. The address to go to next is in `value`, so send both forms with JavaScript that reads it and goes there. A wrong password shows the sign-in view again.
+
 [Jeebs.Auth.Data](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Data) shows how to create your first user.
 
 ## Protect a page
@@ -137,6 +139,8 @@ Set `scheme` to `jwt`, and add the token settings. The signing key is a secret, 
 ```
 
 `[Authorize]` then needs an `Authorization: Bearer` header with a token from [Jeebs.Auth.Jwt](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Auth.Jwt).
+
+> **Roles don't work with tokens yet.** `[Authorize(Roles = "Admin")]` always answers 401, even if the user has the role. They do work with cookies.
 
 ## Good to know
 

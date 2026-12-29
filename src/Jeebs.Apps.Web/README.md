@@ -16,7 +16,7 @@ It builds on [Jeebs.Apps](https://github.com/bfren/jeebs/tree/main/src/Jeebs.App
 | --- | --- |
 | `WebApp` | The basics: request logging, error handling and HSTS |
 | `MvcApp` | Controllers with views, plus static files, compression, response caching and redirections |
-| `RazorApp` | Razor Pages, with everything in `MvcApp` |
+| `RazorApp` | Razor Pages instead of controllers, with everything else in `MvcApp` |
 | `ApiApp` | Controllers without views. It leaves out static files, cookie policy and redirections |
 
 The simplest `Program.cs` is one line:

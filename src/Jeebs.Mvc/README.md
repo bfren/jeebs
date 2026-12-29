@@ -26,12 +26,20 @@ public sealed class BooksController(BookRepository books, ILog<BooksController> 
 		ProcessAsync(books.RetrieveAsync<Book>(id), book => View(book));
 
 	[HttpPost, ValidateAntiForgeryToken]
-	public async Task<IActionResult> Delete(Book book)
-	{
-		_ = await books.DeleteAsync(book);
-		TempData.AddSuccessAlert("The book has been deleted.");
-		return RedirectToAction("Index");
-	}
+	public Task<IActionResult> Delete(Book book) =>
+		ProcessAsync(books.DeleteAsync(book), deleted =>
+		{
+			if (deleted)
+			{
+				TempData.AddSuccessAlert("The book has been deleted.");
+			}
+			else
+			{
+				TempData.AddErrorAlert("The book could not be deleted.");
+			}
+
+			return RedirectToAction("Index");
+		});
 }
 ```
 
