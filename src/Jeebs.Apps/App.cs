@@ -107,6 +107,9 @@ public class App
 
 		// Add HttpClient
 		_ = services.AddHttpClient();
+
+		// Add HttpClient for webhooks - the default loggers include the address, which is a secret - #756
+		_ = services.AddHttpClient(ServicesConfig.WebhookHttpClient).RemoveAllLoggers();
 	}
 
 	/// <summary>

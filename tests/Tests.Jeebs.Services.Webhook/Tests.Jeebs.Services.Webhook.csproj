@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Jeebs.Services.Webhook</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- registers the HTTP client the driver uses -->
+    <ProjectReference Include="..\..\src\Jeebs.Apps\Jeebs.Apps.csproj" />
+    <ProjectReference Include="..\..\src\Jeebs.Services.Webhook\Jeebs.Services.Webhook.csproj" />
+  </ItemGroup>
+</Project>
