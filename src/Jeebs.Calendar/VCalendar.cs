@@ -94,19 +94,24 @@ public class VCalendar(CalendarModel calendar, string tzid) : CalendarBase(calen
 	/// <summary>
 	/// Get Event.
 	/// </summary>
-	/// <param name="lastModified">Calendar last modified date.</param>
+	/// <param name="lastModified">Calendar last modified date - treated as UTC if it has no time zone.</param>
 	/// <param name="tzid">Timezone ID.</param>
 	/// <param name="uid">Event ID.</param>
 	/// <param name="e">Event model.</param>
 	/// <returns>Event string.</returns>
 	internal static string GetEvent(DateTime lastModified, string tzid, string uid, EventModel e)
 	{
+		// RFC 5545 requires these timestamps to be in UTC, marked by a Z. ToUniversalTime treats a date with no time
+		// zone, such as one from MySQL, as server local time, so only convert a local one - #757
+		var utc = lastModified.Kind == DateTimeKind.Local ? lastModified.ToUniversalTime() : lastModified;
+		var timestamp = $"{Format(utc)}Z";
+
 		var builder = new StringBuilder();
 		builder.AppendMax75("BEGIN:VEVENT");
 		builder.AppendMax75($"UID:{uid}");
-		builder.AppendMax75($"CREATED:{Format(lastModified)}");
-		builder.AppendMax75($"LAST-MODIFIED:{Format(lastModified)}");
-		builder.AppendMax75($"DTSTAMP:{Format(lastModified)}");
+		builder.AppendMax75($"CREATED:{timestamp}");
+		builder.AppendMax75($"LAST-MODIFIED:{timestamp}");
+		builder.AppendMax75($"DTSTAMP:{timestamp}");
 		builder.AppendMax75($"SUMMARY:{Escape(e.Summary)}");
 		builder.AppendMax75($"DESCRIPTION:{Escape(e.Description)}");
 		builder.AppendMax75($"LOCATION:{Escape(e.Location)}");
