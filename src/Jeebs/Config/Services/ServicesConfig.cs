@@ -24,7 +24,8 @@ public sealed partial record class ServicesConfig : IOptions<ServicesConfig>
 	/// A webhook's address is a secret, and the default HTTP client loggers include it in their messages.
 	/// </remarks>
 	public const string WebhookHttpClient =
-		"webhook";
+		// Not a generic name: an app's client with the same name would be merged with this one - #756
+		"Jeebs.Services.Webhook";
 
 	/// <summary>
 	/// Gets the console configurations.
