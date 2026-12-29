@@ -38,7 +38,7 @@ public class GetUpdateQuery_Tests : SqliteDbClient_Setup
 
 		var list = new ColumnList([c0, c1]);
 
-		var expected = $"UPDATE {name} SET" +
+		var expected = $"UPDATE \"{schema}.{name}\" SET" +
 			$" {c0Name} = @{c0Alias}," +
 			$" {c1Name} = @{c1Alias}" +
 			$" WHERE {c2Name} = @Id;";
@@ -86,7 +86,7 @@ public class GetUpdateQuery_Tests : SqliteDbClient_Setup
 
 		var list = new ColumnList([c0, c1]);
 
-		var expected = $"UPDATE {name} SET" +
+		var expected = $"UPDATE \"{schema}.{name}\" SET" +
 			$" {c0Name} = @{c0Alias}," +
 			$" {c1Name} = @{c1Alias}," +
 			$" {c3Name} = @{c3Alias} + 1" +

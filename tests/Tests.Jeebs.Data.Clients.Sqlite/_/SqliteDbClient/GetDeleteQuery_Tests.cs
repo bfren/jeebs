@@ -24,7 +24,7 @@ public class GetDeleteQuery_Tests : SqliteDbClient_Setup
 		c0Property.Name.Returns(c0Alias);
 		var c0 = new Column(table, c0Name, c0Property);
 
-		var expected = $"DELETE FROM {name} WHERE {c0Name} = @Id;";
+		var expected = $"DELETE FROM \"{schema}.{name}\" WHERE {c0Name} = @Id;";
 
 		// Act
 		var result = client.GetDeleteQueryTest(table, c0);
@@ -55,7 +55,7 @@ public class GetDeleteQuery_Tests : SqliteDbClient_Setup
 		c1Property.Name.Returns(c1Alias);
 		var c1 = new Column(table, c1Name, c1Property);
 
-		var expected = $"DELETE FROM {name} WHERE {c0Name} = @Id AND {c1Name} = @{c1Alias};";
+		var expected = $"DELETE FROM \"{schema}.{name}\" WHERE {c0Name} = @Id AND {c1Name} = @{c1Alias};";
 
 		// Act
 		var result = client.GetDeleteQueryTest(table, c0, c1);
