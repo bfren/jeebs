@@ -24,7 +24,7 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 	/// Options for serialising parameters into the cache key.
 	/// </summary>
 	private static readonly JsonSerializerOptions KeyOptions =
-		CreateKeyOptions();
+		CreateKeyOptions(JsonF.CopyOptions());
 
 	/// <summary>
 	/// Options for storing values in the cache and reading them back.
@@ -76,12 +76,19 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 	}
 
 	/// <summary>
-	/// Create the default options, but write dates exactly: the default converter drops fractions of a second, so
-	/// queries for two times in the same second would share an entry, and changes dates to UTC (#755).
+	/// Change <paramref name="options"/> to write every value, and dates exactly: the default converter changes
+	/// dates to UTC and drops fractions of a second, so queries for two times in the same second would share an
+	/// entry (#755).
 	/// </summary>
-	private static JsonSerializerOptions CreateKeyOptions()
+	/// <param name="options">Options to change.</param>
+	/// <returns><paramref name="options"/>, after the changes.</returns>
+	internal static JsonSerializerOptions CreateKeyOptions(JsonSerializerOptions options)
 	{
-		var options = JsonF.CopyOptions();
+		// An app's own options may leave values out, but the key and the cached value need all of them
+		options.DefaultIgnoreCondition = JsonIgnoreCondition.Never;
+		options.IgnoreReadOnlyFields = false;
+		options.IgnoreReadOnlyProperties = false;
+
 		options.Converters.Insert(0, JsonMetadataServices.DateTimeConverter);
 		return options;
 	}
@@ -92,7 +99,7 @@ public sealed class DistributedCacheService(IOptions<DbConfig> dbConfig, IDistri
 	/// </summary>
 	private static JsonSerializerOptions CreateValueOptions()
 	{
-		var options = CreateKeyOptions();
+		var options = CreateKeyOptions(JsonF.CopyOptions());
 		options.TypeInfoResolver = (options.TypeInfoResolver ?? new DefaultJsonTypeInfoResolver())
 			.WithAddedModifier(PopulateLists);
 		return options;
