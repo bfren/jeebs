@@ -34,6 +34,8 @@ var ics = new VCalendar(calendar).ToString("example.com");
 var json = new JsonCalendar(calendar).ToString();
 ```
 
+For an all-day event, set `IsAllDay` to `true` and `End` to the last day, so an event on one day has the same `Start` and `End`.
+
 Set `Free` to `true` for an event that shouldn't show the person as busy.
 
 ## Time zones

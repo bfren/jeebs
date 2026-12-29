@@ -17,6 +17,7 @@ public sealed class PostgreSqlLoggingConnector : ILoggingConnector
 	public void Enable(LoggerConfiguration serilog, JeebsConfig jeebs) =>
 		NpgsqlLoggingConfiguration.InitializeLogging(
 			loggerFactory: LoggerFactory.Create(builder => builder.AddSerilog()),
-			parameterLoggingEnabled: true
+			// Parameter values can be password hashes or personal data, so they are never logged - #655, #745
+			parameterLoggingEnabled: false
 		);
 }

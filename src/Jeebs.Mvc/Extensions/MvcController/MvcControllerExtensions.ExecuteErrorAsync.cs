@@ -46,14 +46,13 @@ public static partial class MvcControllerExtensions
 		}
 
 		// If response has stared we can't do anything
-		var unableToFindViews = "Unable to find view '{Name}' or 'Default'.";
-		@this.Log.Wrn(unableToFindViews, viewName);
+		@this.Log.Wrn("Unable to find view '{Name}' or 'Default'.", viewName);
 
 		if (!@this.Response.HasStarted)
 		{
 			@this.Response.Clear();
 			@this.Response.StatusCode = StatusCodes.Status500InternalServerError;
-			await @this.Response.WriteAsync(unableToFindViews);
+			await @this.Response.WriteAsync($"Unable to find view '{viewName}' or 'Default'.");
 		}
 
 		// Return empty result

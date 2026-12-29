@@ -9,7 +9,7 @@ namespace Jeebs.Calendar.Models;
 /// Calendar Event.
 /// </summary>
 /// <param name="Start">Event start date and time.</param>
-/// <param name="End">Event end date and time.</param>
+/// <param name="End">Event end date and time - for an all-day event, the last day (not the day after).</param>
 /// <param name="IsAllDay">True if this is an all-day event.</param>
 /// <param name="Summary">Event summary / title.</param>
 /// <param name="Description">Event description / details.</param>

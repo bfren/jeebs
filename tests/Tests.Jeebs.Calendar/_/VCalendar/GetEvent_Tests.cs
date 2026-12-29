@@ -38,14 +38,18 @@ public class GetEvent_Tests
 		Assert.Equal(expected, result);
 	}
 
-	[Fact]
-	public void Returns_Correct_AllDay_Event_Definition()
+	// RFC 5545 doesn't allow a time zone on a date with no time, and DTEND is the day after the last day - #745
+	[Theory]
+	[InlineData(1, "20270131")]
+	[InlineData(3, "20270202")]
+	public void Returns_Correct_AllDay_Event_Definition(int days, string expectedEnd)
 	{
 		// Arrange
 		var lastModified = Rnd.DateTime;
 		var tzid = Rnd.Str;
 		var uid = Rnd.Str;
-		var e = new EventModel(Rnd.DateTime, Rnd.DateTime, true, Rnd.Str, Rnd.Str, Rnd.Str, true);
+		var start = new DateTime(2027, 1, 30);
+		var e = new EventModel(start, start.AddDays(days - 1), true, Rnd.Str, Rnd.Str, Rnd.Str, true);
 		var expected = new StringBuilder()
 			.AppendLine("BEGIN:VEVENT")
 			.AppendLine($"UID:{uid}")
@@ -55,7 +59,8 @@ public class GetEvent_Tests
 			.AppendLine($"SUMMARY:{e.Summary}")
 			.AppendLine($"DESCRIPTION:{e.Description}")
 			.AppendLine($"LOCATION:{e.Location}")
-			.AppendLine($"DTSTART;TZID={tzid};VALUE=DATE:{VCalendar.Format(e.Start, false)}")
+			.AppendLine("DTSTART;VALUE=DATE:20270130")
+			.AppendLine($"DTEND;VALUE=DATE:{expectedEnd}")
 			.AppendLine("TRANSP:TRANSPARENT")
 			.AppendLine("END:VEVENT")
 			.ToString()
@@ -66,6 +71,19 @@ public class GetEvent_Tests
 
 		// Assert
 		Assert.Equal(expected, result);
+	}
+
+	[Fact]
+	public void AllDay_Event_With_End_Before_Start__Lasts_One_Day()
+	{
+		// Arrange
+		var e = new EventModel(new(2027, 1, 30), default, true, Rnd.Str, Rnd.Str, Rnd.Str, false);
+
+		// Act
+		var result = VCalendar.GetEvent(Rnd.DateTime, Rnd.Str, Rnd.Str, e);
+
+		// Assert
+		Assert.Contains("\r\nDTSTART;VALUE=DATE:20270130\r\nDTEND;VALUE=DATE:20270131\r\n", result);
 	}
 
 	[Fact]
