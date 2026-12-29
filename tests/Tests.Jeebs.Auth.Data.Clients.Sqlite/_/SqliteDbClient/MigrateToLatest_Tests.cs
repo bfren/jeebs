@@ -1,6 +1,8 @@
 // Jeebs: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
+using Jeebs.Auth.Data.Entities;
+using Jeebs.Auth.Data.Ids;
 using Jeebs.Auth.Data.Models;
 
 namespace Jeebs.Auth.Data.Clients.Sqlite.SqliteDbClient_Tests;
@@ -29,6 +31,66 @@ public class MigrateToLatest_Tests : SqliteDbClient_Setup
 		var role = Assert.Single(user.Roles);
 		Assert.Equal(roleId, role.Id);
 		Assert.Equal(roleName, role.Name);
+	}
+
+	private static async Task<AuthRoleEntity> GetRoleAsync(AuthDataProvider auth, AuthRoleId id) =>
+		(await auth.Role.RetrieveAsync<AuthRoleEntity>(id)).Unwrap();
+
+	[Fact]
+	public async Task Creates_Role_Version_Column__Role_Entity_Can_Be_Read_For_User()
+	{
+		// Arrange
+		var (_, auth) = Setup();
+		var roleName = Rnd.Str;
+		var userId = (await auth.User.CreateAsync($"{Rnd.Str}@example.com", Rnd.Str)).Unwrap();
+		var roleId = (await auth.Role.CreateAsync(roleName)).Unwrap();
+		_ = (await auth.UserRole.CreateAsync(userId, roleId)).Unwrap();
+
+		// Act
+		var result = await auth.GetRolesForUserAsync<AuthRoleEntity>(userId);
+
+		// Assert
+		var role = Assert.Single(result.Unwrap());
+		Assert.Equal(roleId, role.Id);
+		Assert.Equal(roleName, role.Name);
+		Assert.Equal(0, role.Version);
+	}
+
+	[Fact]
+	public async Task Creates_Role_Version_Column__Updating_Role_Increases_Version_And_Rejects_Old_One()
+	{
+		// Arrange
+		var (_, auth) = Setup();
+		var roleId = (await auth.Role.CreateAsync(Rnd.Str)).Unwrap();
+		var original = await GetRoleAsync(auth, roleId);
+		var newName = Rnd.Str;
+
+		// Act
+		var updated = await auth.Role.UpdateAsync(original with { Name = newName });
+		var updatedWithOldVersion = await auth.Role.UpdateAsync(original with { Name = Rnd.Str });
+
+		// Assert
+		Assert.True(updated.Unwrap());
+		Assert.False(updatedWithOldVersion.IsTrue());
+		var role = await GetRoleAsync(auth, roleId);
+		Assert.Equal(newName, role.Name);
+		Assert.Equal(1, role.Version);
+	}
+
+	[Fact]
+	public async Task Creates_Role_Version_Column__Role_Can_Be_Deleted()
+	{
+		// Arrange
+		var (_, auth) = Setup();
+		var roleId = (await auth.Role.CreateAsync(Rnd.Str)).Unwrap();
+		var role = await GetRoleAsync(auth, roleId);
+
+		// Act
+		var result = await auth.Role.DeleteAsync(role);
+
+		// Assert
+		Assert.True(result.Unwrap());
+		_ = (await auth.Role.RetrieveAsync<AuthRoleEntity>(roleId)).AssertFailure();
 	}
 
 	public sealed record class RoleModel : AuthRoleModel;
