@@ -4,15 +4,16 @@
 using Jeebs.Data.Common.Exceptions;
 using Jeebs.Data.Enums;
 
-namespace Jeebs.Data.Clients.SqlServer;
+namespace Jeebs.Data;
 
 public static partial class CompareExtensions
 {
 	/// <summary>
-	/// Convert a <see cref="Compare"/> type to the actual MS SQL operator.
+	/// Convert a <see cref="Compare"/> type to the SQL operator.
 	/// </summary>
 	/// <param name="this">Compare.</param>
-	/// <exception cref="UnrecognisedSearchOperatorException"></exception>
+	/// <returns>The SQL operator, such as <c>=</c> or <c>NOT IN</c>.</returns>
+	/// <exception cref="UnrecognisedSearchOperatorException"><paramref name="this"/> is not a known <see cref="Compare"/>.</exception>
 	public static string ToOperator(this Compare @this) =>
 		@this switch
 		{

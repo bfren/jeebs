@@ -1,11 +1,9 @@
 // Jeebs: Rapid Application Development for .NET
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
-using System.Collections.Generic;
 using System.Data.Common;
 using Jeebs.Data.Adapters.Dapper;
 using Jeebs.Data.Common;
-using Jeebs.Data.Enums;
 using Jeebs.Data.Map;
 using Npgsql;
 
@@ -68,26 +66,4 @@ public partial class PostgreSqlDbClient : Common.DbClient
 	/// <inheritdoc/>
 	public override string Escape(string obj) =>
 		@$"""{obj}""";
-
-	/// <inheritdoc/>
-	public override string GetOperator(Compare cmp) =>
-		cmp.ToOperator();
-
-	/// <inheritdoc/>
-	public override string GetParamRef(string paramName) =>
-		$"@{paramName}";
-
-	/// <inheritdoc/>
-	public override string JoinList(List<string> objects, bool wrap)
-	{
-		var list = string.Join(", ", objects);
-		return wrap switch
-		{
-			true =>
-				$"({list})",
-
-			false =>
-				list
-		};
-	}
 }
