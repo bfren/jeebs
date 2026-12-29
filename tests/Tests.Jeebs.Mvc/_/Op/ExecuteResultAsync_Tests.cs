@@ -11,33 +11,6 @@ namespace Jeebs.Mvc.Op_Tests;
 
 public class ExecuteResultAsync_Tests
 {
-	[Fact]
-	public async Task Calls_IActionResult_Executor_ExecuteAsync__With_Correct_Values()
-	{
-		// Arrange
-		var executor = Substitute.For<IActionResultExecutor<JsonResult>>();
-		var serviceProvider = Substitute.For<IServiceProvider>();
-		serviceProvider.GetService(typeof(IActionResultExecutor<JsonResult>))
-			.Returns(executor);
-		var httpContext = Substitute.For<HttpContext>();
-		httpContext.RequestServices
-			.Returns(serviceProvider);
-		var actionContext = new ActionContext { HttpContext = httpContext };
-		var value = Rnd.Str;
-		var statusCode = Rnd.Int;
-		var jsonResult = Op.Create(value) with { StatusCode = statusCode };
-
-		// Act
-		await jsonResult.ExecuteResultAsync(actionContext);
-
-		// Assert
-		await executor.Received().ExecuteAsync(actionContext, Arg.Is<JsonResult>(x =>
-			x.ContentType == "application/json"
-			&& x.StatusCode == statusCode
-			&& jsonResult.Equals(x.Value)
-		));
-	}
-
 	private static (ActionContext, IActionResultExecutor<JsonResult>, ILog<Op>) Setup()
 	{
 		var executor = Substitute.For<IActionResultExecutor<JsonResult>>();
@@ -51,6 +24,26 @@ public class ExecuteResultAsync_Tests
 		httpContext.RequestServices
 			.Returns(serviceProvider);
 		return (new ActionContext { HttpContext = httpContext }, executor, log);
+	}
+
+	[Fact]
+	public async Task Calls_IActionResult_Executor_ExecuteAsync__With_Correct_Values()
+	{
+		// Arrange
+		var (actionContext, executor, _) = Setup();
+		var value = Rnd.Str;
+		var statusCode = Rnd.Int;
+		var jsonResult = Op.Create(value) with { StatusCode = statusCode };
+
+		// Act
+		await jsonResult.ExecuteResultAsync(actionContext);
+
+		// Assert
+		await executor.Received().ExecuteAsync(actionContext, Arg.Is<JsonResult>(x =>
+			x.ContentType == "application/json"
+			&& x.StatusCode == statusCode
+			&& jsonResult.Equals(x.Value)
+		));
 	}
 
 	[Fact]
