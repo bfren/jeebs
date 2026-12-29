@@ -27,10 +27,10 @@
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.25.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.26.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.26.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-    <PackageVersion Include="MySqlConnector" Version="3.0.0" />
+    <PackageVersion Include="MySqlConnector" Version="3.1.0" />
     <PackageVersion Include="NJsonSchema" Version="11.6.2" />
     <PackageVersion Include="Npgsql" Version="11.0.0" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
@@ -54,15 +54,14 @@
     <PackageVersion Include="System.Collections.Immutable" Version="10.0.2" />
     <PackageVersion Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
     <PackageVersion Include="System.Data.SQLite" Version="2.0.5" />
-    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.26.0" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
     <PackageVersion Include="System.Text.Json" Version="10.0.2" />
     <PackageVersion Include="System.Threading.RateLimiting" Version="11.0.1" />
-    <PackageVersion Include="Wrap" Version="3.0.0-rc.4" />
-    <PackageVersion Include="Wrap.Id.Dapper" Version="3.0.0-rc.4" />
-    <PackageVersion Include="Wrap.Mvc" Version="3.0.0-rc.2" />
-    <PackageVersion Include="Wrap.Testing" Version="3.0.0-rc.4" />
+    <PackageVersion Include="Wrap" Version="3.0.0-rc.6" />
+    <PackageVersion Include="Wrap.Id.Dapper" Version="3.0.0-rc.6" />
+    <PackageVersion Include="Wrap.Testing" Version="3.0.0-rc.6" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="xunit.v3.assert" Version="4.0.4" />
