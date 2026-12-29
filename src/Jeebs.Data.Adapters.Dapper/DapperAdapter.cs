@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -101,6 +102,7 @@ public sealed partial class DapperAdapter : IAdapter
 	/// <summary>
 	/// Run <paramref name="fetch"/> through the cache, except inside a transaction: a read there can see
 	/// rows that are not committed yet (and may be rolled back), so caching it would serve them to others.
+	/// Parameters that can't be part of the cache key skip the cache too (see <see cref="CanCache"/>).
 	/// </summary>
 	/// <typeparam name="T">Query return value type.</typeparam>
 	/// <param name="connection">Database connection.</param>
@@ -109,7 +111,37 @@ public sealed partial class DapperAdapter : IAdapter
 	/// <param name="param">Query parameters.</param>
 	/// <param name="fetch">Function to run the query.</param>
 	private Task<T> CacheUnlessInTransaction<T>(IDbConnection connection, IDbTransaction? transaction, string query, object? param, Func<Task<T>> fetch) =>
-		transaction is null ? Cache.GetOrCreateAsync(CacheKey(connection, query), param, fetch) : fetch();
+		transaction is null && CanCache(param)
+			? Cache.GetOrCreateAsync(CacheKey(connection, query), param, fetch)
+			: fetch();
+
+	/// <summary>
+	/// Check whether <paramref name="param"/> can be part of a cache key. Dapper's own parameter types hide their
+	/// values when they are serialised, so queries with different values would share a cache entry (#755).
+	/// </summary>
+	/// <param name="param">Query parameters.</param>
+	/// <returns>
+	/// <see langword="false"/> if <paramref name="param"/> is an <see cref="SqlMapper.IDynamicParameters"/> or
+	/// contains an <see cref="SqlMapper.ICustomQueryParameter"/>, otherwise <see langword="true"/>.
+	/// </returns>
+	internal static bool CanCache(object? param) =>
+		param switch
+		{
+			null =>
+				true,
+
+			SqlMapper.IDynamicParameters =>
+				false,
+
+			IEnumerable<KeyValuePair<string, object>> dictionary =>
+				!dictionary.Any(p => p.Value is SqlMapper.ICustomQueryParameter),
+
+			// Dapper also goes by the declared type - reading the values could throw on a property the query doesn't use
+			_ =>
+				!param.GetType().GetProperties().Any(
+					p => typeof(SqlMapper.ICustomQueryParameter).IsAssignableFrom(p.PropertyType)
+				)
+		};
 
 	/// <summary>
 	/// Prefix <paramref name="query"/> with a hash of the connection string, so databases sharing a

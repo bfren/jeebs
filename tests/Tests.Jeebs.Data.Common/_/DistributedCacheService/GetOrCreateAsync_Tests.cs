@@ -73,6 +73,144 @@ public class GetOrCreateAsync_Tests
 		Assert.Equal(expected, result);
 	}
 
+	[Fact]
+	public async Task Parameters_Cannot_Be_Serialised__Does_Not_Cache()
+	{
+		// Arrange
+		var (service, fetch, calls) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+
+		// Act - System.Type can't be serialised
+		_ = await service.GetOrCreateAsync(query, new { Value = typeof(int) }, fetch, expiration);
+		_ = await service.GetOrCreateAsync(query, new { Value = typeof(string) }, fetch, expiration);
+
+		// Assert
+		Assert.Equal(2, calls());
+	}
+
+	[Fact]
+	public async Task Dates_In_Same_Second__Do_Not_Share_Entry()
+	{
+		// Arrange
+		var (service, fetch, calls) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var date = new DateTime(2026, 1, 2, 3, 4, 5, DateTimeKind.Utc);
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, new { Date = date }, fetch, expiration);
+		_ = await service.GetOrCreateAsync(query, new { Date = date.AddTicks(1) }, fetch, expiration);
+
+		// Assert
+		Assert.Equal(2, calls());
+	}
+
+	[Fact]
+	public async Task List_Without_Parameterless_Constructor__Is_Read_From_Cache()
+	{
+		// Arrange
+		var (service, _, _) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var value = Rnd.Str;
+		var cached = new ModelWithLists();
+		cached.Named.Add(value);
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, null, () => Task.FromResult(cached), expiration);
+		var result = await service.GetOrCreateAsync(query, null, () => Task.FromResult(new ModelWithLists()), expiration);
+
+		// Assert
+		Assert.NotSame(cached, result);
+		Assert.Equal(ModelWithLists.ListName, result.Named.Name);
+		Assert.Equal(value, Assert.Single(result.Named));
+	}
+
+	[Fact]
+	public async Task Property_With_Default_Value__Is_Replaced_By_Cached_Value()
+	{
+		// Arrange
+		var (service, _, _) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var cached = new ModelWithLists { Plain = ["a", "b"], Shared = new() { Value = Rnd.Str } };
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, null, () => Task.FromResult(cached), expiration);
+		var result = await service.GetOrCreateAsync(query, null, () => Task.FromResult(new ModelWithLists()), expiration);
+
+		// Assert - populating every property would add to the default list and change the shared default object
+		Assert.Equal(["a", "b"], result.Plain);
+		Assert.Equal(cached.Shared.Value, result.Shared.Value);
+		Assert.Equal(string.Empty, SharedDefault.Instance.Value);
+	}
+
+	[Fact]
+	public async Task List_Without_Parameterless_Constructor_Has_Default_Items__Fetches_Again()
+	{
+		// Arrange
+		var (service, _, _) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var fresh = new ModelWithDefaultItems { Named = new(Rnd.Str) { "b" } };
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, null, () => Task.FromResult(fresh), expiration);
+		var result = await service.GetOrCreateAsync(query, null, () => Task.FromResult(fresh), expiration);
+
+		// Assert - reading the cached value would add its items to the default ones
+		Assert.Same(fresh, result);
+	}
+
+	[Theory]
+	[InlineData(DateTimeKind.Unspecified)]
+	[InlineData(DateTimeKind.Utc)]
+	public async Task Cached_Date__Is_Not_Changed(DateTimeKind kind)
+	{
+		// Arrange
+		var (service, _, _) = Setup();
+		var query = Rnd.Str;
+		var expiration = TimeSpan.FromMinutes(1);
+		var date = new DateTime(2026, 7, 1, 10, 0, 0, kind).AddTicks(1);
+
+		// Act
+		_ = await service.GetOrCreateAsync(query, null, () => Task.FromResult(date), expiration);
+		var result = await service.GetOrCreateAsync(query, null, () => Task.FromResult(DateTime.MinValue), expiration);
+
+		// Assert
+		Assert.Equal(date, result);
+		Assert.Equal(kind, result.Kind);
+	}
+
+	public sealed record class ModelWithDefaultItems
+	{
+		public NamedList Named { get; init; } = new("default") { "a" };
+	}
+
+	public sealed class NamedList(string name) : List<string>
+	{
+		public string Name { get; } = name;
+	}
+
+	public sealed class SharedDefault
+	{
+		public static readonly SharedDefault Instance = new();
+
+		public string Value { get; set; } = string.Empty;
+	}
+
+	public sealed record class ModelWithLists
+	{
+		public const string ListName = "default";
+
+		public NamedList Named { get; init; } = new(ListName);
+
+		public List<string> Plain { get; init; } = ["a"];
+
+		public SharedDefault Shared { get; init; } = SharedDefault.Instance;
+	}
+
 	public sealed record class ModelA(string Name);
 
 	public sealed record class ModelB(string Name, int Age);

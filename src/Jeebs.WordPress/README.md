@@ -148,7 +148,7 @@ Only published posts are returned unless you set `Status`, and no more than 10 u
 - `TermsAsync` gets categories, tags and custom taxonomies, and `AttachmentsAsync` gets files.
 - There is a field type to inherit from for each kind of custom field: `TextCustomField`, `TermCustomField`, `FileCustomField` and `AttachmentCustomField`.
 - An optional custom field should be nullable, as `Speaker` is above. If a field that isn't nullable is missing from a post, the query fails.
-- Results are cached if `jeebs:db:queryCacheSeconds` is set.
+- Results are cached if `jeebs:db:queryCacheSeconds` is set. A model with a `TermList` is only cached if it has a parameterless constructor.
 
 ## Links
 

@@ -2,32 +2,15 @@
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace Jeebs.Functions;
 
 public static partial class JsonF
 {
 	/// <summary>
-	/// Get a copy of the default JSON serialiser options.
+	/// Get a copy of <see cref="Options"/>, which can be changed without affecting the original.
 	/// </summary>
-	/// <returns>Default JSON serialiser options.</returns>
-	public static JsonSerializerOptions CopyOptions()
-	{
-		var copy = new JsonSerializerOptions
-		{
-			DefaultIgnoreCondition = JsonIgnoreCondition.Never,
-			DictionaryKeyPolicy = JsonNamingPolicy.CamelCase,
-			NumberHandling = JsonNumberHandling.AllowReadingFromString,
-			PropertyNameCaseInsensitive = true,
-			PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-		};
-
-		foreach (var item in Options.Converters)
-		{
-			copy.Converters.Add(item);
-		}
-
-		return copy;
-	}
+	/// <returns>Copy of <see cref="Options"/>, including the converters.</returns>
+	public static JsonSerializerOptions CopyOptions() =>
+		new(Options);
 }
