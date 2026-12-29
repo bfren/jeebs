@@ -9,7 +9,7 @@ using Jeebs.Data.Common;
 using Jeebs.Data.Map;
 using Jeebs.Logging;
 using Jeebs.WordPress.Entities;
-using Jeebs.WordPress.Entities.Ids;
+using Jeebs.WordPress.Enums;
 using Jeebs.WordPress.TypeHandlers;
 using Microsoft.Extensions.Options;
 
@@ -92,7 +92,8 @@ public sealed class WpDb<TC, TCm, TL, TO, TP, TPm, TT, TTm, TTr, TTt, TU, TUm> :
 		// delete the ones other databases in the app have added - #647
 		client.TypeMap(m =>
 		{
-			if (!m.HasTypeHandler<WpPostId>())
+			// Not WpPostId, as other databases add a handler for every ID type, and then these would be skipped - #783
+			if (!m.HasTypeHandler<PostStatus>())
 			{
 				m.AddTypeHandler(new BooleanTypeHandler());
 				m.AddTypeHandler(new CommentTypeTypeHandler());
