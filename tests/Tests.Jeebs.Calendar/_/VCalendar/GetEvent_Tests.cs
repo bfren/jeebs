@@ -74,6 +74,19 @@ public class GetEvent_Tests
 	}
 
 	[Fact]
+	public void AllDay_Event_With_End_Before_Start__Lasts_One_Day()
+	{
+		// Arrange
+		var e = new EventModel(new(2027, 1, 30), default, true, Rnd.Str, Rnd.Str, Rnd.Str, false);
+
+		// Act
+		var result = VCalendar.GetEvent(Rnd.DateTime, Rnd.Str, Rnd.Str, e);
+
+		// Assert
+		Assert.Contains("\r\nDTSTART;VALUE=DATE:20270130\r\nDTEND;VALUE=DATE:20270131\r\n", result);
+	}
+
+	[Fact]
 	public void Escapes_Description_And_Location()
 	{
 		// Arrange
