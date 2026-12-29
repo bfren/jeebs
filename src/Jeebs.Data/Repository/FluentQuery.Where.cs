@@ -26,16 +26,14 @@ public sealed partial record class FluentQuery<TEntity, TId>
 		// Check clause
 		if (string.IsNullOrWhiteSpace(clause))
 		{
-			Errors.Add(new("Trying to add empty clause to WHERE."));
-			return Unchanged();
+			return WithError(new("Trying to add empty clause to WHERE."));
 		}
 
 		// Get parameters
 		var param = new QueryParametersDictionary();
 		if (!param.TryAdd(parameters))
 		{
-			Errors.Add(new("Unable to add parameters to WHERE."));
-			return Unchanged();
+			return WithError(new("Unable to add parameters to WHERE."));
 		}
 
 		// Add clause and return
@@ -60,11 +58,7 @@ public sealed partial record class FluentQuery<TEntity, TId>
 			{
 				Where = parts.Where.WithItem((x, compare, value ?? DBNull.Value))
 			}),
-			fFail: f =>
-			{
-				Errors.Add(f);
-				return Unchanged();
-			}
+			fFail: WithError
 		);
 	}
 
