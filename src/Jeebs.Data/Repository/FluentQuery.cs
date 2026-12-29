@@ -86,6 +86,13 @@ public sealed partial record class FluentQuery<TEntity, TId> : IFluentQuery<TEnt
 		this;
 
 	/// <summary>
+	/// Add an error for an alias selector that isn't a property, so the query fails when it runs.
+	/// </summary>
+	/// <returns>A copy of the query with the error, so the original can still be used.</returns>
+	internal IFluentQuery<TEntity, TId> SelectorError() =>
+		this with { Errors = [.. Errors, AliasSelectorNotFound()] };
+
+	/// <summary>
 	/// Update <see cref="Parts"/> with a new value.
 	/// </summary>
 	/// <param name="with">Function to perform the update.</param>

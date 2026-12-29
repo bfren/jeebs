@@ -3,12 +3,15 @@
 
 using Jeebs.Collections;
 using Jeebs.Data.Clients.MySql;
+using Jeebs.Data.Common;
 using Jeebs.Data.Enums;
 using Jeebs.Data.Map;
 using Jeebs.Data.Query.QueryPartsBuilder_Tests;
 using Jeebs.Functions;
 using Jeebs.WordPress.CustomFields;
 using Jeebs.WordPress.Entities.Ids;
+using Microsoft.Extensions.Logging;
+using Wrap.Linq;
 using static Jeebs.WordPress.Query.PostsPartsBuilder_Tests.Setup;
 
 namespace Jeebs.WordPress.Query.PostsPartsBuilder_Tests;
@@ -62,8 +65,8 @@ public class AddWhereCustomFields_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 		Assert.Equal("(" +
 			$"SELECT COUNT(1) FROM `{pm}` " +
 			$"WHERE `{pm}`.`post_id` = `{p}`.`ID` " +
-			$"AND `{pm}`.`meta_key` = @customField0_Key " +
-			$"AND `{pm}`.`meta_value` {input.ToOperator()} @customField0_Value" +
+			$"AND `{pm}`.`meta_key` = @f0_customField0_Key " +
+			$"AND `{pm}`.`meta_value` {input.ToOperator()} @f0_customField0_Value" +
 			") >= 1",
 			clause
 		);
@@ -92,12 +95,12 @@ public class AddWhereCustomFields_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 		Assert.Collection(parameters,
 			y =>
 			{
-				Assert.Equal("@customField0_Key", y.Key);
+				Assert.Equal("@f0_customField0_Key", y.Key);
 				Assert.Equal(key, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@customField0_Value", y.Key);
+				Assert.Equal("@f0_customField0_Value", y.Key);
 				Assert.Equal(value, y.Value);
 			}
 		);
@@ -133,13 +136,13 @@ public class AddWhereCustomFields_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 		Assert.Equal("(" +
 			$"SELECT COUNT(1) FROM `{pm}` " +
 			$"WHERE `{pm}`.`post_id` = `{p}`.`ID` " +
-			$"AND `{pm}`.`meta_key` = @customField0_Key " +
-			$"AND `{pm}`.`meta_value` = @customField0_Value" +
+			$"AND `{pm}`.`meta_key` = @f0_customField0_Key " +
+			$"AND `{pm}`.`meta_value` = @f0_customField0_Value" +
 			") >= 1 AND (" +
 			$"SELECT COUNT(1) FROM `{pm}` " +
 			$"WHERE `{pm}`.`post_id` = `{p}`.`ID` " +
-			$"AND `{pm}`.`meta_key` = @customField1_Key " +
-			$"AND `{pm}`.`meta_value` = @customField1_Value" +
+			$"AND `{pm}`.`meta_key` = @f0_customField1_Key " +
+			$"AND `{pm}`.`meta_value` = @f0_customField1_Value" +
 			") >= 1",
 			clause
 		);
@@ -215,24 +218,46 @@ public class AddWhereCustomFields_Tests : QueryPartsBuilder_Tests<PostsPartsBuil
 		Assert.Collection(parameters,
 			y =>
 			{
-				Assert.Equal("@customField0_Key", y.Key);
+				Assert.Equal("@f0_customField0_Key", y.Key);
 				Assert.Equal(k0, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@customField0_Value", y.Key);
+				Assert.Equal("@f0_customField0_Value", y.Key);
 				Assert.Equal(v0, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@customField1_Key", y.Key);
+				Assert.Equal("@f0_customField1_Key", y.Key);
 				Assert.Equal(k1, y.Value);
 			},
 			y =>
 			{
-				Assert.Equal("@customField1_Value", y.Key);
+				Assert.Equal("@f0_customField1_Value", y.Key);
 				Assert.Equal(v1, y.Value);
 			}
 		);
+	}
+
+	// GetQuery fails if two filters share a parameter name, and callers can't change the names used here (#758)
+	[Fact]
+	public void Called_Twice__Uses_Different_Parameter_Names()
+	{
+		// Arrange
+		var (builder, v) = Setup();
+		var field = Substitute.For<ICustomField>();
+		field.Key.Returns(Rnd.Str);
+		var customFields = ListF.Create((field, Compare.Equal, (object)Rnd.Str));
+
+		// Act
+		var result =
+			from once in builder.AddWhereCustomFields(v.Parts, customFields)
+			from twice in builder.AddWhereCustomFields(once, customFields)
+			from query in new MySqlDbClient(Substitute.For<IAdapter>(), Substitute.For<ILoggerFactory>()).GetQuery(twice)
+			select query.param;
+
+		// Assert
+		var param = result.AssertOk();
+		Assert.Equal(4, param.Count);
 	}
 }

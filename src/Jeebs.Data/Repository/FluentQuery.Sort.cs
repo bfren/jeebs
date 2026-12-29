@@ -30,6 +30,6 @@ public sealed partial record class FluentQuery<TEntity, TId>
 		aliasSelector.GetPropertyInfo()
 			.Match(
 				fSome: x => Sort(x.Name, order),
-				fNone: Unchanged
+				fNone: SelectorError
 			);
 }

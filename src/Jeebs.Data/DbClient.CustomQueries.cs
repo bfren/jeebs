@@ -95,14 +95,21 @@ public abstract partial class DbClient : IDbClient
 			{
 				var (whereSimple, param) = DataF.GetWhereAndParameters(this, parts.Where, true);
 				where.AddRange(whereSimple);
-				_ = parameters.Merge(param);
+				_ = parameters.Merge(param); // nothing to clash with yet
 			}
 
 			// Add custom WHERE
 			foreach (var (whereCustom, param) in parts.WhereCustom)
 			{
 				where.Add($"({whereCustom})");
-				_ = parameters.Merge(param);
+				foreach (var (name, value) in param)
+				{
+					// two filters can't share a name, or one of them would use the other's value (#758)
+					if (!parameters.TryAdd(name, value))
+					{
+						return ParameterNameRepeated(name);
+					}
+				}
 			}
 
 			// If there are any WHERE clauses, add them to the SQL string
@@ -134,4 +141,10 @@ public abstract partial class DbClient : IDbClient
 		// Return query string
 		return ($"{sql}{QueryTerminator}", parameters);
 	}
+
+	[Failure(
+		"More than one filter uses a parameter called '{Name}': give each one a different name, " +
+		"and don't use P0, P1 and so on, which are used by the other filters."
+	)]
+	private static partial Failure ParameterNameRepeated(string name);
 }

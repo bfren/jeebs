@@ -1,6 +1,7 @@
 // Jeebs: Rapid Application Development for .NET
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -11,8 +12,17 @@ using Jeebs.Reflection;
 namespace Jeebs.Data.Query;
 
 /// <inheritdoc cref="IQueryParametersDictionary"/>
-public sealed class QueryParametersDictionary : Dictionary<string, object>, IQueryParametersDictionary
+/// <remarks>
+/// Names that a database could read as the same parameter count as one name: they are compared without case, and
+/// without the <c>@</c>, <c>:</c> or <c>?</c> prefix.
+/// </remarks>
+public sealed class QueryParametersDictionary : Dictionary<string, object?>, IQueryParametersDictionary
 {
+	/// <summary>
+	/// Create an empty dictionary.
+	/// </summary>
+	public QueryParametersDictionary() : base(new NameComparer()) { }
+
 	/// <inheritdoc/>
 	public bool Merge(IQueryParametersDictionary parameters)
 	{
@@ -48,15 +58,10 @@ public sealed class QueryParametersDictionary : Dictionary<string, object>, IQue
 		{
 			foreach (var p in objectProperties)
 			{
-				var name = p.Name;
-				if (p.GetValue(parameters) is object value)
+				// keep null values: without them a clause could use another clause's parameter (#758)
+				if (!TryAdd(p.Name, p.GetValue(parameters)))
 				{
-					if (ContainsKey(name))
-					{
-						return false;
-					}
-
-					Add(name, value);
+					return false;
 				}
 			}
 
@@ -105,5 +110,23 @@ public sealed class QueryParametersDictionary : Dictionary<string, object>, IQue
 			options.PropertyNamingPolicy = null;
 			return options;
 		}
+	}
+
+	/// <summary>
+	/// Compares parameter names as Dapper and the database drivers do. Dapper removes the prefix, and the MySQL,
+	/// PostgreSQL and SQL Server drivers ignore case, so the second of two such names replaces the first (#758).
+	/// </summary>
+	private sealed class NameComparer : IEqualityComparer<string>
+	{
+		/// <inheritdoc/>
+		public bool Equals(string? x, string? y) =>
+			RemovePrefix(x).Equals(RemovePrefix(y), StringComparison.OrdinalIgnoreCase);
+
+		/// <inheritdoc/>
+		public int GetHashCode(string obj) =>
+			string.GetHashCode(RemovePrefix(obj), StringComparison.OrdinalIgnoreCase);
+
+		private static ReadOnlySpan<char> RemovePrefix(string? name) =>
+			name is ['@' or ':' or '?', ..] ? name.AsSpan(1) : name;
 	}
 }

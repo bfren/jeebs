@@ -108,4 +108,21 @@ public class Where_Tests1 : FluentQuery_Tests
 		Assert.Equal("Column with alias '{Alias}' not found in table '{Table}'.", single.Message);
 		Assert.Same(query, fluent);
 	}
+
+	[Fact]
+	public async Task Selector_Is_Not_A_Property__Adds_Error__Query_Fails()
+	{
+		// Arrange
+		var (query, _) = Setup();
+
+		// Act
+		var result = query.Where(nameof(TestEntity.Foo), Compare.Equal, Rnd.Str).Where(x => x.Foo + "-", Compare.Equal, Rnd.Str);
+		var run = await result.QueryAsync<TestEntity>();
+
+		// Assert
+		var fluent = Assert.IsType<FluentQuery<TestEntity, TestId>>(result);
+		var single = Assert.Single(fluent.Errors);
+		Assert.Equal("Unable to get PropertyInfo for alias selector.", single.Message);
+		run.AssertFailure();
+	}
 }

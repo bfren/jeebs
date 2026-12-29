@@ -73,7 +73,7 @@ public sealed partial record class FluentQuery<TEntity, TId>
 		aliasSelector.GetPropertyInfo()
 			.Match(
 				fSome: x => Where(x.Name, compare, value),
-				fNone: Unchanged
+				fNone: SelectorError
 			);
 
 	/// <inheritdoc/>
@@ -96,7 +96,7 @@ public sealed partial record class FluentQuery<TEntity, TId>
 		aliasSelector.GetPropertyInfo()
 			.Match(
 				fSome: x => WhereIn(x.Name, values),
-				fNone: Unchanged
+				fNone: SelectorError
 			);
 
 	/// <inheritdoc/>
@@ -115,6 +115,6 @@ public sealed partial record class FluentQuery<TEntity, TId>
 		aliasSelector.GetPropertyInfo()
 			.Match(
 				fSome: x => WhereNotIn(x.Name, values),
-				fNone: Unchanged
+				fNone: SelectorError
 			);
 }

@@ -15,7 +15,10 @@ public static partial class LinqExpressionExtensions
 	/// <typeparam name="TObject">Object type.</typeparam>
 	/// <typeparam name="TProperty">Property type.</typeparam>
 	/// <param name="this">Expression to get property.</param>
-	/// <returns>PropertyInfo.</returns>
+	/// <returns>
+	/// The property, or <see cref="None"/> if the expression isn't a property of <typeparamref name="TObject"/>
+	/// itself, with or without a type conversion.
+	/// </returns>
 	public static Maybe<PropertyInfo<TObject, TProperty>> GetPropertyInfo<TObject, TProperty>(
 		this Expression<Func<TObject, TProperty>> @this
 	) =>

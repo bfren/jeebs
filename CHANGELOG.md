@@ -21,6 +21,9 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** `JwtHandler`, `JwtRequirement` and `HttpF` are removed from `Jeebs.Mvc.Auth`, as ASP.NET Core now checks tokens itself. It also logs the ones it rejects, mostly at Information level under `Microsoft.AspNetCore.Authentication`, so you won't see them if `jeebs:logging:overrides` sets `Microsoft` to `Warning` (#744).
 - **Breaking:** requests are checked with the settings in `jeebs:web:auth:jwt`, and no longer by `IAuthJwtProvider.ValidateToken`. If you registered your own `IAuthJwtProvider` to reject some tokens, such as revoked ones, move that check to `JwtBearerEvents.OnTokenValidated`, or those tokens will be accepted (#744).
 - **Breaking:** an app using tokens won't start if `encryptingKey` is an empty string. Remove the setting if you don't encrypt tokens (#744).
+- **Breaking:** a query fails if two filters use the same parameter name, where they shared one value and returned the wrong rows. Names that differ only by case or an `@`, `:` or `?` prefix count as the same, and `P0`, `P1` and so on are used by the other filters. Give each parameter in a custom `Where` its own name, even if the values match (#758).
+- **Breaking:** a fluent query fails if the lambda in `Where`, `WhereIn`, `WhereNotIn` or `Sort` isn't a plain property, such as `x => x.Author.ToLower()`, where the filter or sort was ignored. `GetPropertyInfo` returns `None` for `x => !x.Active` and `x => x.Child.Name`, where it returned `Active` and `Name`, so they no longer use the wrong column (#758).
+- **Breaking:** a null value in the parameters of a custom `Where` is sent to the database as `NULL`, where it was left out. The values in `IQueryParametersDictionary` are now `object?` (#758).
 
 ### Fixed
 

@@ -32,7 +32,7 @@ public interface IFluentQuery<TEntity, TId>
 	/// Add a WHERE predicate (multiple predicates will be added using AND).
 	/// </summary>
 	/// <typeparam name="TValue">Column value type.</typeparam>
-	/// <param name="aliasSelector">Column alias selector.</param>
+	/// <param name="aliasSelector">Column alias selector - the query fails if this isn't a property.</param>
 	/// <param name="compare">Comparison operator.</param>
 	/// <param name="value">Column value.</param>
 	IFluentQuery<TEntity, TId> Where<TValue>(Expression<Func<TEntity, TValue>> aliasSelector, Compare compare, TValue value);
@@ -69,7 +69,8 @@ public interface IFluentQuery<TEntity, TId>
 	/// Add a custom where clause with parameters.
 	/// </summary>
 	/// <param name="clause">Custom clause.</param>
-	/// <param name="parameters">Parameters for custom clause.</param>
+	/// <param name="parameters">Parameters for custom clause. Each name must be used by only one clause, and P0, P1 and so on
+	/// are used by the other predicates, or the query fails.</param>
 	IFluentQuery<TEntity, TId> Where(string clause, object parameters);
 
 	#endregion Where

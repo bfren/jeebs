@@ -72,4 +72,36 @@ public class Sort_Tests : FluentQuery_Tests
 		Assert.Equal("Column with alias '{Alias}' not found in table '{Table}'.", single.Message);
 		Assert.Same(query, fluent);
 	}
+
+	[Fact]
+	public async Task Selector_Is_Not_A_Property__Adds_Error__Query_Fails()
+	{
+		// Arrange
+		var (query, _) = Setup();
+
+		// Act
+		var result = query.Where(nameof(TestEntity.Foo), Compare.Equal, Rnd.Str).Sort(x => x.Foo + "-", SortOrder.Ascending);
+		var run = await result.QueryAsync<TestEntity>();
+
+		// Assert
+		var fluent = Assert.IsType<FluentQuery<TestEntity, TestId>>(result);
+		var single = Assert.Single(fluent.Errors);
+		Assert.Equal("Unable to get PropertyInfo for alias selector.", single.Message);
+		run.AssertFailure();
+	}
+
+	[Fact]
+	public async Task Selector_Is_Not_A_Property__Original_Query_Still_Runs()
+	{
+		// Arrange
+		var (query, _) = Setup();
+		var original = query.Where(x => x.Foo, Compare.Equal, Rnd.Str);
+
+		// Act
+		_ = original.Sort(x => x.Foo + "-", SortOrder.Ascending);
+		var result = await original.CountAsync();
+
+		// Assert
+		result.AssertOk();
+	}
 }
