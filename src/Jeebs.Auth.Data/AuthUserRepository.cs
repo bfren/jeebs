@@ -77,6 +77,21 @@ public sealed partial class AuthUserRepository : Repository<AuthUserEntity, Auth
 		return Db.ExecuteAsync(Db.Client.GetUpdateUserLastSignInQuery(), new { id });
 	}
 
+	/// <inheritdoc/>
+	/// <remarks>
+	/// The user's user/role relationships are deleted as well, but only if the user is.
+	/// </remarks>
+	public override Task<Result<bool>> DeleteAsync<TModel>(TModel model, IUnitOfWork unitOfWork) =>
+		// the user goes first: an old version deletes nothing and returns false, so its relationships must stay
+		base.DeleteAsync(model, unitOfWork).BindAsync(deleted => deleted switch
+		{
+			true =>
+				Db.DeleteUserRolesAsync(Db.UserRole.UserId, model, unitOfWork).MapAsync(_ => true),
+
+			false =>
+				R.False.AsTask()
+		});
+
 	private sealed record class CheckAuthUserExists(string EmailAddress);
 
 	[Failure("Password cannot be empty.")]

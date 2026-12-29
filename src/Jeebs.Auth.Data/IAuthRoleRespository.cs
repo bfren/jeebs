@@ -11,6 +11,9 @@ namespace Jeebs.Auth.Data;
 /// <summary>
 /// Auth Role Repository.
 /// </summary>
+/// <remarks>
+/// Deleting a role also deletes its user/role relationships, in the same unit of work.
+/// </remarks>
 public interface IAuthRoleRepository : IRepository<AuthRoleEntity, AuthRoleId>
 {
 	/// <summary>
