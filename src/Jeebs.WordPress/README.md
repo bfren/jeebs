@@ -145,7 +145,9 @@ Only published posts are returned unless you set `Status`, and no more than 10 u
 
 Posts protected with a password are left out. To get them too, set `IncludeProtected`. Their content is returned without checking the password, so your app must decide who can see it. To tell which posts are protected, add `public string Password { get; init; } = string.Empty;` to your model: it is empty for the others. It is also empty for a revision of a protected post, so check the password of the revision's parent. Don't add it to the site's `Post : WpPostEntity` type, or creating the WordPress instance fails. Attachment custom fields always load their file, even if it is protected itself.
 
-`PostsMetaAsync` also leaves out the custom fields of protected posts and their revisions, unless you set its own `IncludeProtected`.
+`PostsMetaAsync` also returns only the custom fields of published posts, unless you set its own `Status`. Use `Status = M.None` for posts of any status. Attachments and revisions have the status `PostStatus.Inherit`, whatever the status of the post they belong to, so asking for it can return the custom fields of a draft's files and revisions.
+
+It leaves out the custom fields of protected posts and their revisions too, unless you set its own `IncludeProtected`.
 
 ## Good to know
 

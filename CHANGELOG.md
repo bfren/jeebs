@@ -27,6 +27,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - **Breaking:** on a site that uses cookies, `WithJwt()` no longer makes a plain `[Authorize]` accept only tokens, which locked out users signed in with a cookie. If an action needs a token, use `[Authorize(Policy = "Token")]`, or it will accept cookies instead (#760).
 - **Breaking:** `PostsAsync` and `PreviousAndNextPostsAsync` leave out WordPress posts protected with a password, where they were returned with their content. To get them, set `IncludeProtected`, and add a `Password` property to your model (not to your `WpPostEntity` type) to tell which they are. If you implement `IQueryPostsOptions` or `IQueryPostsPartsBuilder` yourself, add the new members (#759).
 - **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password, and of their revisions. To get them, set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
+- **Breaking:** `PostsMetaAsync` returns only the custom fields of published WordPress posts, where it included drafts, private posts and posts in the bin. For another status, set `Status`: use `PostStatus.Inherit` for attachments, or `M.None` for any status. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#783).
 
 ### Fixed
 
