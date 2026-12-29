@@ -113,6 +113,10 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - `SortOrderExtensions.ToOperator` has moved to the `Jeebs.Data` namespace (#606).
 - `CompareExtensions.ToOperator` has moved to the `Jeebs.Data` namespace (#763).
 - `Jeebs.Data.Common.Adapter`, `EntityNotMappedException` and `UnableToConnectToDatabaseException` are removed, as nothing used them. If your adapter inherits from `Adapter`, implement `IAdapter` instead (#763).
+- The SQLite client includes the schema in the table name, as the MySQL client does, so `new TableName("shop", "orders")` means a table called `shop.orders`, not `orders`. If your tables have a schema, rename them in the database or remove the schema (#743).
+- A query fails if two filters use the same parameter name, where they shared one value. Names that differ only by case or an `@`, `:` or `?` prefix count as the same, and `P0`, `P1` and so on are used by the other filters. Give each parameter in a custom `Where` its own name (#758).
+- A fluent query fails if the lambda in `Where`, `WhereIn`, `WhereNotIn` or `Sort` isn't a plain property, such as `x => x.Author.ToLower()`, where the filter or sort was ignored. `GetPropertyInfo` returns `None` for `x => !x.Active` and `x => x.Child.Name` (#758).
+- A null value in the parameters of a custom `Where` is sent as `NULL`, where it was left out. The values in `IQueryParametersDictionary` are `Maybe<object>`, so if you give the dictionary to a driver or an `IAdapter` yourself, call `DataF.GetDriverParameters` on it first (#758, #784).
 - Fluent queries with an empty `WhereId` or `WhereIn` list match no rows, instead of ignoring the list. `CountAsync` fails, as `QueryAsync` does, on query errors or with no WHERE (#634).
 - CRUD queries bind the ID as `@Id` instead of writing it into the SQL, so Dapper apps that update or delete need the ID type handlers (`AddIdTypeHandlers`), as reading already did. `IDbClient.GetRetrieveQuery`, `GetUpdateQuery` and `GetDeleteQuery` no longer take an `id` (#634).
 - A Dapper query fails if an ID column holds a value that isn't an ID, such as the text `abc`, which used to be read as the default ID. Check any ID column stored as text or bytes before upgrading (#737).
@@ -130,6 +134,11 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 ### Auth and security
 
 - Auth emails are stored and looked up trimmed and lower case. On PostgreSQL and SQLite, lowercase existing emails before upgrading, or those users can't sign in: the [beta.7 release notes](https://github.com/bfren/jeebs/releases/tag/v10.0.0-beta.7) have the SQL and what to check (#655).
+- On a site that uses cookies, `WithJwt()` no longer makes a plain `[Authorize]` accept only tokens. **If an action needs a token, use `[Authorize(Policy = "Token")]`, or it will accept cookies instead** (#760).
+- Tokens are checked with the settings in `jeebs:web:auth:jwt`, and no longer by `IAuthJwtProvider.ValidateToken`. If you registered your own `IAuthJwtProvider` to reject some tokens, such as revoked ones, move that check to `JwtBearerEvents.OnTokenValidated`, or those tokens will be accepted (#744).
+- `JwtHandler`, `JwtRequirement` and `HttpF` are removed from `Jeebs.Mvc.Auth`, as ASP.NET Core checks tokens itself (#744).
+- An app using tokens won't start if `encryptingKey` is an empty string. Remove the setting if you don't encrypt tokens (#744).
+- `AuthUserEntity.LastSignedIn` is not saved when you create or update a user. Use `UpdateLastSignInAsync` to set it (#743).
 - String-key `Locked` boxes made with v9 can't be opened, because the key is derived with Argon2. Byte-key boxes are unaffected (#608).
 - New password hashes use Argon2 Interactive. Old ones still verify, and are rehashed at the next sign-in (#608).
 - `AuthController.SignOut` is POST-only with an anti-forgery token, so sign-out links must become forms. A failed sign-in shows the form again with an error alert, keeping the email (#637).
@@ -162,6 +171,10 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 
 - `AddWordPressInstance(...).Using<TWp, TWpConfig>()` no longer registers `IDbClient`, `IAdapter`, `ITypeMapper` or `ICacheService` for the whole app: each instance gets its own cached MySQL client. Apps that relied on those must register them with `AddData<TDb, TDbClient, TAdapter>()` (#654).
 - `WpDb` registers `BooleanTypeHandler`, so `IsApproved` and `Visible` read correctly: text is true only for `1`, `y`, `yes` or `true`. Dapper's handlers are global, so it applies to every database in the app, where real booleans and numbers read as before (#677).
+- `PostsAsync` and `PreviousAndNextPostsAsync` leave out posts protected with a password, where they were returned with their content. To get them, set `IncludeProtected`, and add a `Password` property to your model (not to your `WpPostEntity` type) to tell which they are (#759).
+- `PostsMetaAsync` leaves out the custom fields of posts protected with a password, and of their revisions, unless you set `IncludeProtected` (#782).
+- `PostsMetaAsync` returns only the custom fields of published posts, where it returned those of any status. For another status, set `Status`: use `PostStatus.Inherit` for attachments, or `M.None` for any status (#783).
+- If you implement `IQueryPostsOptions`, `IQueryPostsPartsBuilder`, `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#759, #782, #783).
 - `AuthorIsSubscribed` (a plugin's column) and `IsAutoloaded` are removed from the comment and option entities and tables (#677).
 
 ### Functions and collections
