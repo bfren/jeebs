@@ -31,7 +31,7 @@ public interface IQueryPostsOptions : IQueryOptions<WpPostId>
 	/// </summary>
 	/// <remarks>
 	/// WordPress keeps the status of a protected post as <see cref="PostStatus.Publish"/>, and its content is returned
-	/// without checking the password.
+	/// without checking the password. Attachment custom fields always load their file, even if it is protected.
 	/// </remarks>
 	bool IncludeProtected { get; init; }
 

@@ -61,8 +61,12 @@ public sealed record class PostsTable : Table
 		"post_status";
 
 	/// <summary>
-	/// Gets the password.
+	/// Gets the password, which is stored as plain text and is empty unless the post is protected.
 	/// </summary>
+	/// <remarks>
+	/// It is only selected for a model with a <c>Password</c> property, and is never inserted or updated.
+	/// </remarks>
+	[Ignore] // not in WpPostEntity, or saving a post could remove its password, and every model would load it - #759
 	public string Password =>
 		"post_password";
 
