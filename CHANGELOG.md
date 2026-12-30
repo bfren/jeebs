@@ -8,7 +8,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ### Fixed
 
-- On rqlite, queries that return a single value now work: before, `CountAsync()`, paged queries and a fluent query's `ExecuteAsync()` always failed ([#803](https://github.com/bfren/jeebs/issues/803)).
+- On rqlite, queries that return a single value now work: before, `CountAsync()`, paged queries and a fluent query's `ExecuteAsync()` always failed. A model with its own `JsonConverter` is now given the value of a column instead of the whole row, so a converter that reads a row no longer works ([#803](https://github.com/bfren/jeebs/issues/803)).
 - On rqlite, a connection with an empty connection string now uses your `Rqlite` settings: the client named in `DefaultClientName`, or the global options if there are no named clients. Before, it always used `http://localhost:4001`. If you have named clients but no `DefaultClientName`, it now throws ([#803](https://github.com/bfren/jeebs/issues/803)).
 
 ## [10.0.0-beta.13] - 2026-12-30

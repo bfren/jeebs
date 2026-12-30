@@ -5,6 +5,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading.Tasks;
 using Jeebs.Collections;
@@ -59,8 +61,17 @@ public abstract partial class RqliteDb : Db
 	/// <typeparam name="T">Query return value type.</typeparam>
 	private bool IsSingleValue<T>()
 	{
+		// these can hold any JSON, so they are given the whole row
+		if (typeof(T) == typeof(object) || typeof(T) == typeof(JsonElement) || typeof(T) == typeof(JsonDocument)
+			|| typeof(T).IsAssignableTo(typeof(JsonNode)))
+		{
+			return false;
+		}
+
 		// GetTypeInfo throws if the options haven't been used yet, so prepare them as the first request would
 		Factory.JsonOptions.MakeReadOnly(populateMissingResolver: true);
-		return Factory.JsonOptions.GetTypeInfo<T>().Kind == JsonTypeInfoKind.None;
+
+		// it also throws if T can't be read from JSON: the request will fail for the same reason, so leave it to that
+		return R.Try(() => Factory.JsonOptions.GetTypeInfo<T>().Kind == JsonTypeInfoKind.None).UnwrapOr(false);
 	}
 }
