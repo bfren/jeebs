@@ -31,6 +31,8 @@ public sealed class MySqlDbClient : Jeebs.Data.Clients.MySql.MySqlDbClient, IAut
 	/// <remarks>
 	/// Sets <c>DateTimeKind=Utc</c>, because the last sign in is saved as UTC in a column with no time zone.
 	/// </remarks>
+	/// <param name="connectionString">Connection string.</param>
+	/// <returns><paramref name="connectionString"/> with <c>DateTimeKind=Utc</c>.</returns>
 	// Not set in GetConnection, as an app's main database can share this client, and MySqlConnector would then
 	// refuse any local DateTime the app sends - #795
 	public string GetAuthConnectionString(string connectionString) =>
