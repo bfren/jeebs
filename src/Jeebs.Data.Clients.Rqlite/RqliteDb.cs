@@ -36,7 +36,7 @@ public abstract partial class RqliteDb : Db
 		return string.IsNullOrWhiteSpace(name) switch
 		{
 			true =>
-				Factory.CreateClientWithDefaults(),
+				Factory.CreateClient(),
 
 			false =>
 				Factory.CreateClient(name)

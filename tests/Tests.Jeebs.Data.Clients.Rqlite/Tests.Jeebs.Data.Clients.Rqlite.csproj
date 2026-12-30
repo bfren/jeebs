@@ -1,6 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="Testcontainers" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Jeebs.Data.Clients.Rqlite\Jeebs.Data.Clients.Rqlite.csproj" />
     <ProjectReference Include="..\Tests.Jeebs.Data\Tests.Jeebs.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\ContainerServer.cs" Link="Shared\ContainerServer.cs" />
+    <Compile Include="..\Shared\RqliteServer.cs" Link="Shared\RqliteServer.cs" />
+    <!-- tests that are the same on both databases, which use these names for this one -->
+    <Compile Include="..\Shared\Data\**\*.cs" LinkBase="Shared\Data" />
+    <Using Include="Jeebs.Testing.Databases.RqliteServer" Alias="DbServer" />
+    <Using Include="Jeebs.Data.Clients.Rqlite.RqliteDb_Tests.RqliteDb_Setup" Alias="DbClient_Setup" />
   </ItemGroup>
 </Project>

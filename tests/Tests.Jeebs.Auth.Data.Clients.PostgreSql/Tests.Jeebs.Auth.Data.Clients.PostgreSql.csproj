@@ -6,6 +6,7 @@
     <ProjectReference Include="..\..\src\Jeebs.Auth.Data.Clients.PostgreSql\Jeebs.Auth.Data.Clients.PostgreSql.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\Shared\ContainerServer.cs" Link="Shared\ContainerServer.cs" />
     <Compile Include="..\Shared\DatabaseServer.cs" Link="Shared\DatabaseServer.cs" />
     <Compile Include="..\Shared\PostgreSqlServer.cs" Link="Shared\PostgreSqlServer.cs" />
     <!-- tests that are the same on both databases, which use these names for this one -->

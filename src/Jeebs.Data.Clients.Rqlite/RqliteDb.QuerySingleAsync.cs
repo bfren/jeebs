@@ -11,12 +11,9 @@ namespace Jeebs.Data.Clients.Rqlite;
 public abstract partial class RqliteDb : Db
 {
 	/// <inheritdoc/>
-	public override async Task<Result<T>> QuerySingleAsync<T>(string query, object? param)
-	{
-		using var c = Connect();
-		return await c.QueryAsync<T>(query, DataF.GetDriverParameters(param))
+	public override Task<Result<T>> QuerySingleAsync<T>(string query, object? param) =>
+		QueryAsync<T>(query, param)
 			.GetSingleAsync(x => x.Value<T>());
-	}
 
 	/// <inheritdoc/>
 	public override Task<Result<T>> QuerySingleAsync<T>(IQueryParts parts) =>
