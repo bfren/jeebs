@@ -154,6 +154,7 @@ It leaves out the custom fields of protected posts and their revisions too, unle
 - `TermsAsync` gets categories, tags and custom taxonomies, and `AttachmentsAsync` gets files.
 - There is a field type to inherit from for each kind of custom field: `TextCustomField`, `TermCustomField`, `FileCustomField` and `AttachmentCustomField`.
 - An optional custom field should be nullable, as `Speaker` is above. If a field that isn't nullable is missing from a post, the query fails.
+- WordPress can leave a date as `0000-00-00 00:00:00`, such as `PublishedOnGmt` on a draft. It is read as `DateTime.MinValue`.
 - Results are cached if `jeebs:db:queryCacheSeconds` is set. A model with a `TermList` is only cached if it has a parameterless constructor.
 
 ## Links

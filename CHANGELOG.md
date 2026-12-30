@@ -39,6 +39,7 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 - `MigrateToLatest` can set up a new MySQL database with the server's default settings, where it failed on MySQL 8 and later because of a function that nothing uses. Databases that already have the tables are not affected (#794).
 - The last sign-in time is right on MySQL when the app and the server use different time zones, as it is now saved and read as UTC. Run `MigrateToLatest` to convert the times already saved. If the server's time zone has changed since they were saved, they will be wrong until each user next signs in (#795).
+- WordPress queries can read a date of `0000-00-00 00:00:00`, which WordPress can leave on a draft, where the whole query failed. It is read as `DateTime.MinValue` (#796).
 - WordPress queries that filter by status or type work when another database, such as `AuthDb`, is created before the WordPress one, where they failed (#783).
 - `[Authorize(Roles = "Admin")]` works with the `jwt` scheme, where it always answered 401. A valid token for a user without the role now gets 403 (#744).
 - `Jeebs.Auth.Data.Clients.Sqlite` works: it can create users, sign them in and save when they last signed in. Run `MigrateToLatest` to update your tables, which clears any last sign-in times saved by v8 (#743).
