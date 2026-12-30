@@ -1,15 +1,8 @@
 <Solution>
-  <Configurations>
-    <BuildType Name="Debug" />
-    <BuildType Name="Release" />
-  </Configurations>
   <Folder Name="/apps/">
     <File Path="apps/.editorconfig" />
     <File Path="apps/Directory.Build.props" />
     <Project Path="apps/AppApi/AppApi.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="tests/Tests.Jeebs.Services.Drivers.Drawing.Stb/Tests.Jeebs.Services.Drivers.Drawing.Stb.csproj">
       <Build Solution="Release|*" Project="false" />
     </Project>
     <Project Path="apps/AppBasic/AppBasic.csproj">
@@ -217,6 +210,9 @@
   </Folder>
   <Folder Name="/tests/.Services/.Drivers/">
     <Project Path="tests/Tests.Jeebs.Services.Drivers.Drawing.Skia/Tests.Jeebs.Services.Drivers.Drawing.Skia.csproj">
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+    <Project Path="tests/Tests.Jeebs.Services.Drivers.Drawing.Stb/Tests.Jeebs.Services.Drivers.Drawing.Stb.csproj">
       <Build Solution="Release|*" Project="false" />
     </Project>
   </Folder>
