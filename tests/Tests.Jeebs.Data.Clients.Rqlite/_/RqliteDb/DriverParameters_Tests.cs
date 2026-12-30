@@ -1,6 +1,7 @@
 // Jeebs: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
+using System.Text.Json;
 using Jeebs.Config.Db;
 using Jeebs.Data.Query;
 using Jeebs.Logging;
@@ -21,6 +22,7 @@ public class DriverParameters_Tests
 		var rqlite = Substitute.For<IRqliteClient>();
 		var factory = Substitute.For<IRqliteClientFactory>();
 		factory.CreateClientWithDefaults().Returns(rqlite);
+		factory.JsonOptions.Returns(new JsonSerializerOptions());
 
 		var name = Rnd.Str;
 		var config = new DbConfig { Connections = new() { [name] = new() { ConnectionString = string.Empty } } };

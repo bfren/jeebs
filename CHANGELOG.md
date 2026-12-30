@@ -6,6 +6,10 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ## [Unreleased]
 
+### Fixed
+
+- On rqlite, queries that return a single value now work: before, `CountAsync()`, paged queries and a fluent query's `ExecuteAsync()` always failed ([#803](https://github.com/bfren/jeebs/issues/803)).
+
 ## [10.0.0-beta.13] - 2026-12-30
 
 ### Added
