@@ -6,44 +6,48 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ## [Unreleased]
 
+## [10.0.0-beta.13] - 2026-12-30
+
 ### Added
 
 - `JwtConfig.GetTokenValidationParameters()` returns the settings used to check a token (#744).
+- `IAuthDbClient.GetAuthConnectionString()` lets a client add settings to the connection string that only `AuthDb` uses. It has a default, so your own client only needs it if its database does (#795).
 - Each package now has its own README, shown on NuGet, and the main README lists every package (#160).
 
 ### Changed
 
-- **Breaking:** `DbConnectionConfig.AdditionalSettings` is removed, and so is the `additionalProperties` setting on a database connection in `jeebsconfig.json`. Nothing used either of them. Config files are now validated against the `2026-12` schema, so delete `additionalProperties` from your connections, or the app won't start, and change the `$schema` URL to `https://schemas.bfren.dev/jeebs/application/config/2026-12.json` (#746).
-- **Breaking:** the SQLite client includes the schema in the table name, as the MySQL client does, so `new TableName("shop", "orders")` now means a table called `shop.orders`, not `orders`. If your tables have a schema, rename them in the database or remove the schema. Tables without one keep their names, but a name that contains a dot, such as `main.orders`, is now read as the whole table name (#743).
+- **Breaking:** `DbConnectionConfig.AdditionalSettings` is removed, and so is the `additionalProperties` setting on a database connection in `jeebsconfig.json`, as nothing used either of them. Config files are now validated against the `2026-12` schema, so delete `additionalProperties` from your connections, or the app won't start, and change the `$schema` URL to `https://schemas.bfren.dev/jeebs/application/config/2026-12.json` (#746).
+- **Breaking:** the SQLite client includes the schema in the table name, as the MySQL client does, so `new TableName("shop", "orders")` now means a table called `shop.orders`, not `orders`: rename the table in the database or remove the schema. Tables without a schema keep their names, but a name that contains a dot, such as `main.orders`, is now read as the whole table name (#743).
 - **Breaking:** `AuthUserEntity.LastSignedIn` is no longer saved when you create or update a user, on any database, so changing a password can't overwrite a newer sign-in time. Use `UpdateLastSignInAsync` to set it (#743).
 - `JsonF.CopyOptions()` copies every setting, not only the converters. If your app replaces `JsonF.Options`, its MVC JSON and `Op` results now use those settings too (#755).
 - `Jeebs.Logging.Serilog.PostgreSql` no longer logs query parameter values, which could include password hashes (#745).
 - **Breaking:** `JwtHandler`, `JwtRequirement` and `HttpF` are removed from `Jeebs.Mvc.Auth`, as ASP.NET Core now checks tokens itself. It also logs the ones it rejects, mostly at Information level under `Microsoft.AspNetCore.Authentication`, so you won't see them if `jeebs:logging:overrides` sets `Microsoft` to `Warning` (#744).
 - **Breaking:** requests are checked with the settings in `jeebs:web:auth:jwt`, and no longer by `IAuthJwtProvider.ValidateToken`. If you registered your own `IAuthJwtProvider` to reject some tokens, such as revoked ones, move that check to `JwtBearerEvents.OnTokenValidated`, or those tokens will be accepted (#744).
 - **Breaking:** an app using tokens won't start if `encryptingKey` is an empty string. Remove the setting if you don't encrypt tokens (#744).
-- **Breaking:** a query fails if two filters use the same parameter name, where they shared one value and returned the wrong rows. Names that differ only by case or an `@`, `:` or `?` prefix count as the same, and `P0`, `P1` and so on are used by the other filters. Give each parameter in a custom `Where` its own name, even if the values match (#758).
+- **Breaking:** a query fails if two filters use the same parameter name, where they shared one value and returned the wrong rows, so give each parameter in a custom `Where` its own name, even if the values match. Names that differ only by case or an `@`, `:` or `?` prefix count as the same, and `P0`, `P1` and so on are used by the other filters (#758).
 - **Breaking:** a fluent query fails if the lambda in `Where`, `WhereIn`, `WhereNotIn` or `Sort` isn't a plain property, such as `x => x.Author.ToLower()`, where the filter or sort was ignored. `GetPropertyInfo` returns `None` for `x => !x.Active` and `x => x.Child.Name`, where it returned `Active` and `Name`, so they no longer use the wrong column (#758).
 - **Breaking:** a null value in the parameters of a custom `Where` is sent to the database as `NULL`, where it was left out. The values in `IQueryParametersDictionary` are now `Maybe<object>`, where `None` means `NULL`: if you give the dictionary to a driver or an `IAdapter` yourself, call `DataF.GetDriverParameters` on it first (#758, #784).
 - **Breaking:** updated to [Wrap 3.0.0-rc.7](https://github.com/bfren/wrap/releases/tag/v3.0.0-rc.7) (with Wrap.Id.Dapper and Wrap.Testing), from 3.0.0-rc.6. `M.None` and `R.Fail` now convert correctly to a `Maybe<object>` and a `Result<object>`, where they were wrapped as values (#784).
 - **Breaking:** on a site that uses cookies, `WithJwt()` no longer makes a plain `[Authorize]` accept only tokens, which locked out users signed in with a cookie. If an action needs a token, use `[Authorize(Policy = "Token")]`, or it will accept cookies instead (#760).
-- **Breaking:** `PostsAsync` and `PreviousAndNextPostsAsync` leave out WordPress posts protected with a password, where they were returned with their content. To get them, set `IncludeProtected`, and add a `Password` property to your model (not to your `WpPostEntity` type) to tell which they are. If you implement `IQueryPostsOptions` or `IQueryPostsPartsBuilder` yourself, add the new members (#759).
-- **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password, and of their revisions. To get them, set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
-- **Breaking:** `PostsMetaAsync` returns only the custom fields of published WordPress posts, where it included drafts, private posts and posts in the bin. For another status, set `Status`: use `PostStatus.Inherit` for attachments, or `M.None` for any status. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#783).
+- **Breaking:** `PostsAsync` and `PreviousAndNextPostsAsync` leave out WordPress posts protected with a password, where they were returned with their content: to get them, set `IncludeProtected`, and add a `Password` property to your model (not to your `WpPostEntity` type) to tell which they are. If you implement `IQueryPostsOptions` or `IQueryPostsPartsBuilder` yourself, add the new members (#759).
+- **Breaking:** `PostsMetaAsync` leaves out the custom fields of WordPress posts protected with a password, and of their revisions, unless you set `IncludeProtected`. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#782).
+- **Breaking:** `PostsMetaAsync` returns only the custom fields of published WordPress posts, where it included drafts, private posts and posts in the bin: for another status, set `Status`, using `PostStatus.Inherit` for attachments, or `M.None` for any status. If you implement `IQueryPostsMetaOptions` or `IQueryPostsMetaPartsBuilder` yourself, add the new members (#783).
 - **Breaking:** `MathsF` is removed, as nothing used it and it returned wrong numbers: `Factorial` was wrong above 20, and `Combinations` and `Permutations` used it. If your app uses it, write your own with `BigInteger` (#762).
 - **Breaking:** an `ImmutableList` no longer equals a `PagedList`, a `ColumnList` or your own record that inherits from it, even with the same items, where the answer depended on which list came first. To compare only the items, use `SequenceEqual` (#788).
 - **Breaking:** `CompareExtensions.ToOperator` has moved from each `Jeebs.Data.Clients.*` namespace to `Jeebs.Data`, so add `using Jeebs.Data;` where you call it. The SQLite client writes `=` where it wrote `==`, which means the same (#763).
 - `GetOperator`, `GetParamRef` and `JoinList` have a default in `DbClient`, so a custom client only needs to override them if its database differs (#763).
 - **Breaking:** `Jeebs.Data.Common.Adapter`, `EntityNotMappedException` and `UnableToConnectToDatabaseException` are removed, as nothing used them. If your adapter inherits from `Adapter`, implement `IAdapter` instead (#763).
+- **Breaking:** dates you send to MySQL through `IAuthDb` can't be local, such as `DateTime.Now`, or the query fails. Use `DateTime.UtcNow` (#795).
 
 ### Fixed
 
 - `MigrateToLatest` can set up a new MySQL database with the server's default settings, where it failed on MySQL 8 and later because of a function that nothing uses. Databases that already have the tables are not affected (#794).
-- The last sign-in time is right on MySQL when the app and the server use different time zones, as it is now saved and read as UTC. Stop the old version of your app, then run `MigrateToLatest` before anyone signs in, to convert the times already saved: times saved by the new version before that, or by the old version after it, will be wrong until each user next signs in, and so will all of them if the server's time zone has changed. If your app reads `user_last_signed_in` without `IAuthDb`, treat it as UTC. Dates you send to MySQL through `IAuthDb` can't be local, such as `DateTime.Now`, so use `DateTime.UtcNow` (#795).
-- WordPress queries can read a date of `0000-00-00 00:00:00`, which WordPress can leave on a draft, where the whole query failed. It is read as `DateTime.MinValue`, so don't save it back, or WordPress will see a date in the year 1. `AllowZeroDateTime` in the connection string is ignored for WordPress, so change any `MySqlDateTime` properties in your models to `DateTime` (#796).
+- The last sign-in time is right on MySQL when the app and the server use different time zones, as it is now saved and read as UTC. Stop the old version of your app, then run `MigrateToLatest` before anyone signs in, to convert the times already saved, and see [Upgrading from v9](#auth-and-security) for what else to check (#795).
+- WordPress queries can read a date of `0000-00-00 00:00:00`, which WordPress can leave on a draft, where the whole query failed: it is read as `DateTime.MinValue`, so don't save it back, or WordPress will see a date in the year 1. `AllowZeroDateTime` in the connection string is ignored for WordPress, so change any `MySqlDateTime` properties in your models to `DateTime` (#796).
 - WordPress queries that filter by status or type work when another database, such as `AuthDb`, is created before the WordPress one, where they failed (#783).
 - `[Authorize(Roles = "Admin")]` works with the `jwt` scheme, where it always answered 401. A valid token for a user without the role now gets 403 (#744).
 - `Jeebs.Auth.Data.Clients.Sqlite` works: it can create users, sign them in and save when they last signed in. Run `MigrateToLatest` to update your tables, which clears any last sign-in times saved by v8 (#743).
-- `AuthRoleEntity` can be read, updated and deleted on MySQL, PostgreSQL and SQLite, whose role table had no `role_version` column. Run `MigrateToLatest` to add it. If you added the column yourself, drop it first, or the migration fails (#749).
+- `AuthRoleEntity` can be read, updated and deleted on MySQL, PostgreSQL and SQLite, whose role table had no `role_version` column. Run `MigrateToLatest` to add it, but if you added the column yourself, drop it first, or the migration fails (#749).
 - Deleting a role or user with `AuthRoleRepository` or `AuthUserRepository` also deletes the `user_role` rows that link to it, so a new role or user given the same ID can't pick them up. Rows left behind by earlier deletes are not removed (#752).
 - `VCalendar` writes the end date of an all-day event, so one lasting several days shows in full, and no longer writes a time zone for it, which iCalendar does not allow. `EventModel.End` is the last day of the event, so if your app sets it to the day after, change it (#745).
 - Saving an image as `ImageFormat.Unsupported` with the Stb driver throws `ArgumentOutOfRangeException`, instead of writing an empty file (#745).
@@ -56,11 +60,11 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 - A user who is given or loses super permission is signed out of their cookie at their next request, where they kept the old permission while the cookie lasted. If your app adds the `IsSuper` claim itself for a user who isn't super in the database, they will be signed out every time, so use your own claim instead (#760).
 - An `Op` holding a failure with an exception sends "Sorry, something went wrong." to the browser and logs the full failure, where it sent the failure's text, such as the SQL of a failed query. To show something else, set your own message (#761).
 - The subject of an `<email>` link is encoded, where one such as "Q&A" was cut short at the `&`. If your app encodes the subject itself, stop, or it will be encoded twice (#761).
-- Dates with no time zone, such as those from MySQL, are written to JSON as they are, where they shifted by the server's UTC offset. A date read from JSON with an offset, such as `+02:00`, is converted to the right UTC time. If your app stores local times with no time zone, set their `Kind` to `Local` to have them converted to UTC (#757).
+- Dates with no time zone, such as those from MySQL, are written to JSON as they are, where they shifted by the server's UTC offset, and a date read from JSON with an offset, such as `+02:00`, is converted to the right UTC time. If your app stores local times with no time zone, set their `Kind` to `Local` to have them converted to UTC (#757).
 - `JsonCalendar` writes event times as they are, where it converted them to UTC (#757).
 - `VCalendar` marks `CREATED`, `LAST-MODIFIED` and `DTSTAMP` as UTC, as iCalendar requires. A `LastModified` with no time zone is treated as UTC (#757).
 - `DateTime.ToSortableString()` writes a date with no time zone as it is, where it shifted by the server's UTC offset. If your app passes local times with no time zone, set their `Kind` to `Local` to have them converted to UTC (#773).
-- The address of a webhook, which is a secret, is no longer logged by .NET's `HttpClient` when a message is sent. Messages now use their own HTTP client, so if your app sets up the default one, such as with a proxy, do the same for `ServicesConfig.WebhookHttpClient`. If your app doesn't use `Jeebs.Apps`, register the client yourself, as in the [README](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Webhook) (#756).
+- The address of a webhook, which is a secret, is no longer logged by .NET's `HttpClient` when a message is sent, as messages now use their own HTTP client. If your app sets up the default one, such as with a proxy, do the same for `ServicesConfig.WebhookHttpClient`, and if it doesn't use `Jeebs.Apps`, register the client yourself, as in the [README](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Services.Webhook) (#756).
 - Two `ImmutableList`s with the same items have the same hash code, so a `HashSet` keeps only one and a dictionary lookup finds it (#762).
 
 ## [10.0.0-beta.12] - 2026-12-29
@@ -142,6 +146,8 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - `JwtHandler`, `JwtRequirement` and `HttpF` are removed from `Jeebs.Mvc.Auth`, as ASP.NET Core checks tokens itself (#744).
 - An app using tokens won't start if `encryptingKey` is an empty string. Remove the setting if you don't encrypt tokens (#744).
 - `AuthUserEntity.LastSignedIn` is not saved when you create or update a user. Use `UpdateLastSignInAsync` to set it (#743).
+- MySQL saves the last sign-in time as UTC, where it used the server's time zone. Stop the old version of your app, then run `MigrateToLatest` before anyone signs in, to convert the times already saved. Times saved by the new version before that, or by the old version after it, are wrong until each user next signs in, and so are all of them if the server's time zone has changed. If your app reads `user_last_signed_in` without `IAuthDb`, treat it as UTC (#795).
+- Dates you send to MySQL through `IAuthDb` can't be local, such as `DateTime.Now`, or the query fails. Use `DateTime.UtcNow` (#795).
 - String-key `Locked` boxes made with v9 can't be opened, because the key is derived with Argon2. Byte-key boxes are unaffected (#608).
 - New password hashes use Argon2 Interactive. Old ones still verify, and are rehashed at the next sign-in (#608).
 - `AuthController.SignOut` is POST-only with an anti-forgery token, so sign-out links must become forms. A failed sign-in shows the form again with an error alert, keeping the email (#637).
@@ -191,7 +197,8 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - `JsonF` reads a `DateTime` with the invariant culture, so a date written with slashes is read month first. ISO 8601 dates are read as before (#713).
 - `FormatWith` keeps a number in braces as text if the message also has a named placeholder, so give every placeholder a name in a message that mixes them, such as `"{Name} has {0}"` (#737).
 
-[Unreleased]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.12...HEAD
+[Unreleased]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.13...HEAD
+[10.0.0-beta.13]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.12...v10.0.0-beta.13
 [10.0.0-beta.12]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.11...v10.0.0-beta.12
 [10.0.0-beta.11]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.10...v10.0.0-beta.11
 [10.0.0-beta.10]: https://github.com/bfren/jeebs/compare/v10.0.0-beta.9...v10.0.0-beta.10
