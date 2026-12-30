@@ -16,7 +16,7 @@ public class ExecuteAsync_Tests
 			.Returns(R.Wrap(results.ToList()));
 
 		var factory = Substitute.For<IRqliteClientFactory>();
-		factory.CreateClientWithDefaults().Returns(rqlite);
+		factory.CreateClient().Returns(rqlite);
 
 		var name = Rnd.Str;
 		var config = new DbConfig { Connections = new() { [name] = new() { ConnectionString = string.Empty } } };

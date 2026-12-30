@@ -21,7 +21,7 @@ public class DriverParameters_Tests
 	{
 		var rqlite = Substitute.For<IRqliteClient>();
 		var factory = Substitute.For<IRqliteClientFactory>();
-		factory.CreateClientWithDefaults().Returns(rqlite);
+		factory.CreateClient().Returns(rqlite);
 		factory.JsonOptions.Returns(new JsonSerializerOptions());
 
 		var name = Rnd.Str;
