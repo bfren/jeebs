@@ -37,8 +37,8 @@ public class GetUpdateUserLastSignInQuery_Tests(MySqlServer server) : MySqlDbCli
 		Assert.True(result.Unwrap());
 		Assert.Null(before);
 		var after = Assert.NotNull(await GetLastSignedInAsync(auth, id));
-		// only the clock time, as it is saved in the server's time zone (UTC here) but read in the app's - #795
-		Assert.Equal(DateTime.UtcNow, after.DateTime, TimeSpan.FromMinutes(1));
+		Assert.Equal(DateTimeOffset.UtcNow, after, TimeSpan.FromMinutes(1));
+		Assert.Equal(TimeSpan.Zero, after.Offset);
 	}
 
 	[Fact]

@@ -87,9 +87,11 @@ public abstract class WpDbQuery_Setup(MySqlServer server)
 
 	/// <summary>
 	/// Create the tables and one post of each kind. Each has its title as its 'speaker' custom field, and the
-	/// published and protected posts have an attachment as their 'file' custom field.
+	/// published and protected posts have an attachment as their 'file' custom field. The draft and the published
+	/// post's attachment have a zero GMT date, as WordPress can leave on a draft - #796.
 	/// </summary>
-	protected async Task<(IWpDb db, Ids ids)> SetupAsync()
+	/// <param name="settings">Added to the end of the connection string.</param>
+	protected async Task<(IWpDb db, Ids ids)> SetupAsync(string settings = "")
 	{
 		var connectionString = await server.CreateDatabaseAsync();
 		await using var connection = new MySqlConnection(connectionString);
@@ -134,6 +136,11 @@ public abstract class WpDbQuery_Setup(MySqlServer server)
 			await AddPostAsync("protected revision", "revision", "inherit", parent: withPassword)
 		);
 
+		_ = await connection.ExecuteAsync(
+			"UPDATE wp_posts SET post_date_gmt = '0000-00-00 00:00:00' WHERE ID IN (@draft, @attachment)",
+			new { draft = ids.Draft.Value, attachment = ids.Attachment.Value }
+		);
+
 		await AddMetaAsync(ids.Attachment, Constants.Attachment, "2026/01/open.pdf");
 		await AddMetaAsync(ids.ProtectedAttachment, Constants.Attachment, "2026/01/secret.pdf");
 		await AddMetaAsync(ids.Published, FileKey, ids.Attachment.Value.ToString());
@@ -143,7 +150,7 @@ public abstract class WpDbQuery_Setup(MySqlServer server)
 		var dbConfig = Options.Create(new DbConfig
 		{
 			Default = name,
-			Connections = new() { [name] = new() { ConnectionString = connectionString } }
+			Connections = new() { [name] = new() { ConnectionString = $"{connectionString};{settings}" } }
 		});
 		var wpConfig = new WpConfig { Db = name, TablePrefix = "wp_" };
 

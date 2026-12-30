@@ -40,6 +40,8 @@ services.GetRequiredService<IAuthDb>().MigrateToLatest();
 
 - Install [Jeebs.Data.Adapters.Dapper](https://github.com/bfren/jeebs/tree/main/src/Jeebs.Data.Adapters.Dapper) too, for `DapperAdapter`.
 - The table names start with `auth.`, such as `auth.user`, in the database you connect to. They are not in a separate database.
+- The last sign-in time is saved as UTC, whatever the server's time zone. `IAuthDb` reads it as UTC, but if you read `user_last_signed_in` another way, your app must treat it as UTC itself.
+- Dates you send through `IAuthDb` can't be local, such as `DateTime.Now`, or the query fails. Use `DateTime.UtcNow`.
 - `IAuthDbClient.Nuke` **deletes all the auth tables and everything in them**. It is only for testing.
 
 ## Links

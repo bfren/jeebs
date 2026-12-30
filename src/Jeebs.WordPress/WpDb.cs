@@ -12,6 +12,7 @@ using Jeebs.WordPress.Entities;
 using Jeebs.WordPress.Enums;
 using Jeebs.WordPress.TypeHandlers;
 using Microsoft.Extensions.Options;
+using MySqlConnector;
 
 namespace Jeebs.WordPress;
 
@@ -62,7 +63,7 @@ public sealed class WpDb<TC, TCm, TL, TO, TP, TPm, TT, TTm, TTr, TTt, TU, TUm> :
 	/// <param name="wpConfig">WordPress configuration.</param>
 	/// <param name="log">ILog.</param>
 	public WpDb(IDbClient client, IOptions<DbConfig> dbConfig, IOptions<WpConfig> wpConfig, ILog log) :
-		base(client, dbConfig, log, wpConfig.Value.Db)
+		base(client, GetConfig(dbConfig.Value, wpConfig.Value.Db), log)
 	{
 		// Log WordPress config
 		WpConfig = wpConfig.Value;
@@ -104,5 +105,22 @@ public sealed class WpDb<TC, TCm, TL, TO, TP, TPm, TT, TTm, TTr, TTt, TU, TUm> :
 				m.AddIdTypeHandlers();
 			}
 		});
+	}
+
+	/// <summary>
+	/// Get the connection, set to read a zero date (<c>0000-00-00 00:00:00</c>, which WordPress can leave on a draft)
+	/// as <see cref="System.DateTime.MinValue"/>, because otherwise the whole query fails - #796.
+	/// </summary>
+	/// <param name="config">Database configuration.</param>
+	/// <param name="name">Connection name.</param>
+	private static DbConnectionConfig GetConfig(DbConfig config, string name)
+	{
+		var connection = config.GetConnection(name).Unwrap();
+		var builder = new MySqlConnectionStringBuilder(connection.ConnectionString)
+		{
+			AllowZeroDateTime = false, // reading a zero date still fails if both are on
+			ConvertZeroDateTime = true
+		};
+		return connection with { ConnectionString = builder.ConnectionString };
 	}
 }

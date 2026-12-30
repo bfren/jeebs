@@ -17,6 +17,15 @@ public interface IAuthDbClient : IDbClient
 	string GetUpdateUserLastSignInQuery();
 
 	/// <summary>
+	/// Add any settings that reading the Authentication tables needs to a connection string. Only
+	/// <see cref="AuthDb"/> uses the result, so other databases that share this client are not affected.
+	/// </summary>
+	/// <param name="connectionString">Connection string.</param>
+	/// <returns>The connection string to use - by default <paramref name="connectionString"/>, unchanged.</returns>
+	string GetAuthConnectionString(string connectionString) =>
+		connectionString;
+
+	/// <summary>
 	/// Nuke database (i.e. migrate to 0).
 	/// </summary>
 	/// <param name="connectionString">Connection string.</param>

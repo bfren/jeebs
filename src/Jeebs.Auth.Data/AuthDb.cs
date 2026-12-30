@@ -38,7 +38,7 @@ public sealed class AuthDb : Db, IAuthDb
 	/// <param name="config">DbConfig.</param>
 	/// <param name="log">ILog.</param>
 	public AuthDb(IAuthDbClient client, IOptions<DbConfig> config, ILog<AuthDb> log) :
-		base(client, config, log, config.Value.Authentication)
+		base(client, GetConfig(client, config.Value), log)
 	{
 		// Set Client
 		Client = client;
@@ -55,6 +55,12 @@ public sealed class AuthDb : Db, IAuthDb
 
 		// Add custom type handlers
 		AddTypeHandlers();
+	}
+
+	private static DbConnectionConfig GetConfig(IAuthDbClient client, DbConfig config)
+	{
+		var connection = config.GetAuthenticationConnection().Unwrap();
+		return connection with { ConnectionString = client.GetAuthConnectionString(connection.ConnectionString) };
 	}
 
 	/// <inheritdoc/>
