@@ -172,6 +172,47 @@ public class PostsAsync_Tests(MySqlServer server) : WpDbQuery_Setup(server)
 		Assert.Null(posts[ids.ProtectedWithSpaces].File);
 	}
 
+	[Theory]
+	[InlineData("")]
+	[InlineData("AllowZeroDateTime=True")] // reading a zero date fails if ConvertZeroDateTime is on as well
+	public async Task Date_Is_Zero__Returns_MinValue(string settings)
+	{
+		// Arrange
+		var (db, ids) = await SetupAsync(settings);
+
+		// Act
+		var result = await db.Query.PostsAsync<PostWithDatesModel>(opt => opt with { Status = PostStatus.Draft });
+
+		// Assert
+		var post = Assert.Single(result.Unwrap());
+		Assert.Equal(ids.Draft, post.Id);
+		Assert.Equal(PublishedOn, post.PublishedOn);
+		Assert.Equal(DateTime.MinValue, post.PublishedOnGmt);
+	}
+
+	[Fact]
+	public async Task Attachment_Date_Is_Zero__Custom_Field_Has_File()
+	{
+		// Arrange
+		var (db, _) = await SetupAsync();
+
+		// Act
+		var result = await db.Query.PostsAsync<PostWithFieldsModel>(opt => opt);
+
+		// Assert
+		var file = Assert.Single(result.Unwrap()).File;
+		Assert.NotNull(file);
+		Assert.Equal("2026/01/open.pdf", file.ValueObj.UrlPath);
+		Assert.Equal(DateTime.MinValue, file.ValueObj.PublishedOnGmt);
+	}
+
+	public sealed record class PostWithDatesModel : WpPostEntityWithId
+	{
+		public DateTime PublishedOn { get; init; }
+
+		public DateTime PublishedOnGmt { get; init; }
+	}
+
 	public sealed record class PostModel : WpPostEntityWithId
 	{
 		public string Title { get; init; } = string.Empty;
