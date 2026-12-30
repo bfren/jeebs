@@ -56,8 +56,6 @@ public abstract class RqliteDb_Setup(RqliteServer server) : DataSetup
 			IRqliteClientFactory factory, IDbClient client, IOptions<DbConfig> config, ILog log, string name
 		) : base(factory, client, config, log, name)
 		{
-			// a copy, because every factory shares the default options, which are read-only once used
-			factory.JsonOptions = new(factory.JsonOptions);
 			factory.JsonOptions.Converters.AddWrapConverters();
 			Map<Book>.To<BookTable>();
 		}
