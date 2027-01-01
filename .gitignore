@@ -12,3 +12,5 @@
 **/jeebsconfig-secrets*
 
 /src/Local.pack.props
+.claude/*
+!.claude/settings.json
