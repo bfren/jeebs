@@ -126,5 +126,5 @@ Jeebs v5 came from a) rewriting the entire codebase to make use of improvements 
 
 ## Copyright
 
-> Copyright (c) 2013-2026 [bfren](https://bfren.dev)
+> Copyright (c) 2013-2027 [bfren](https://bfren.dev)
 > Unless otherwise stated
