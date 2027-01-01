@@ -1,7 +1,9 @@
 // Jeebs: Unit Tests
 // Copyright (c) bfren - licensed under https://mit.bfren.dev/2013
 
+using Docker.DotNet;
 using DotNet.Testcontainers.Builders;
+using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 
 namespace Jeebs.Testing.Databases;
@@ -21,6 +23,10 @@ public abstract class ContainerServer<TContainer> : IAsyncDisposable
 	protected Task<TContainer> Container =>
 		container.Value;
 
+	// CI must never skip these tests - #794
+	private static bool IsCI =>
+		Environment.GetEnvironmentVariable("CI") == "true";
+
 	protected abstract TContainer Build();
 
 	private async Task<TContainer> StartAsync()
@@ -30,15 +36,37 @@ public abstract class ContainerServer<TContainer> : IAsyncDisposable
 		{
 			server = Build();
 		}
-		// CI must never skip these tests, so there the exception fails them - #794
-		catch (DockerUnavailableException) when (Environment.GetEnvironmentVariable("CI") != "true")
+		catch (DockerUnavailableException) when (!IsCI)
 		{
 			Assert.Skip("Docker is not available, and this test needs a real database server.");
 			throw;
 		}
 
+		// Starting the container would download a missing image, which can take many minutes - #821
+		if (!IsCI && !await ImageExistsAsync(server.Image.FullName))
+		{
+			Assert.Skip(
+				$"The image {server.Image.FullName} isn't on this machine. " +
+				$"To run this test: docker pull {server.Image.FullName}"
+			);
+		}
+
 		await server.StartAsync();
 		return server;
+	}
+
+	private static async Task<bool> ImageExistsAsync(string image)
+	{
+		using var docker = TestcontainersSettings.OS.DockerEndpointAuthConfig.GetDockerClientBuilder().Build();
+		try
+		{
+			_ = await docker.Images.InspectImageAsync(image);
+			return true;
+		}
+		catch (DockerImageNotFoundException)
+		{
+			return false;
+		}
 	}
 
 	public async ValueTask DisposeAsync()
