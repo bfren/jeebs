@@ -8,6 +8,8 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ### Changed
 
+- **Breaking:** updated to [Rqlite 2.0.0](https://github.com/bfren/rqlite/releases/tag/v2.0.0), from 2.0.0-beta.4. On rqlite, a `byte[]` parameter is now stored as a BLOB, where it was base64 text: this needs rqlite 8.31.0 or later and a column declared `BLOB`, and a filter on the bytes won't match a value already stored until you save it again. If your own code uses `IRqliteClient`, or your `Rqlite` settings have a `BaseAddress` with a path or a client with an empty name, see the release notes for what else changed (#803, #819).
+- Updated to [Wrap 3.0.0](https://github.com/bfren/wrap/releases/tag/v3.0.0) (with Wrap.Id.Dapper and Wrap.Testing), from 3.0.0-rc.7. More of Wrap's own failures set `Kind`, and `AssertOk(expected)` and `AssertSome(expected)` return the value (#803, #819).
 - A new logo, which is also the icon of the NuGet packages. Unlike the old one, it is clear at small sizes (#807).
 
 ### Fixed
@@ -117,7 +119,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 ### Platform and dependencies
 
 - Jeebs targets .NET 11, so install the .NET 11 SDK and retarget your apps to `net11.0` (#653).
-- Wrap is updated from 1.4.2 to 3.0.0-rc.7, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730, #737, #784).
+- Wrap is updated from 1.4.2 to 3.0.0, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730, #737, #784, #819).
 - Constructors on the abstract types `AuthRoleModel`, `AuthUserModel<TRole>` and `RqliteDb` are now `protected`. Derived classes are unaffected (#667).
 
 ### Data
