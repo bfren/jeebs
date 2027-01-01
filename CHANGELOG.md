@@ -6,6 +6,10 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ## [Unreleased]
 
+### Changed
+
+- A new logo, which is also the icon of the NuGet packages. Unlike the old one, it is clear at small sizes (#807).
+
 ### Fixed
 
 - On rqlite, queries that return a single value now work: before, `CountAsync()`, paged queries and a fluent query's `ExecuteAsync()` always failed. A model with its own `JsonConverter` is now given the value of a column instead of the whole row, so a converter that reads a row no longer works ([#803](https://github.com/bfren/jeebs/issues/803)).
