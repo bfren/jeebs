@@ -8,6 +8,9 @@ For 10.0.0-beta.9 and earlier, see the [GitHub releases](https://github.com/bfre
 
 ### Changed
 
+- **Breaking:** updated to [Rqlite 2.0.0](https://github.com/bfren/rqlite/releases/tag/v2.0.0), from 2.0.0-beta.4. On rqlite, a `byte[]` parameter is now stored as a BLOB, where it was base64 text: this needs rqlite 8.31.0 or later and a column declared `BLOB`, and a filter on the bytes won't match a value already stored until you save it again. If your own code uses `IRqliteClient`, or your `Rqlite` settings have a `BaseAddress` with a path or a client with an empty name, see the release notes for what else changed (#803, #819).
+- Updated to [Wrap 3.0.0](https://github.com/bfren/wrap/releases/tag/v3.0.0) (with Wrap.Id.Dapper and Wrap.Testing), from 3.0.0-rc.7. More of Wrap's own failures set `Kind`, and `AssertOk(expected)` and `AssertSome(expected)` return the value (#803, #819).
+- Updated to [MySqlConnector 3.1.1](https://github.com/mysql-net/MySqlConnector/releases/tag/3.1.1), from 3.1.0, which fixes a security hole: on Windows, a connection with `SslMode=VerifyFull` and `SslCa` could accept [a certificate for a different host](https://github.com/mysql-net/MySqlConnector/security/advisories/GHSA-cwmm-6395-fr7q). If yours now fails, check that the host name matches the server's certificate (#819).
 - A new logo, which is also the icon of the NuGet packages. Unlike the old one, it is clear at small sizes (#807).
 
 ### Fixed
@@ -117,7 +120,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 ### Platform and dependencies
 
 - Jeebs targets .NET 11, so install the .NET 11 SDK and retarget your apps to `net11.0` (#653).
-- Wrap is updated from 1.4.2 to 3.0.0-rc.7, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730, #737, #784).
+- Wrap is updated from 1.4.2 to 3.0.0, and `FailureValue` is now `Failure` wherever a public API took or returned it. If your own code uses Wrap directly, see the [Wrap releases](https://github.com/bfren/wrap/releases) for what to change (#664, #711, #713, #730, #737, #784, #819).
 - Constructors on the abstract types `AuthRoleModel`, `AuthUserModel<TRole>` and `RqliteDb` are now `protected`. Derived classes are unaffected (#667).
 
 ### Data
@@ -139,6 +142,7 @@ The breaking changes between v9 and v10 so far, whichever prerelease they arrive
 - `IDbClient.GetQuery<TEntity, TModel>((string, Compare, dynamic)[])`, `DataF.ConvertPredicatesToColumns` and `Jeebs.Data.Db.LogQuery` are removed. `Data.Common` databases keep their own `LogQuery` (#634, #656).
 - SQLite and Rqlite count queries use `COUNT(*)`, and SQL Server paging without a sort adds `ORDER BY (SELECT NULL)` (#606).
 - `RqliteDb.StartWork()` is renamed `Connect()`, as it only creates a client (#636). Its `ExecuteAsync` returns `false` when no rows change, which includes DDL such as `CREATE TABLE` (#610).
+- On rqlite, a `byte[]` parameter is stored as a BLOB, where it was base64 text. This needs rqlite 8.31.0 or later and a column declared `BLOB`, and a filter on the bytes won't match a value already stored until you save it again. If your own code uses `IRqliteClient`, see the [Rqlite 2.0.0 release](https://github.com/bfren/rqlite/releases/tag/v2.0.0) for what else changed (#819).
 - `MySqlDbClient` constructors (data and auth) take an `ILoggerFactory`, which DI supplies in Jeebs apps. The `Jeebs.Logging.Serilog.MySql` package is gone: MySqlConnector logs through the app's `ILoggerFactory`, at warnings only unless `jeebs:logging:overrides` sets `"MySqlConnector"` to another level (#613).
 - `DapperAdapter` has four constructors: `()`, `(ICacheService)`, `(ITypeMapper)` and `(ITypeMapper, ICacheService?)`. DI uses the Dapper type mapper and no cache for whichever is not registered (#654, #667).
 
